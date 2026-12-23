@@ -1,0 +1,3071 @@
+<!doctype html>
+<html class="js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>START — PDP Baseline Prototype</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="https://drinkstartstop.com/cdn/shop/files/Circle_Logo.png?crop=center&height=32&v=1778868759&width=32">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    <link href="https://drinkstartstop.com/cdn/shop/t/25/assets/swiper.css?v=9231018447024304181790164462" rel="stylesheet" type="text/css" media="all" />
+    <link href="https://drinkstartstop.com/cdn/shop/t/25/assets/settings.css?v=178690399812342302651790164552" rel="stylesheet" type="text/css" media="all" />
+    <link href="https://drinkstartstop.com/cdn/shop/t/25/assets/critical.css?v=73485201254777068461790164462" rel="stylesheet" type="text/css" media="all" />
+    <link href="https://drinkstartstop.com/cdn/shop/t/25/assets/main.css?v=16560807789376070741790164462" rel="stylesheet" type="text/css" media="all" />
+    <link href="https://drinkstartstop.com/cdn/shop/t/25/assets/custom.css?v=12582092757636072041791451277" rel="stylesheet" type="text/css" media="all" />
+
+    <style data-shopify>  
+      /* custom fontfaces/imports */
+      
+
+      /* default fonts */
+      @font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_n4.b2a3f24c19b4de56e8871f609e73ca7f6d2e2bb9.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_n4.af8052d517e0c9ffac7b814872cecc27ae1fa132.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_n7.02711e6b374660cfc7915d1afc1c204e633421e4.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_n7.6dab87426f6b8813070abd79972ceaf2f8d3b012.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_i4.feae1981dda792ab80d117249d9c7e0f1017e5b3.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_i4.62773b7113d5e5f02c71486623cf828884c85c6e.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_i7.b377bcd4cc0f160622a22d638ae7e2cd9b86ea4c.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_i7.7c69a6a34e3bb44fcf6f975857e13b9a9b25beb4.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_n4.b2a3f24c19b4de56e8871f609e73ca7f6d2e2bb9.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_n4.af8052d517e0c9ffac7b814872cecc27ae1fa132.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_n4.b2a3f24c19b4de56e8871f609e73ca7f6d2e2bb9.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_n4.af8052d517e0c9ffac7b814872cecc27ae1fa132.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Inter;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_n6.771af0474a71b3797eb38f3487d6fb79d43b6877.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_n6.88c903d8f9e157d48b73b7777d0642925bcecde7.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Inter;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://drinkstartstop.com/cdn/fonts/inter/inter_n6.771af0474a71b3797eb38f3487d6fb79d43b6877.woff2") format("woff2"),
+       url("https://drinkstartstop.com/cdn/fonts/inter/inter_n6.88c903d8f9e157d48b73b7777d0642925bcecde7.woff") format("woff");
+}
+
+      
+
+      @font-face {
+        font-family: 'icomoon';
+        src:  url('https://drinkstartstop.com/cdn/shop/t/25/assets/icomoon.eot?v=177295919035341837931790164460?6k4fkf');
+        src:  url('https://drinkstartstop.com/cdn/shop/t/25/assets/icomoon.eot?v=177295919035341837931790164460?6k4fkf#iefix') format('embedded-opentype'),
+          url('https://drinkstartstop.com/cdn/shop/t/25/assets/icomoon.ttf?v=57842893614872056761790164461?6k4fkf') format('truetype'),
+          url('https://drinkstartstop.com/cdn/shop/t/25/assets/icomoon.woff?v=28260046996164968551790164462?6k4fkf') format('woff'),
+          url('https://drinkstartstop.com/cdn/shop/t/25/assets/icomoon.svg?v=104217218584571201731790164461?6k4fkf#icomoon') format('svg');
+        font-weight: normal;
+        font-style: normal;
+        font-display: block;
+      }
+
+      /* override fonts */
+      body{/* video button radius */
+        
+        --border-radius-button-video: 10px;
+      }
+
+    </style>
+    <style>
+      [data-custom-badge="New"]{
+        background-color: #e3f2e6;
+        color: #151515;
+        }
+      [data-custom-badge=""]{
+        background-color: #000000;
+        color: #FFFFFF;
+        }
+      [data-custom-badge=""]{
+        background-color: #000000;
+        color: #FFFFFF;
+        }
+      [data-custom-badge=""]{
+        background-color: #000000;
+        color: #FFFFFF;
+        }
+    </style><link rel="preload" as="font" href="https://drinkstartstop.com/cdn/fonts/inter/inter_n4.b2a3f24c19b4de56e8871f609e73ca7f6d2e2bb9.woff2" type="font/woff2" crossorigin><link rel="preload" as="font" href="https://drinkstartstop.com/cdn/fonts/inter/inter_n4.b2a3f24c19b4de56e8871f609e73ca7f6d2e2bb9.woff2" type="font/woff2" crossorigin><link rel="preload" as="font" href="https://drinkstartstop.com/cdn/fonts/inter/inter_n4.b2a3f24c19b4de56e8871f609e73ca7f6d2e2bb9.woff2" type="font/woff2" crossorigin><link rel="preload" as="font" href="https://drinkstartstop.com/cdn/fonts/inter/inter_n6.771af0474a71b3797eb38f3487d6fb79d43b6877.woff2" type="font/woff2" crossorigin><link rel="preload" as="font" href="https://drinkstartstop.com/cdn/fonts/inter/inter_n6.771af0474a71b3797eb38f3487d6fb79d43b6877.woff2" type="font/woff2" crossorigin>
+
+    <style>
+      html, body {
+        background-color: #f9f7f3;
+        margin: 0;
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body class="template-product-startstop-focus nav-drawer-big mobile-nav">
+    <main id="root" class="" role="main" tabindex="-1">
+<section id="shopify-section-template--23901756915861__main" class="shopify-section product-section"><link href="https://drinkstartstop.com/cdn/shop/t/25/assets/photoswipe.css?v=2597091844986585291790164464" rel="stylesheet" type="text/css" media="all" />
+<link href="https://drinkstartstop.com/cdn/shop/t/25/assets/module-product-gallery.css?v=143528272701418514631790164460" rel="stylesheet" type="text/css" media="all" />
+
+
+
+
+<style>
+  [id="shopify-section-template--23901756915861__main"] {
+    
+        --color-overlay-rgb: 249, 247, 243;
+        --color-overlay-opacity: 1;
+        --color-background: #f9f7f3;
+        --color-input-background: #f9f7f3;
+        --swiper-navigation-color: #f9f7f3;
+        --color-text-highlight: #f9f7f3;
+    
+    
+    --sticky-button-bg: 249, 247, 243;
+    
+    --sticky-button-bg-opacity: 1.0 ;
+    --sticky-button-bg-blur: 0px;
+
+    
+        --color-custom-text: #000000;
+        --color-body-text: #000000;
+        --color-border: #000000;
+        --inactive-border-opacity: 0.2;
+        --custom-section-color-border: #000000;
+        --color-price: #000000;
+        --color-brand: #000000;
+        --color-body-text: #000000;
+        --color-bullet: #000000;
+        --color-links-active: #000000;
+        --color-links: #000000;
+        --color-input-border: #000000;
+        --color-input-text: #000000;
+        --color-input-placeholder: #000000;
+        --color-body-text: #000000;
+        --swiper-theme-color: #000000;
+
+        .wt-slider__container {
+          --color-border: #000000;
+        }
+    
+
+    
+        --section-gap-top: 0px;
+    
+
+    
+        --section-gap-bottom: 8px;
+    
+
+    
+    
+    
+        --aspect-ratio: auto;
+    
+
+        .wt-product__img {
+        }
+  }[data-block-id="title"]
+    {
+        --font-text-scale-desk:3.0;
+        --font-text-scale: 1.8;
+    }
+      .wt-product__options {
+          
+          
+          
+          
+          
+          
+
+      }
+      .wt-product__options .f-thumb__list__item {
+          
+          /*height: var(--custom-size);*/
+          /*width: auto;*/
+      }
+
+    
+      [data-block-id="buy_buttons"] {
+        
+        
+
+        
+          --color-button-primary-background: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%);
+          --color-button-primary-border: transparent;
+          --color-button-primary-background-hover: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%);
+
+          --color-button-secondary-background: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%);
+          --color-button-secondary-border: transparent;
+          --color-button-secondary-background-hover: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%);
+        
+
+        
+          --color-button-primary-text: #000000;
+          --color-button-primary-text-hover: #000000;
+
+          --color-button-secondary-text: #000000;
+          --color-button-secondary-text-hover: #000000;
+
+        
+      }
+      [data-block-id="bulletpoints_UCQQCR"] {
+        --icon-bulletpoints-height: 16px;
+        --icon-bulletpoints-height-desktop: 16px;
+        --icon-bulletpoints-margin: 4px;
+        --icon-bulletpoints-margin-desktop: 4px;
+      }
+
+    
+      
+    
+    [data-block-id="separator_pEEMHg"] .wt-product__separator {
+        --section-gap-top: 0px;
+        --section-gap-bottom: 0px;
+    }
+
+    
+      
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section
+  data-section-id="template--23901756915861__main"
+  data-product-handle="start"
+  class="wt-product__wrapper  wt-product__wrapper--carousel-vertical"
+  desktop-media-size="normal"
+  desktop-layout="carousel-vertical"
+  mobile-image-size="small"
+  desktop-ratio="original"
+>
+  <div class="wt-product wt-product--carousel-vertical">
+    
+
+<meta
+  itemprop="name"
+  content="START - Variety Pack / 1 Month"
+>
+<meta itemprop="url" content="https://drinkstartstop.com/products/start?variant=47471416869013">
+<meta itemprop="brand" content="START STOP">
+<meta itemprop="image" content="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?crop=center&height=600&v=1790052538&width=600">
+<meta itemprop="description" content="">
+
+
+    <gallery-section
+      id="MediaGallery-template--23901756915861__main"
+      class="
+        wt-product__gallery--thumbs-mobile
+        swiper
+        wt-product__gallery
+        wt-product__gallery--carousel-vertical
+        wt-product__gallery--even
+        wt-product__slider--padding
+        
+      "
+      desktop-ratio="original"
+      data-product-page
+    >
+      
+        <div id="gallery-loader" class="wt-product__gallery__loader">
+          
+  <div class="loader">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+
+        </div>
+      
+
+      <script data-configuration type="text/json">
+        {
+          "sliderEnabledBreakpoint": "1200",
+          "desktopLayout": "carousel-vertical"
+        }
+      </script>
+
+      <div data-gallery class="photoswipe">
+        <div class="card__badges card__badges--product">
+          
+          
+          
+          
+
+          
+        </div>
+        <ul
+          data-swiper-container
+          class="swiper-wrapper"
+          desktop-layout="carousel-vertical"
+        ><li
+              data-swiper-slide
+              data-media-id="37662511136917"
+              class="swiper-slide"
+              style="--slide-ratio: 1.0"
+            ><a
+                    href="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=4096"
+                    data-pswp-width="800"
+                    data-pswp-height="800"
+                    target="_blank"
+                    tabindex="0"
+                  >
+                <img
+                  srcset="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=500 500w,https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=750 750w,"
+                  sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                  src="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=500"
+                  alt="START"
+                  width="1100"
+                  fetchpriority="high"
+                  height="1100"
+                  data-media-id="37662511136917"
+                  class="wt-product__img  wt-product__img--zoom-cursor "
+                >
+                </a>
+</li>
+
+<li
+                data-swiper-slide
+                data-media-id="37826612756629"
+                data-model=""
+                class="swiper-slide"
+                id="image-2"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=4096"
+                      data-pswp-width="4212"
+                      data-pswp-height="4212"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=500 500w,https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=750 750w,https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=2048 2048w,https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=4096 4096w"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=600"
+                    alt="START"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37826612756629"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+<li
+                data-swiper-slide
+                data-media-id="37826612789397"
+                data-model=""
+                class="swiper-slide"
+                id="image-3"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=4096"
+                      data-pswp-width="4212"
+                      data-pswp-height="4212"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=500 500w,https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=750 750w,https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=2048 2048w,https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=4096 4096w"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=600"
+                    alt="START"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37826612789397"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+<li
+                data-swiper-slide
+                data-media-id="37949371777173"
+                data-model=""
+                class="swiper-slide"
+                id="image-4"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=4096"
+                      data-pswp-width="4083"
+                      data-pswp-height="4083"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=500 500w,https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=750 750w,https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=2048 2048w,"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=600"
+                    alt="START"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37949371777173"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+<li
+                data-swiper-slide
+                data-media-id="37826612953237"
+                data-model=""
+                class="swiper-slide"
+                id="image-5"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=4096"
+                      data-pswp-width="4212"
+                      data-pswp-height="4212"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=500 500w,https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=750 750w,https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=2048 2048w,https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=4096 4096w"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=600"
+                    alt="START"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37826612953237"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+<li
+                data-swiper-slide
+                data-media-id="37826613280917"
+                data-model=""
+                class="swiper-slide"
+                id="image-6"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=4096"
+                      data-pswp-width="4212"
+                      data-pswp-height="4212"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=500 500w,https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=750 750w,https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=2048 2048w,https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=4096 4096w"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=600"
+                    alt="START"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37826613280917"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+<li
+                data-swiper-slide
+                data-media-id="37566106009749"
+                data-model=""
+                class="swiper-slide"
+                id="image-7"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=4096"
+                      data-pswp-width="2160"
+                      data-pswp-height="2160"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=500 500w,https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=750 750w,https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=2048 2048w,"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=600"
+                    alt="Dragon Fruit"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37566106009749"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+<li
+                data-swiper-slide
+                data-media-id="37826613313685"
+                data-model=""
+                class="swiper-slide"
+                id="image-8"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=4096"
+                      data-pswp-width="4212"
+                      data-pswp-height="4212"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=500 500w,https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=750 750w,https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=2048 2048w,https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=4096 4096w"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=600"
+                    alt="START"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37826613313685"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+<li
+                data-swiper-slide
+                data-media-id="37826613444757"
+                data-model=""
+                class="swiper-slide"
+                id="image-9"
+                
+                style="--slide-ratio: 1.0"
+                
+              ><a
+                      href="https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=4096"
+                      data-pswp-width="4212"
+                      data-pswp-height="4212"
+                      target="_blank"
+                      tabindex="0"
+                    >
+                  
+                  <img
+                    srcset="https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=500 500w,https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=750 750w,https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=1000 1000w,https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=1200 1200w,https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=1680 1680w,https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=2048 2048w,https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=4096 4096w"
+                    sizes="(min-width: 1600px) 720px, (min-width: 900px) 50vw, 100vw"
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=600"
+                    alt="START"
+                    width="1100"
+                    height="1100"
+                    data-media-id="37826613444757"
+                    class="wt-product__img   wt-product__img--zoom-cursor "
+                    
+                      loading="lazy"
+                    
+                  >
+                  </a>
+
+
+                
+                
+              </li>
+        </ul>
+
+        
+          <div class="swiper-button-next wt-slider__nav-btn wt-slider__nav-next wt-slider__nav-next--basic">
+            
+  
+                                                           <svg class="svg-icon svg-icon--arrow-right "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Arrow_right" data-name="Arrow right" transform="translate(108 583) rotate(180)">                <g id="arr_right" transform="translate(23289 11206)">                    <g id="Group_11363" data-name="Group 11363">                        <rect id="Rectangle_29181" data-name="Rectangle 2918" width="72" height="72" transform="translate(-23253 -10695)" fill="none"/>                        <path id="chevron-right" d="M35.628,87.789l.876-.876a1.487,1.487,0,0,0,0-2.1L12.281,60.587,36.5,36.365a1.487,1.487,0,0,0,0-2.1l-.876-.876a1.487,1.487,0,0,0-2.1,0L7.375,59.536a1.487,1.487,0,0,0,0,2.1l26.15,26.15a1.487,1.487,0,0,0,2.1,0Z" transform="translate(-23239.939 -10719.95)"/>                    </g>                </g>            </g>        </svg>                                            
+
+
+
+
+
+
+          </div>
+          <div class="swiper-button-prev wt-slider__nav-btn wt-slider__nav-prev wt-slider__nav-prev--basic">
+            
+  
+                                                               <svg class="svg-icon svg-icon--arrow-left "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Arrow_left" data-name="Arrow left" transform="translate(-36 -511)">                <g id="arr_left" transform="translate(23289 11206)">                    <g id="Group_11364" data-name="Group 11364">                        <rect id="Rectangle_29182" data-name="Rectangle 2918" width="72" height="72" transform="translate(-23253 -10695)" fill="none"/>                        <path id="chevron-left" d="M35.628,87.789l.876-.876a1.487,1.487,0,0,0,0-2.1L12.281,60.587,36.5,36.365a1.487,1.487,0,0,0,0-2.1l-.876-.876a1.487,1.487,0,0,0-2.1,0L7.375,59.536a1.487,1.487,0,0,0,0,2.1l26.15,26.15a1.487,1.487,0,0,0,2.1,0Z" transform="translate(-23239.939 -10719.95)"/>                    </g>                </g>            </g>        </svg>                                        
+
+
+
+
+
+
+          </div>
+          <div class="swiper-scrollbar wt-slider__scrollbar wt-slider__scrollbar--featured"></div>
+
+          <div class="swiper-pagination"></div>
+        
+
+        <script data-swiper-configuration type="text/json">
+          {
+            "grabCursor": true,
+            "autoHeight": true,
+            "spaceBetween": 8,
+            "navigation": {
+              "nextEl": ".wt-slider__nav-next",
+              "prevEl": ".wt-slider__nav-prev"
+            },
+            "scrollbar": {
+              "el": ".wt-slider__scrollbar--featured",
+              "draggable": true
+            },
+            "pagination": {
+              "el": ".swiper-pagination",
+              "type": "fraction"
+            }
+          }
+        </script>
+      </div>
+
+      <div data-thumbs data-thumbs-mobile>
+        <ul data-swiper-container class="thumbs-list" aria-live="polite">
+
+            <li
+              data-swiper-slide
+              class="thumbs-list-item"
+              data-slide-media-id="37662511136917"
+              style="--thumb-ratio: 1.0;"
+              tabindex="-1"
+            >
+              <div
+                
+              >
+                <img
+                  src="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=300"
+                  alt="START"
+                  loading="lazy"
+                  width="300"
+                  height="300"
+                  data-media-id=""
+                  class="wt-product__img"
+                >
+                
+              </div>
+            </li>
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37826612756629"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_1__1.png?v=1786378186&width=300"
+                    alt="START"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37826612756629"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37826612789397"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_2_1-2.png?v=1786378190&width=300"
+                    alt="START"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37826612789397"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37949371777173"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_7_1-2.png?v=1787771014&width=300"
+                    alt="START"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37949371777173"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37826612953237"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_3_1-2.png?v=1786378193&width=300"
+                    alt="START"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37826612953237"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37826613280917"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_6_1-3.png?v=1786378200&width=300"
+                    alt="START"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37826613280917"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37566106009749"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/MalvinProductShoot1507.jpg?v=1783706850&width=300"
+                    alt="Dragon Fruit"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37566106009749"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37826613313685"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=300"
+                    alt="START"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37826613313685"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+
+
+              <li
+                data-swiper-slide
+                class="thumbs-list-item"
+                data-slide-media-id="37826613444757"
+                style="--thumb-ratio: 1.0;"
+                tabindex="-1"
+              >
+                <div
+                  
+                >
+                  <img
+                    src="https://drinkstartstop.com/cdn/shop/files/Artboard_4_1-2.png?v=1786378205&width=300"
+                    alt="START"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                    data-media-id="37826613444757"
+                    class="wt-product__img"
+                  >
+                  
+                </div>
+              </li>
+
+              
+
+        </ul>
+
+        <div class="swiper-button-next wt-slider__nav-btn wt-slider__nav-next wt-slider__nav-next--basic">
+          
+  
+                                                           <svg class="svg-icon svg-icon--arrow-right "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Arrow_right" data-name="Arrow right" transform="translate(108 583) rotate(180)">                <g id="arr_right" transform="translate(23289 11206)">                    <g id="Group_11363" data-name="Group 11363">                        <rect id="Rectangle_29181" data-name="Rectangle 2918" width="72" height="72" transform="translate(-23253 -10695)" fill="none"/>                        <path id="chevron-right" d="M35.628,87.789l.876-.876a1.487,1.487,0,0,0,0-2.1L12.281,60.587,36.5,36.365a1.487,1.487,0,0,0,0-2.1l-.876-.876a1.487,1.487,0,0,0-2.1,0L7.375,59.536a1.487,1.487,0,0,0,0,2.1l26.15,26.15a1.487,1.487,0,0,0,2.1,0Z" transform="translate(-23239.939 -10719.95)"/>                    </g>                </g>            </g>        </svg>                                            
+
+
+
+
+
+
+        </div>
+        <div class="swiper-button-prev wt-slider__nav-btn wt-slider__nav-prev wt-slider__nav-prev--basic">
+          
+  
+                                                               <svg class="svg-icon svg-icon--arrow-left "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Arrow_left" data-name="Arrow left" transform="translate(-36 -511)">                <g id="arr_left" transform="translate(23289 11206)">                    <g id="Group_11364" data-name="Group 11364">                        <rect id="Rectangle_29182" data-name="Rectangle 2918" width="72" height="72" transform="translate(-23253 -10695)" fill="none"/>                        <path id="chevron-left" d="M35.628,87.789l.876-.876a1.487,1.487,0,0,0,0-2.1L12.281,60.587,36.5,36.365a1.487,1.487,0,0,0,0-2.1l-.876-.876a1.487,1.487,0,0,0-2.1,0L7.375,59.536a1.487,1.487,0,0,0,0,2.1l26.15,26.15a1.487,1.487,0,0,0,2.1,0Z" transform="translate(-23239.939 -10719.95)"/>                    </g>                </g>            </g>        </svg>                                        
+
+
+
+
+
+
+        </div>
+
+        <script data-swiper-configuration type="text/json">
+          {
+              "freeMode": false,
+              "speed": 150,
+              "direction": "vertical",
+              "spaceBetween": 8,
+              
+                  "slidesPerView":  6 ,
+                  "slidesPerGroup":  4 ,
+              
+              "watchSlidesVisibility": true,
+              "watchSlidesProgress": true,
+              "watchOverflow": true,
+              "slideToClickedSlide": true,
+              "loopedSlides": 0,
+              "navigation": {
+                "nextEl": ".wt-slider__nav-next",
+                "prevEl": ".wt-slider__nav-prev"
+              },
+              "breakpoints": {
+                "0": {
+                  "direction": "horizontal",
+                  "slidesPerView": "auto",
+                  "slidesPerGroup": 5,
+                  "freeMode": true,
+                  "slidesOffsetBefore": 16,
+                  "slidesOffsetAfter": 16
+                },
+                "901": {
+                  "direction": "vertical",
+                  "slidesOffsetBefore": 0,
+                  "slidesOffsetAfter": 0
+                }
+              }
+          }
+        </script>
+      </div>
+    </gallery-section>
+
+    <section class="wt-product__main rte">
+      <div class="wt-product__info product__info-container"><div
+                data-block-id="title"
+                class=" "
+              >
+                <div class="wt-product__brand ">
+                  
+                  <span class="wt-product__brand__name">
+                    ★★★★★ 4.9 star reviews
+                  </span>
+                  
+                </div>
+                <h1 class="wt-product__name">START</h1>
+              </div><div class="wt-product__text-block__wrapper  ">
+                
+
+                <div class="wt-product__text-block rte" not-quick-add>
+                    <p>Built for busy mornings, deep work, and high-performance days, START gives you more than energy. With 15 effectively dosed active ingredients and zero artificial flavors, colors, or sweeteners, it helps you feel sharp, steady, and ready to perform.</p>
+                    
+                </div>
+              </div>
+            <style>
+  .wt-product__options {
+      --section-gap-top: 8px;
+      --section-gap-bottom: 8px;
+  }
+
+  [data-block-id="nw_buy_box_6GVBef"] {
+    --nw-plan-badge-background: linear-gradient(135deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%);
+    --nw-plan-badge-text-color: #000000;
+  }
+</style>
+<link href="https://drinkstartstop.com/cdn/shop/t/25/assets/nw-buy-box.css?v=121330090605465001001790164463" rel="stylesheet" type="text/css" media="all" />
+
+
+<div class="nw-buy-box" data-block-id="nw_buy_box_6GVBef" data-section-id="template--23901756915861__main" data-product-form-id="product-form-template--23901756915861__main">
+  <div class="wt-product__options"><variant-options
+        class="no-js-hidden wt-variant-options"
+        data-section="template--23901756915861__main"
+        data-url="/products/start"
+        data-product-handle="start"
+        
+        
+        data-hide-unavailable-options
+        
+      ><div class="js wt-product__option nw-buy-box__flavor">
+            <div class="wt-product__option__wrapper">
+              <div id="Flavor-option-label" class="wt-product__option__title  "><span class="label">Flavor: </span>
+                  <strong class="value">Variety Pack</strong></div>
+            </div>
+              
+
+              <div class="wt-product__option__body wt-product__option__body--tiles">
+                <div class="swiper-container">
+                  <fieldset class="js product-form__input" aria-labelledby="Flavor-option-label">
+                    <legend class="js product-form__input-title hidden">Flavor</legend>
+                    <ul class="f-button__list  "><li
+                          class="f-button__list__item"
+                        >
+                          <input
+                            type="radio"
+                            tabindex="-1"
+                            id="nw_buy_box_6GVBef-1-0"
+                            name="Flavor"
+                            value="Variety Pack"
+                            form="product-form-template--23901756915861__main"
+                            data-position="1"
+                            data-value-id="6657646067861"
+                            
+                              
+                                  checked
+                                
+                            
+                            
+                          >
+                          <label
+                            tabindex="0"
+                            class="f-button__list__link rounded"
+                            for="nw_buy_box_6GVBef-1-0"
+                            style="--color-border: #000000;"
+                          >
+                            Variety Pack
+                          </label>
+                        </li><li
+                          class="f-button__list__item"
+                        >
+                          <input
+                            type="radio"
+                            tabindex="-1"
+                            id="nw_buy_box_6GVBef-1-1"
+                            name="Flavor"
+                            value="Dragon Fruit"
+                            form="product-form-template--23901756915861__main"
+                            data-position="1"
+                            data-value-id="6566205259925"
+                            
+                              
+                                  
+                                
+                            
+                            
+                          >
+                          <label
+                            tabindex="0"
+                            class="f-button__list__link rounded"
+                            for="nw_buy_box_6GVBef-1-1"
+                            style="--color-border: #ED7DAA;"
+                          >
+                            Dragon Fruit
+                          </label>
+                        </li><li
+                          class="f-button__list__item"
+                        >
+                          <input
+                            type="radio"
+                            tabindex="-1"
+                            id="nw_buy_box_6GVBef-1-2"
+                            name="Flavor"
+                            value="Mango"
+                            form="product-form-template--23901756915861__main"
+                            data-position="1"
+                            data-value-id="6566205227157"
+                            
+                              
+                                  
+                                
+                            
+                            
+                          >
+                          <label
+                            tabindex="0"
+                            class="f-button__list__link rounded"
+                            for="nw_buy_box_6GVBef-1-2"
+                            style="--color-border: #fdb302;"
+                          >
+                            Mango
+                          </label>
+                        </li></ul>
+                  </fieldset>
+                </div>
+              </div></div><div class="js wt-product__option nw-buy-box__servings">
+            <div class="wt-product__option__wrapper">
+              <div id="Servings-option-label" class="wt-product__option__title  "><span class="label">Select your plan:</span>
+                  <strong class="value visually-hidden">2 Months</strong></div>
+            </div><div class="wt-product__option__body wt-product__option__body--nw-plans">
+                <fieldset class="js product-form__input" aria-labelledby="Servings-option-label">
+                  <legend class="js product-form__input-title hidden">Servings</legend>
+                  <ul class="nw-buy-box__plans  "><li
+                        class="nw-buy-box__plan"
+                        data-servings-value="1 Month"
+                      >
+                        <input
+                          type="radio"
+                          tabindex="-1"
+                          id="nw_buy_box_6GVBef-2-0"
+                          name="Servings"
+                          value="1 Month"
+                          form="product-form-template--23901756915861__main"
+                          data-position="2"
+                          data-value-id="6566205292693"
+                          
+                            
+                                
+                              
+                          
+                          
+                        >
+                        <label
+                          tabindex="0"
+                          class="nw-buy-box__plan-card"
+                          for="nw_buy_box_6GVBef-2-0"
+                        ><div class="nw-buy-box__plan-header">
+                            <span class="nw-buy-box__plan-radio" aria-hidden="true"></span>
+                            <div class="nw-buy-box__plan-title">
+                              <span class="nw-buy-box__plan-name">1 Month</span><span class="nw-buy-box__plan-servings">(28 Servings)</span></div>
+                            <div class="nw-buy-box__plan-pricing">
+                              <div class="nw-buy-box__plan-prices">
+                                <s
+                                  class="nw-buy-box__plan-compare"
+                                  
+                                >$80</s>
+                                <span class="nw-buy-box__plan-price">$60</span>
+                              </div>
+                              <div class="nw-buy-box__plan-per-day-wrap">
+                                <span
+                                  class="nw-buy-box__plan-per-day"
+                                  
+                                >$2.14 per day</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="nw-buy-box__plan-footer"><div class="nw-buy-box__plan-benefits rte"><div class="metafield-rich_text_field"><ul><li>$60 every 30 days</li><li>Pause or cancel anytime</li></ul></div>
+</div><span class="nw-buy-box__plan-badge">SAVE 25%</span></div>
+                        </label>
+                      </li><li
+                        class="nw-buy-box__plan"
+                        data-servings-value="2 Months"
+                      >
+                        <input
+                          type="radio"
+                          tabindex="-1"
+                          id="nw_buy_box_6GVBef-2-1"
+                          name="Servings"
+                          value="2 Months"
+                          form="product-form-template--23901756915861__main"
+                          data-position="2"
+                          data-value-id="6566205325461"
+                          
+                            
+                                checked
+                              
+                          
+                          
+                        >
+                        <label
+                          tabindex="0"
+                          class="nw-buy-box__plan-card"
+                          for="nw_buy_box_6GVBef-2-1"
+                        ><span class="nw-buy-box__plan-tag">Most Popular</span><div class="nw-buy-box__plan-header">
+                            <span class="nw-buy-box__plan-radio" aria-hidden="true"></span>
+                            <div class="nw-buy-box__plan-title">
+                              <span class="nw-buy-box__plan-name">2 Months</span><span class="nw-buy-box__plan-servings">(56 Servings)</span></div>
+                            <div class="nw-buy-box__plan-pricing">
+                              <div class="nw-buy-box__plan-prices">
+                                <s
+                                  class="nw-buy-box__plan-compare"
+                                  
+                                >$160</s>
+                                <span class="nw-buy-box__plan-price">$96</span>
+                              </div>
+                              <div class="nw-buy-box__plan-per-day-wrap">
+                                <span
+                                  class="nw-buy-box__plan-per-day"
+                                  
+                                >$1.71 per day</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="nw-buy-box__plan-footer"><div class="nw-buy-box__plan-benefits rte"><div class="metafield-rich_text_field"><ul><li>$96 every 60 days</li><li>Pause or cancel anytime</li></ul></div>
+</div><span class="nw-buy-box__plan-badge">SAVE 40%</span></div>
+                        </label>
+                      </li><li
+                        class="nw-buy-box__plan"
+                        data-servings-value="3 Months"
+                      >
+                        <input
+                          type="radio"
+                          tabindex="-1"
+                          id="nw_buy_box_6GVBef-2-2"
+                          name="Servings"
+                          value="3 Months"
+                          form="product-form-template--23901756915861__main"
+                          data-position="2"
+                          data-value-id="6657645150357"
+                          
+                            
+                                
+                              
+                          
+                          
+                        >
+                        <label
+                          tabindex="0"
+                          class="nw-buy-box__plan-card"
+                          for="nw_buy_box_6GVBef-2-2"
+                        ><span class="nw-buy-box__plan-tag">BEST VALUE</span><div class="nw-buy-box__plan-header">
+                            <span class="nw-buy-box__plan-radio" aria-hidden="true"></span>
+                            <div class="nw-buy-box__plan-title">
+                              <span class="nw-buy-box__plan-name">3 Months</span><span class="nw-buy-box__plan-servings">(84 Servings)</span></div>
+                            <div class="nw-buy-box__plan-pricing">
+                              <div class="nw-buy-box__plan-prices">
+                                <s
+                                  class="nw-buy-box__plan-compare"
+                                  
+                                >$240</s>
+                                <span class="nw-buy-box__plan-price">$120</span>
+                              </div>
+                              <div class="nw-buy-box__plan-per-day-wrap">
+                                <span
+                                  class="nw-buy-box__plan-per-day"
+                                  
+                                >$1.43 per day</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="nw-buy-box__plan-footer"><div class="nw-buy-box__plan-benefits rte"><div class="metafield-rich_text_field"><ul><li>$120 every 90 days</li><li>Pause or cancel anytime</li></ul></div>
+</div><span class="nw-buy-box__plan-badge">SAVE 50%</span></div>
+                        </label>
+                      </li><li class="nw-buy-box__plan nw-buy-box__plan--buy-once" data-buy-once-plan>
+                        <input
+                          type="radio"
+                          tabindex="-1"
+                          id="nw_buy_box_6GVBef-buy-once"
+                          name="Servings"
+                          value="14 Servings"
+                          form="product-form-template--23901756915861__main"
+                          data-position="2"
+                          data-nw-buy-once
+                        >
+                        <label
+                          tabindex="0"
+                          class="nw-buy-box__plan-card"
+                          for="nw_buy_box_6GVBef-buy-once"
+                        >
+                          <div class="nw-buy-box__plan-header">
+                            <span class="nw-buy-box__plan-radio" aria-hidden="true"></span>
+                            <div class="nw-buy-box__plan-title">
+                              <span class="nw-buy-box__plan-name">Buy Once</span><span class="nw-buy-box__plan-servings">(14 Servings)</span></div>
+                            <div class="nw-buy-box__plan-pricing">
+                              <div class="nw-buy-box__plan-prices">
+                                <span class="nw-buy-box__plan-price" data-buy-once-unit-price>$40</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="nw-buy-box__buy-once-panel" hidden>
+                            <ul class="nw-buy-box__buy-once-flavors"><li
+                                    class="nw-buy-box__buy-once-flavor"
+                                    data-variant-id="47602239144085"
+                                    data-price="4000"
+                                  >
+                                    <span class="nw-buy-box__buy-once-flavor-name">Dragon Fruit</span>
+                                    <quantity-counter class="nw-buy-box__buy-once-counter counter-wrapper">
+                                      <div class="counter">
+                                        <button
+                                          aria-label="Counter decrease"
+                                          type="button"
+                                          class="js-counter-decrease"
+                                          
+                                        >
+                                          
+  
+                                                   <svg class="svg-icon svg-icon--minus "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Minus">                <rect class="icon-minus" width="54" height="4" rx="2" y="34" x="9"/>            </g>        </svg>                                                    
+
+
+
+
+
+
+                                        </button>
+                                        <input
+                                          type="text"
+                                          name="quantity"
+                                          value="1"
+                                          min="1"
+                                          max="999"
+                                          class="js-counter-quantity"
+                                          aria-label="Counter quantity"
+                                          
+                                        >
+                                        <button
+                                          aria-label="Counter increase"
+                                          type="button"
+                                          class="js-counter-increase"
+                                          
+                                        >
+                                          
+  
+                                               <svg class="svg-icon svg-icon--plus "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Plus2">                <rect class="icon-plus-y" width="54" height="4" rx="2" y="34" x="9"/>                <rect class="icon-plus-x" width="4" height="54" rx="2" y="9" x="34"/>            </g>        </svg>                                                        
+
+
+
+
+
+
+                                        </button>
+                                      </div>
+                                    </quantity-counter>
+                                  </li><li
+                                    class="nw-buy-box__buy-once-flavor"
+                                    data-variant-id="47602239176853"
+                                    data-price="4000"
+                                  >
+                                    <span class="nw-buy-box__buy-once-flavor-name">Mango</span>
+                                    <quantity-counter class="nw-buy-box__buy-once-counter counter-wrapper">
+                                      <div class="counter">
+                                        <button
+                                          aria-label="Counter decrease"
+                                          type="button"
+                                          class="js-counter-decrease"
+                                          
+                                        >
+                                          
+  
+                                                   <svg class="svg-icon svg-icon--minus "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Minus">                <rect class="icon-minus" width="54" height="4" rx="2" y="34" x="9"/>            </g>        </svg>                                                    
+
+
+
+
+
+
+                                        </button>
+                                        <input
+                                          type="text"
+                                          name="quantity"
+                                          value="1"
+                                          min="1"
+                                          max="999"
+                                          class="js-counter-quantity"
+                                          aria-label="Counter quantity"
+                                          
+                                        >
+                                        <button
+                                          aria-label="Counter increase"
+                                          type="button"
+                                          class="js-counter-increase"
+                                          
+                                        >
+                                          
+  
+                                               <svg class="svg-icon svg-icon--plus "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Plus2">                <rect class="icon-plus-y" width="54" height="4" rx="2" y="34" x="9"/>                <rect class="icon-plus-x" width="4" height="54" rx="2" y="9" x="34"/>            </g>        </svg>                                                        
+
+
+
+
+
+
+                                        </button>
+                                      </div>
+                                    </quantity-counter>
+                                  </li></ul>
+                          </div>
+                        </label>
+                      </li></ul>
+                </fieldset>
+              </div></div><script type="application/json">
+          [{"id":47471416869013,"title":"Variety Pack \/ 1 Month","option1":"Variety Pack","option2":"1 Month","option3":null,"sku":"vp1","requires_shipping":true,"taxable":true,"featured_image":{"id":46349196918933,"product_id":9229841399957,"position":1,"created_at":"2026-07-21T11:12:00-07:00","updated_at":"2026-09-21T21:48:58-07:00","alt":null,"width":800,"height":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538","variant_ids":[47471416869013,47471416901781,47471416934549]},"available":true,"name":"START - Variety Pack \/ 1 Month","public_title":"Variety Pack \/ 1 Month","options":["Variety Pack","1 Month"],"price":8000,"weight":0,"compare_at_price":null,"inventory_management":"shopify","barcode":null,"featured_media":{"alt":null,"id":37662511136917,"position":1,"preview_image":{"aspect_ratio":1.0,"height":800,"width":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538"}},"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":6000}],"price":6000,"compare_at_price":8000,"per_delivery_price":6000,"selling_plan_id":3137110165,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47471416901781,"title":"Variety Pack \/ 2 Months","option1":"Variety Pack","option2":"2 Months","option3":null,"sku":"vp2","requires_shipping":true,"taxable":true,"featured_image":{"id":46349196918933,"product_id":9229841399957,"position":1,"created_at":"2026-07-21T11:12:00-07:00","updated_at":"2026-09-21T21:48:58-07:00","alt":null,"width":800,"height":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538","variant_ids":[47471416869013,47471416901781,47471416934549]},"available":true,"name":"START - Variety Pack \/ 2 Months","public_title":"Variety Pack \/ 2 Months","options":["Variety Pack","2 Months"],"price":12800,"weight":0,"compare_at_price":16000,"inventory_management":"shopify","barcode":null,"featured_media":{"alt":null,"id":37662511136917,"position":1,"preview_image":{"aspect_ratio":1.0,"height":800,"width":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538"}},"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":9600}],"price":9600,"compare_at_price":12800,"per_delivery_price":9600,"selling_plan_id":3137142933,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47471416934549,"title":"Variety Pack \/ 3 Months","option1":"Variety Pack","option2":"3 Months","option3":null,"sku":"vp3","requires_shipping":true,"taxable":true,"featured_image":{"id":46349196918933,"product_id":9229841399957,"position":1,"created_at":"2026-07-21T11:12:00-07:00","updated_at":"2026-09-21T21:48:58-07:00","alt":null,"width":800,"height":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538","variant_ids":[47471416869013,47471416901781,47471416934549]},"available":true,"name":"START - Variety Pack \/ 3 Months","public_title":"Variety Pack \/ 3 Months","options":["Variety Pack","3 Months"],"price":16000,"weight":0,"compare_at_price":24000,"inventory_management":"shopify","barcode":null,"featured_media":{"alt":null,"id":37662511136917,"position":1,"preview_image":{"aspect_ratio":1.0,"height":800,"width":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538"}},"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":12000}],"price":12000,"compare_at_price":16000,"per_delivery_price":12000,"selling_plan_id":3137175701,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47391042535573,"title":"Dragon Fruit \/ 1 Month","option1":"Dragon Fruit","option2":"1 Month","option3":null,"sku":"df1","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Dragon Fruit \/ 1 Month","public_title":"Dragon Fruit \/ 1 Month","options":["Dragon Fruit","1 Month"],"price":8000,"weight":0,"compare_at_price":null,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":6000}],"price":6000,"compare_at_price":8000,"per_delivery_price":6000,"selling_plan_id":3137110165,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47391042568341,"title":"Dragon Fruit \/ 2 Months","option1":"Dragon Fruit","option2":"2 Months","option3":null,"sku":"df2","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Dragon Fruit \/ 2 Months","public_title":"Dragon Fruit \/ 2 Months","options":["Dragon Fruit","2 Months"],"price":12800,"weight":0,"compare_at_price":16000,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":9600}],"price":9600,"compare_at_price":12800,"per_delivery_price":9600,"selling_plan_id":3137142933,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47471416803477,"title":"Dragon Fruit \/ 3 Months","option1":"Dragon Fruit","option2":"3 Months","option3":null,"sku":"df3","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Dragon Fruit \/ 3 Months","public_title":"Dragon Fruit \/ 3 Months","options":["Dragon Fruit","3 Months"],"price":16000,"weight":0,"compare_at_price":24000,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":12000}],"price":12000,"compare_at_price":16000,"per_delivery_price":12000,"selling_plan_id":3137175701,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47602239144085,"title":"Dragon Fruit \/ 14 Servings","option1":"Dragon Fruit","option2":"14 Servings","option3":null,"sku":"df14","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Dragon Fruit \/ 14 Servings","public_title":"Dragon Fruit \/ 14 Servings","options":["Dragon Fruit","14 Servings"],"price":4000,"weight":0,"compare_at_price":null,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47391042470037,"title":"Mango \/ 1 Month","option1":"Mango","option2":"1 Month","option3":null,"sku":"m1","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Mango \/ 1 Month","public_title":"Mango \/ 1 Month","options":["Mango","1 Month"],"price":8000,"weight":0,"compare_at_price":null,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":6000}],"price":6000,"compare_at_price":8000,"per_delivery_price":6000,"selling_plan_id":3137110165,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47391042502805,"title":"Mango \/ 2 Months","option1":"Mango","option2":"2 Months","option3":null,"sku":"m2","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Mango \/ 2 Months","public_title":"Mango \/ 2 Months","options":["Mango","2 Months"],"price":12800,"weight":0,"compare_at_price":16000,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":9600}],"price":9600,"compare_at_price":12800,"per_delivery_price":9600,"selling_plan_id":3137142933,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47471416770709,"title":"Mango \/ 3 Months","option1":"Mango","option2":"3 Months","option3":null,"sku":"m3","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Mango \/ 3 Months","public_title":"Mango \/ 3 Months","options":["Mango","3 Months"],"price":16000,"weight":0,"compare_at_price":24000,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":12000}],"price":12000,"compare_at_price":16000,"per_delivery_price":12000,"selling_plan_id":3137175701,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}},{"id":47602239176853,"title":"Mango \/ 14 Servings","option1":"Mango","option2":"14 Servings","option3":null,"sku":"m14","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"START - Mango \/ 14 Servings","public_title":"Mango \/ 14 Servings","options":["Mango","14 Servings"],"price":4000,"weight":0,"compare_at_price":null,"inventory_management":"shopify","barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1}}]
+        </script>
+        <script type="application/json" data-selected-variant>
+          {"id":47471416901781,"title":"Variety Pack \/ 2 Months","option1":"Variety Pack","option2":"2 Months","option3":null,"sku":"vp2","requires_shipping":true,"taxable":true,"featured_image":{"id":46349196918933,"product_id":9229841399957,"position":1,"created_at":"2026-07-21T11:12:00-07:00","updated_at":"2026-09-21T21:48:58-07:00","alt":null,"width":800,"height":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538","variant_ids":[47471416869013,47471416901781,47471416934549]},"available":true,"name":"START - Variety Pack \/ 2 Months","public_title":"Variety Pack \/ 2 Months","options":["Variety Pack","2 Months"],"price":12800,"weight":0,"compare_at_price":16000,"inventory_management":"shopify","barcode":null,"featured_media":{"alt":null,"id":37662511136917,"position":1,"preview_image":{"aspect_ratio":1.0,"height":800,"width":800,"src":"\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538"}},"requires_selling_plan":false,"selling_plan_allocations":[{"price_adjustments":[{"position":1,"price":9600}],"price":9600,"compare_at_price":12800,"per_delivery_price":9600,"selling_plan_id":3137142933,"selling_plan_group_id":"6c819509c8de19993a9ff16dd38b8fb2fa1a7ee2"}],"quantity_rule":{"min":1,"max":null,"increment":1}}
+        </script>
+      </variant-options>
+
+      <script type="application/json" data-nw-buy-box-variants>
+        [{
+            "id": 47471416869013,
+            "option1": "Variety Pack",
+            "option2": "1 Month",
+            "option3": null,
+            "title": "Variety Pack \/ 1 Month",
+            "plan_name": "1 Month",
+            "flavor_name": "Variety Pack",
+            "is_14_servings": false,
+            "servings": "28 Servings",
+            "per_day_text": "$2.14 per day",
+            "tag": null,
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$60 every 30 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 6000,
+            "subscription_price_formatted": "$60",
+            "compare_price": 8000,
+            "compare_price_formatted": "$80",
+            "discount_percent": 25,
+            "selling_plan_id": 3137110165,
+            "one_time_price": 8000,
+            "one_time_price_formatted": "$80",
+            "one_time_compare_price": null,
+            "one_time_compare_price_formatted": "",
+            "one_time_show_compare": false,
+            "available": true
+          },{
+            "id": 47471416901781,
+            "option1": "Variety Pack",
+            "option2": "2 Months",
+            "option3": null,
+            "title": "Variety Pack \/ 2 Months",
+            "plan_name": "2 Months",
+            "flavor_name": "Variety Pack",
+            "is_14_servings": false,
+            "servings": "56 Servings",
+            "per_day_text": "$1.71 per day",
+            "tag": "Most Popular",
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$96 every 60 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 9600,
+            "subscription_price_formatted": "$96",
+            "compare_price": 16000,
+            "compare_price_formatted": "$160",
+            "discount_percent": 40,
+            "selling_plan_id": 3137142933,
+            "one_time_price": 12800,
+            "one_time_price_formatted": "$128",
+            "one_time_compare_price": 16000,
+            "one_time_compare_price_formatted": "$160",
+            "one_time_show_compare": true,
+            "available": true
+          },{
+            "id": 47471416934549,
+            "option1": "Variety Pack",
+            "option2": "3 Months",
+            "option3": null,
+            "title": "Variety Pack \/ 3 Months",
+            "plan_name": "3 Months",
+            "flavor_name": "Variety Pack",
+            "is_14_servings": false,
+            "servings": "84 Servings",
+            "per_day_text": "$1.43 per day",
+            "tag": "BEST VALUE",
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$120 every 90 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 12000,
+            "subscription_price_formatted": "$120",
+            "compare_price": 24000,
+            "compare_price_formatted": "$240",
+            "discount_percent": 50,
+            "selling_plan_id": 3137175701,
+            "one_time_price": 16000,
+            "one_time_price_formatted": "$160",
+            "one_time_compare_price": 24000,
+            "one_time_compare_price_formatted": "$240",
+            "one_time_show_compare": true,
+            "available": true
+          },{
+            "id": 47391042535573,
+            "option1": "Dragon Fruit",
+            "option2": "1 Month",
+            "option3": null,
+            "title": "Dragon Fruit \/ 1 Month",
+            "plan_name": "1 Month",
+            "flavor_name": "Dragon Fruit",
+            "is_14_servings": false,
+            "servings": "28 Servings",
+            "per_day_text": "$2.14 per day",
+            "tag": null,
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$60 every 30 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 6000,
+            "subscription_price_formatted": "$60",
+            "compare_price": 8000,
+            "compare_price_formatted": "$80",
+            "discount_percent": 25,
+            "selling_plan_id": 3137110165,
+            "one_time_price": 8000,
+            "one_time_price_formatted": "$80",
+            "one_time_compare_price": null,
+            "one_time_compare_price_formatted": "",
+            "one_time_show_compare": false,
+            "available": true
+          },{
+            "id": 47391042568341,
+            "option1": "Dragon Fruit",
+            "option2": "2 Months",
+            "option3": null,
+            "title": "Dragon Fruit \/ 2 Months",
+            "plan_name": "2 Months",
+            "flavor_name": "Dragon Fruit",
+            "is_14_servings": false,
+            "servings": "56 Servings",
+            "per_day_text": "$1.71 per day",
+            "tag": "Most Popular",
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$96 every 60 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 9600,
+            "subscription_price_formatted": "$96",
+            "compare_price": 16000,
+            "compare_price_formatted": "$160",
+            "discount_percent": 40,
+            "selling_plan_id": 3137142933,
+            "one_time_price": 12800,
+            "one_time_price_formatted": "$128",
+            "one_time_compare_price": 16000,
+            "one_time_compare_price_formatted": "$160",
+            "one_time_show_compare": true,
+            "available": true
+          },{
+            "id": 47471416803477,
+            "option1": "Dragon Fruit",
+            "option2": "3 Months",
+            "option3": null,
+            "title": "Dragon Fruit \/ 3 Months",
+            "plan_name": "3 Months",
+            "flavor_name": "Dragon Fruit",
+            "is_14_servings": false,
+            "servings": "84 Servings",
+            "per_day_text": "$1.43 per day",
+            "tag": "BEST VALUE",
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$120 every 90 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 12000,
+            "subscription_price_formatted": "$120",
+            "compare_price": 24000,
+            "compare_price_formatted": "$240",
+            "discount_percent": 50,
+            "selling_plan_id": 3137175701,
+            "one_time_price": 16000,
+            "one_time_price_formatted": "$160",
+            "one_time_compare_price": 24000,
+            "one_time_compare_price_formatted": "$240",
+            "one_time_show_compare": true,
+            "available": true
+          },{
+            "id": 47602239144085,
+            "option1": "Dragon Fruit",
+            "option2": "14 Servings",
+            "option3": null,
+            "title": "Dragon Fruit \/ 14 Servings",
+            "plan_name": "14 Servings",
+            "flavor_name": "Dragon Fruit",
+            "is_14_servings": true,
+            "servings": "14 Servings",
+            "per_day_text": null,
+            "tag": null,
+            "subscription_benefits": "\n",
+            "subscription_price": 4000,
+            "subscription_price_formatted": "$40",
+            "compare_price": 4000,
+            "compare_price_formatted": "$40",
+            "discount_percent": 0,
+            "selling_plan_id": null,
+            "one_time_price": 4000,
+            "one_time_price_formatted": "$40",
+            "one_time_compare_price": null,
+            "one_time_compare_price_formatted": "",
+            "one_time_show_compare": false,
+            "available": true
+          },{
+            "id": 47391042470037,
+            "option1": "Mango",
+            "option2": "1 Month",
+            "option3": null,
+            "title": "Mango \/ 1 Month",
+            "plan_name": "1 Month",
+            "flavor_name": "Mango",
+            "is_14_servings": false,
+            "servings": "28 Servings",
+            "per_day_text": "$2.14 per day",
+            "tag": null,
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$60 every 30 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 6000,
+            "subscription_price_formatted": "$60",
+            "compare_price": 8000,
+            "compare_price_formatted": "$80",
+            "discount_percent": 25,
+            "selling_plan_id": 3137110165,
+            "one_time_price": 8000,
+            "one_time_price_formatted": "$80",
+            "one_time_compare_price": null,
+            "one_time_compare_price_formatted": "",
+            "one_time_show_compare": false,
+            "available": true
+          },{
+            "id": 47391042502805,
+            "option1": "Mango",
+            "option2": "2 Months",
+            "option3": null,
+            "title": "Mango \/ 2 Months",
+            "plan_name": "2 Months",
+            "flavor_name": "Mango",
+            "is_14_servings": false,
+            "servings": "56 Servings",
+            "per_day_text": "$1.71 per day",
+            "tag": "Most Popular",
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$96 every 60 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 9600,
+            "subscription_price_formatted": "$96",
+            "compare_price": 16000,
+            "compare_price_formatted": "$160",
+            "discount_percent": 40,
+            "selling_plan_id": 3137142933,
+            "one_time_price": 12800,
+            "one_time_price_formatted": "$128",
+            "one_time_compare_price": 16000,
+            "one_time_compare_price_formatted": "$160",
+            "one_time_show_compare": true,
+            "available": true
+          },{
+            "id": 47471416770709,
+            "option1": "Mango",
+            "option2": "3 Months",
+            "option3": null,
+            "title": "Mango \/ 3 Months",
+            "plan_name": "3 Months",
+            "flavor_name": "Mango",
+            "is_14_servings": false,
+            "servings": "84 Servings",
+            "per_day_text": "$1.43 per day",
+            "tag": "BEST VALUE",
+            "subscription_benefits": "\u003cdiv class=\"metafield-rich_text_field\"\u003e\u003cul\u003e\u003cli\u003e$120 every 90 days\u003c\/li\u003e\u003cli\u003ePause or cancel anytime\u003c\/li\u003e\u003c\/ul\u003e\u003c\/div\u003e\n",
+            "subscription_price": 12000,
+            "subscription_price_formatted": "$120",
+            "compare_price": 24000,
+            "compare_price_formatted": "$240",
+            "discount_percent": 50,
+            "selling_plan_id": 3137175701,
+            "one_time_price": 16000,
+            "one_time_price_formatted": "$160",
+            "one_time_compare_price": 24000,
+            "one_time_compare_price_formatted": "$240",
+            "one_time_show_compare": true,
+            "available": true
+          },{
+            "id": 47602239176853,
+            "option1": "Mango",
+            "option2": "14 Servings",
+            "option3": null,
+            "title": "Mango \/ 14 Servings",
+            "plan_name": "14 Servings",
+            "flavor_name": "Mango",
+            "is_14_servings": true,
+            "servings": "14 Servings",
+            "per_day_text": null,
+            "tag": null,
+            "subscription_benefits": "\n",
+            "subscription_price": 4000,
+            "subscription_price_formatted": "$40",
+            "compare_price": 4000,
+            "compare_price_formatted": "$40",
+            "discount_percent": 0,
+            "selling_plan_id": null,
+            "one_time_price": 4000,
+            "one_time_price_formatted": "$40",
+            "one_time_compare_price": null,
+            "one_time_compare_price_formatted": "",
+            "one_time_show_compare": false,
+            "available": true
+          }]
+      </script><input
+          type="hidden"
+          name="selling_plan"
+          form="product-form-template--23901756915861__main"
+          value="3137142933"
+          data-nw-selling-plan
+        ></div>
+</div>
+
+<div
+                class="wt-product__add-to-cart_form main-product__buy-buttons--container    wt-product__add-to-cart_form--full-width"
+                style="display:flex;justify-content:center;align-items:center"
+                data-block-id="buy_buttons"
+              >
+                
+                
+                <product-form
+                  class="wt-product__add-to-cart"
+                  data-hide-errors="false"
+                >
+                  <div class="product-form__error-message-wrapper" role="alert" hidden>
+                    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-error" viewBox="0 0 13 13" width="28" height="28">
+  <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+  <circle cx="6.5" cy="6.5" r="5.5" fill="var(--color-error-text)" stroke="var(--color-error-text)" stroke-width="0.7"/>
+  <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+  <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7"/>
+</svg>
+
+                    <span class="product-form__error-message"></span>
+                  </div><form method="post" action="/cart/add" id="product-form-template--23901756915861__main" accept-charset="UTF-8" class="wt-product__add-to-cart_form form" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" />
+                    <div class="wt-product__add-to-cart_form--wrapper product-form__buttons">
+                      
+
+                      
+                      
+
+                      <input
+                        type="hidden"
+                        name="id"
+                        value="47471416901781"
+                      >
+                      <button
+                        aria-label="Add to cart
+"
+                        id="ProductSubmitButton-template--23901756915861__main"
+                        type="submit"
+                        name="add"
+                        class="js-add-to-cart product-form__submit wt-button wt-button--full-width wt-button--primary"
+                        
+                        
+                          data-custom-add-label="Add to cart"
+                        
+                      >
+                        
+                        <span>Add to cart
+</span>
+                        
+
+<div class="loading-overlay__spinner hidden">
+  <div class="lds-ring" aria-hidden="true">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+                      </button>
+                    </div>
+                    
+<input type="hidden" name="product-id" value="9229841399957" /><input type="hidden" name="section-id" value="template--23901756915861__main" /></form><div class="product-form__error-message-wrapper">
+                    <p class="product-form__error-message"></p>
+                  </div>
+                </product-form>
+              </div>
+
+              
+              
+
+              
+
+              
+
+              <div
+                class="wt-product__features wt-product__bulletpoints "
+                data-block-id="bulletpoints_UCQQCR"
+                
+                not-quick-add
+              >
+                <ul class="wt-product__features__list wt-product__features--custom-icon">
+                  
+                    <li class="wt-product__features__item">
+                      
+                        <span class="wt-product__features__icon">
+                          
+                            
+  
+                                                                                   <svg class="svg-icon svg-icon--check wt-product__features__icon-svg"        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" style="" width="72" height="72" viewBox="0 0 72 72">            <g>                <path stroke="null" d="m25.73166,49.0691l-14.3458,-14.3458l-4.88592,4.84922l19.23631,19.23172l41.28947,-41.28947l-4.85381,-4.84922l-36.44025,36.40355z" class="icon-path-check"/>            </g>        </svg>                    
+
+
+
+
+
+
+                          
+                        </span>
+                      
+                      FREE shipping ($8 value)
+                    </li>
+                  
+                    <li class="wt-product__features__item">
+                      
+                        <span class="wt-product__features__icon">
+                          
+                            
+  
+                                                                                   <svg class="svg-icon svg-icon--check wt-product__features__icon-svg"        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" style="" width="72" height="72" viewBox="0 0 72 72">            <g>                <path stroke="null" d="m25.73166,49.0691l-14.3458,-14.3458l-4.88592,4.84922l19.23631,19.23172l41.28947,-41.28947l-4.85381,-4.84922l-36.44025,36.40355z" class="icon-path-check"/>            </g>        </svg>                    
+
+
+
+
+
+
+                          
+                        </span>
+                      
+                      
+100% money-back guarantee
+                    </li>
+                  
+                </ul>
+              </div>
+              <collapsible-section
+                class="wt-collapse wt-collapse--always  "
+                
+                data-block-id="collapsible_tab_cAT6Ne"
+                data-toggle-tabindex="button, [href], input, select">
+                <div
+                  class="wt-collapse__trigger "
+                  role="button"
+                  tabindex="0"
+                  data-open="false"
+                  aria-expanded="false"
+                  aria-controls="CollapsibleTab-collapsible_tab_cAT6Ne"
+                >
+                  <div class="wt-collapse__trigger__text">
+                    
+                    <span class="wt-collapse__trigger__title">INGREDIENTS</span>
+                  </div>
+                  <div class="wt-icon" aria-hidden="true">
+                    
+  
+                                               <svg class="svg-icon svg-icon--plus "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Plus2">                <rect class="icon-plus-y" width="54" height="4" rx="2" y="34" x="9"/>                <rect class="icon-plus-x" width="4" height="54" rx="2" y="9" x="34"/>            </g>        </svg>                                                        
+
+
+
+
+
+
+                  </div>
+                </div>
+                <div class="wt-collapse__target" id="CollapsibleTab-collapsible_tab_cAT6Ne">
+                  <div class="wt-collapse__target--text" data-block-id-for-variant-metafield="collapsible_tab_cAT6Ne">
+                    <div class="wt-collapse__target__content rte">
+                      
+                        <ul><li><strong>Niacin  - </strong>20 mg</li><li><strong>Vitamin B6  - </strong>5 mg</li><li><strong>Vitamin B12 (as Methylcobalamin)</strong> - 250 mcg</li><li><strong>Pantothenic Acid </strong> - 25 mg</li><li><strong>Magnesium</strong> - 50 mg</li><li><strong>Sodium</strong> - 200 mg</li><li><strong>Potassium</strong> - 180 mg</li><li><strong>Creatine Monohydrate</strong> - 5 g</li><li><strong>START Blend </strong>- 2.05 g (<strong>N-Acetyl L-Tyrosine, Alpha GPC, Caffeine from Green Tea, Rhodiola Rosea, L-Phenylalanine, L-Theanine, Huperzine A</strong></li></ul>
+                      
+                      
+                    </div>
+                  </div>
+                </div>
+              </collapsible-section>
+            
+<div data-block-id="separator_pEEMHg">
+                <hr
+                  class="wt-separator__line wt-product__separator  "
+                  style="
+                            background-color: #ffffff;
+                    
+                  "
+                  not-quick-add
+                >
+              </div>
+              <collapsible-section
+                class="wt-collapse wt-collapse--always  "
+                
+                data-block-id="collapsible_tab_gtDEnM"
+                data-toggle-tabindex="button, [href], input, select">
+                <div
+                  class="wt-collapse__trigger "
+                  role="button"
+                  tabindex="0"
+                  data-open="false"
+                  aria-expanded="false"
+                  aria-controls="CollapsibleTab-collapsible_tab_gtDEnM"
+                >
+                  <div class="wt-collapse__trigger__text">
+                    
+                    <span class="wt-collapse__trigger__title">HOW TO TAKE</span>
+                  </div>
+                  <div class="wt-icon" aria-hidden="true">
+                    
+  
+                                               <svg class="svg-icon svg-icon--plus "        aria-hidden="true"        id=""        focusable="false"        role="presentation"        xmlns="http://www.w3.org/2000/svg"        data-icon-theme="option_2" width="72" height="72" viewBox="0 0 72 72" >                    <title></title>                <g id="Plus2">                <rect class="icon-plus-y" width="54" height="4" rx="2" y="34" x="9"/>                <rect class="icon-plus-x" width="4" height="54" rx="2" y="9" x="34"/>            </g>        </svg>                                                        
+
+
+
+
+
+
+                  </div>
+                </div>
+                <div class="wt-collapse__target" id="CollapsibleTab-collapsible_tab_gtDEnM">
+                  <div class="wt-collapse__target--text" data-block-id-for-variant-metafield="collapsible_tab_gtDEnM">
+                    <div class="wt-collapse__target__content rte">
+                      
+                        <p>Adults should mix up to one sachet with 10–20 oz of water and enjoy. Everyone responds differently, if you are sensitive to stimulants, consider starting with 1/2 a sachet and adjusting based on how you feel. Do not consume more than one sachet per day.</p>
+                      
+                      
+                    </div>
+                  </div>
+                </div>
+              </collapsible-section>
+            
+</div>
+    </section>
+
+    
+      <sticky-buy-button class="wt-product__sticky-buy 
+         
+        
+         wt-product__sticky-buy--mobile 
+         wt-product__sticky-buy--shadow "
+      
+      >
+        <div class="wt-product__sticky-buy__wrapper">
+          
+          <div class="wt-product__sticky-buy__product">
+            
+            
+              <img
+                srcset="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=80 80w, https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=160 160w, https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=320 320w"
+                
+                sizes="(max-width: 320px) 100vw, 240px"
+                src="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=240"
+                alt="START"
+                loading="lazy"
+                height="800"
+                width="800"
+                id="sticky-image-template--23901756915861__main"
+              >
+            
+            
+            <div class="wt-product__sticky-buy__product-info">
+              
+                <div class="card__title">
+                  <a href="/products/start">START</a>
+                </div>
+              
+              
+              <div id="sticky-price-template--23901756915861__main"><div
+  class="
+    price "
+>
+  <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
+        <span class="price-item price-item--regular wt-product__price__final wt-product__price__final">
+          $80.00
+        </span></div>
+    <div class="price__sale  ">
+      <div class="price__sale__details-wrapper">
+        <span class="price-item price-item--sale price-item--last wt-product__price__final">
+          $80.00
+        </span>
+        
+      </div>
+        <span class="visually-hidden visually-hidden--inline">Sale price</span>
+        <div class="price__details">
+          <span class="visually-hidden visually-hidden--inline">Regular price</span>
+        </div>
+        <span>
+          <s class="price-item price-item--regular price-item--lower wt-product__price__compare ">
+            
+              
+            
+          </s>
+        </span></div>
+    <small class="unit-price caption hidden">
+      <span class="visually-hidden">Unit price</span>
+      <span class="price-item price-item--last">
+        
+      </span>
+    </small>
+  </div></div>
+</div>
+              
+            </div>
+          
+          </div>
+          
+          <button
+            aria-label="Add to cart"
+            class="js-add-to-cart wt-product__sticky-buy__button wt-button wt-button--full-width wt-button--primary  wt-button--secondary 
+            "
+            
+          >
+            
+
+            <span>
+            
+                Choose options
+              
+            </span>
+            
+
+<div class="loading-overlay__spinner hidden">
+  <div class="lds-ring" aria-hidden="true">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+          </button>
+        </div>
+      </sticky-buy-button>
+    
+  </div>
+</section>
+
+
+
+
+<script type="application/ld+json">
+    {
+      "@context": "http://schema.org/",
+      "@type": "Product",
+      "name": "START",
+    "url": "https:\/\/drinkstartstop.com\/products\/start",
+    "image": [
+        "https:\/\/drinkstartstop.com\/cdn\/shop\/files\/95_back_in_stock.png?v=1790052538\u0026width=1920"
+      ],
+    "description": "",
+    "sku": "vp1",
+    "brand": {
+      "@type": "Brand",
+      "name": "START STOP"
+    },
+    "offers": [{
+          "@type" : "Offer","sku": "vp1","availability" : "http://schema.org/InStock",
+          "price" : 80.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47471416869013"
+        },
+{
+          "@type" : "Offer","sku": "vp2","availability" : "http://schema.org/InStock",
+          "price" : 128.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47471416901781"
+        },
+{
+          "@type" : "Offer","sku": "vp3","availability" : "http://schema.org/InStock",
+          "price" : 160.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47471416934549"
+        },
+{
+          "@type" : "Offer","sku": "df1","availability" : "http://schema.org/InStock",
+          "price" : 80.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47391042535573"
+        },
+{
+          "@type" : "Offer","sku": "df2","availability" : "http://schema.org/InStock",
+          "price" : 128.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47391042568341"
+        },
+{
+          "@type" : "Offer","sku": "df3","availability" : "http://schema.org/InStock",
+          "price" : 160.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47471416803477"
+        },
+{
+          "@type" : "Offer","sku": "df14","availability" : "http://schema.org/InStock",
+          "price" : 40.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47602239144085"
+        },
+{
+          "@type" : "Offer","sku": "m1","availability" : "http://schema.org/InStock",
+          "price" : 80.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47391042470037"
+        },
+{
+          "@type" : "Offer","sku": "m2","availability" : "http://schema.org/InStock",
+          "price" : 128.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47391042502805"
+        },
+{
+          "@type" : "Offer","sku": "m3","availability" : "http://schema.org/InStock",
+          "price" : 160.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47471416770709"
+        },
+{
+          "@type" : "Offer","sku": "m14","availability" : "http://schema.org/InStock",
+          "price" : 40.0,
+          "priceCurrency" : "USD",
+          "url" : "https:\/\/drinkstartstop.com\/products\/start?variant=47602239176853"
+        }
+]
+  }
+</script>
+
+
+
+
+
+<style> #shopify-section-template--23901756915861__main ul.wt-product__features__list.wt-product__features--custom-icon {display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;} #shopify-section-template--23901756915861__main ul.wt-product__features__list.wt-product__features--custom-icon .wt-product__features__icon {color: #c28d3f;} </style></section><section id="shopify-section-template--23901756915861__image_banner_zztaV4" class="shopify-section section-image-banner">
+
+    </main>
+
+    <!-- Late-cascade overrides for standalone slider, accordion, responsive layout, lightbox & cart drawer -->
+    <style>
+      /* Vertical spacing around PDP section */
+      #shopify-section-template--23901756915861__main {
+        padding-top: 48px !important;
+        padding-bottom: 48px !important;
+      }
+
+      /* 1. Gallery & Slider */
+      #MediaGallery-template--23901756915861__main .wt-product__gallery__loader {
+        display: none !important;
+      }
+      #MediaGallery-template--23901756915861__main [data-gallery] {
+        overflow: hidden !important;
+        position: relative !important;
+        width: 100%;
+      }
+      #MediaGallery-template--23901756915861__main [data-gallery] > ul[data-swiper-container] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        list-style: none !important;
+        will-change: transform;
+      }
+      #MediaGallery-template--23901756915861__main [data-gallery] > ul[data-swiper-container] > li[data-swiper-slide] {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      #MediaGallery-template--23901756915861__main [data-gallery] > ul[data-swiper-container] > li[data-swiper-slide] img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+      #MediaGallery-template--23901756915861__main [data-thumbs] .wt-slider__nav-btn {
+        display: none !important;
+      }
+      #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-prev,
+      #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-next {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: absolute !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 10 !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        background: rgba(255, 255, 255, 0.85) !important;
+        border-radius: 50% !important;
+        width: 36px !important;
+        height: 36px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      }
+      #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-prev { left: 10px !important; }
+      #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-next { right: 10px !important; }
+      #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-prev svg,
+      #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-next svg {
+        width: 18px !important;
+        height: 18px !important;
+      }
+      #MediaGallery-template--23901756915861__main .swiper-button-prev.is-disabled,
+      #MediaGallery-template--23901756915861__main .swiper-button-next.is-disabled {
+        opacity: 0.35 !important;
+        pointer-events: none !important;
+      }
+      #MediaGallery-template--23901756915861__main .swiper-pagination {
+        position: absolute !important;
+        bottom: 12px !important;
+        right: 12px !important;
+        left: auto !important;
+        width: auto !important;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        z-index: 6;
+      }
+      /* Thumbnails */
+      #MediaGallery-template--23901756915861__main [data-thumbs] {
+        display: block !important;
+      }
+      #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list {
+        display: flex !important;
+        gap: 8px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        list-style: none !important;
+      }
+      #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item {
+        cursor: pointer !important;
+        opacity: 0.55;
+        transition: opacity 0.2s ease, transform 0.15s ease;
+        border-radius: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item:hover,
+      #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item.is-active {
+        opacity: 1 !important;
+      }
+      #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item.is-active {
+        outline: 2px solid #000000;
+        outline-offset: -2px;
+      }
+      #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Desktop Gallery Layout (>= 901px) */
+      @media (min-width: 901px) {
+        #MediaGallery-template--23901756915861__main.wt-product__gallery--carousel-vertical {
+          display: flex !important;
+          flex-direction: row-reverse !important;
+          align-items: flex-start !important;
+          gap: 12px !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-gallery] {
+          flex: 1 1 auto !important;
+          min-width: 0 !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs] {
+          flex: 0 0 76px !important;
+          width: 76px !important;
+          max-height: 540px !important;
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+          scrollbar-width: none !important;
+          -ms-overflow-style: none !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs]::-webkit-scrollbar {
+          display: none !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list {
+          flex-direction: column !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item {
+          width: 76px !important;
+          height: 76px !important;
+        }
+      }
+
+      /* Mobile & Tablet Responsive (<= 900px) */
+      @media (max-width: 900px) {
+        body {
+          padding-bottom: 84px;
+        }
+        .wt-product.wt-product--carousel-vertical {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 16px !important;
+        }
+        #MediaGallery-template--23901756915861__main.wt-product__gallery--carousel-vertical {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 10px !important;
+          width: 100% !important;
+          padding: 0 !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs] {
+          order: 2 !important;
+          width: 100% !important;
+          overflow-x: auto !important;
+          overflow-y: hidden !important;
+          padding: 2px 12px !important;
+          box-sizing: border-box !important;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs]::-webkit-scrollbar {
+          display: none;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list {
+          flex-direction: row !important;
+          width: max-content !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item {
+          width: 64px !important;
+          height: 64px !important;
+        }
+        .wt-product__main {
+          padding-left: 16px !important;
+          padding-right: 16px !important;
+          box-sizing: border-box !important;
+          width: 100% !important;
+        }
+        .nw-buy-box__plan-card {
+          padding: 12px !important;
+        }
+      }
+
+      /* 2. Collapsible Accordions (Guaranteed expand/collapse over main.css) */
+      collapsible-section .wt-collapse__trigger {
+        cursor: pointer !important;
+        user-select: none;
+      }
+      collapsible-section .wt-collapse__target {
+        display: block !important;
+        max-height: 0 !important;
+        height: auto !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        visibility: hidden !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        transition: max-height 0.32s ease, opacity 0.25s ease !important;
+      }
+      collapsible-section.is-open .wt-collapse__target,
+      collapsible-section .wt-collapse__trigger[data-open="true"] + .wt-collapse__target {
+        max-height: 1200px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      collapsible-section .wt-collapse__target__content {
+        padding-bottom: 14px;
+      }
+      collapsible-section.is-open .icon-plus-x,
+      collapsible-section .wt-collapse__trigger[data-open="true"] .icon-plus-x {
+        opacity: 0 !important;
+        transition: opacity 0.2s ease;
+      }
+
+      /* 3. Sticky Buy Bar */
+      sticky-buy-button.wt-product__sticky-buy {
+        position: fixed !important;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        transform: translateY(100%);
+        transition: transform 0.25s ease;
+      }
+      sticky-buy-button.wt-product__sticky-buy.show {
+        transform: translateY(0);
+      }
+
+      /* 4. Lightbox Modal */
+      .proto-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.88);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .proto-lightbox.is-open { display: flex; }
+      .proto-lightbox__img {
+        max-width: 90vw;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 8px;
+        background: #f9f7f3;
+      }
+      .proto-lightbox__close,
+      .proto-lightbox__prev,
+      .proto-lightbox__next {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.92);
+        color: #000;
+        border: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .proto-lightbox__close { top: 20px; right: 20px; }
+      .proto-lightbox__prev { left: 20px; top: 50%; transform: translateY(-50%); }
+      .proto-lightbox__next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+      /* 5. Static Cart Drawer */
+      .proto-cart-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 9990;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+      .proto-cart-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .proto-cart-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(420px, 100vw);
+        background: #f9f7f3;
+        z-index: 9995;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        display: flex;
+        flex-direction: column;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+        color: #000;
+        font-family: Inter, sans-serif;
+      }
+      .proto-cart-drawer.is-open { transform: translateX(0); }
+      .proto-cart-drawer__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      }
+      .proto-cart-drawer__title { font-size: 16px; font-weight: 700; margin: 0; }
+      .proto-cart-drawer__close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+        color: #000;
+        padding: 4px 8px;
+      }
+      .proto-cart-drawer__body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+      .proto-cart-item {
+        display: flex;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .proto-cart-item__img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #fff;
+        flex-shrink: 0;
+      }
+      .proto-cart-item__info { flex: 1; min-width: 0; }
+      .proto-cart-item__name { font-weight: 700; font-size: 14px; margin: 0 0 4px; }
+      .proto-cart-item__meta { font-size: 12px; color: #444; margin: 0 0 8px; }
+      .proto-cart-item__controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .proto-cart-qty {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 4px;
+        background: #fff;
+      }
+      .proto-cart-qty button {
+        background: none;
+        border: none;
+        width: 26px;
+        height: 26px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .proto-cart-qty span { padding: 0 8px; font-size: 13px; font-weight: 600; }
+      .proto-cart-item__price { font-weight: 700; font-size: 14px; }
+      .proto-cart-drawer__footer {
+        padding: 16px 20px;
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+        background: #fff;
+      }
+      .proto-cart-subtotal {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .proto-cart-checkout-btn {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 6px;
+        background: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%);
+        color: #000;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .proto-cart-empty {
+        text-align: center;
+        padding: 40px 16px;
+        color: #555;
+        font-size: 14px;
+      }
+    </style>
+
+    <!-- Static Lightbox Modal -->
+    <div class="proto-lightbox" id="protoLightbox" role="dialog" aria-modal="true" aria-label="Product image zoom">
+      <button type="button" class="proto-lightbox__close" id="protoLightboxClose" aria-label="Close">&times;</button>
+      <button type="button" class="proto-lightbox__prev" id="protoLightboxPrev" aria-label="Previous image">&#8249;</button>
+      <img class="proto-lightbox__img" id="protoLightboxImg" src="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=500" alt="START">
+      <button type="button" class="proto-lightbox__next" id="protoLightboxNext" aria-label="Next image">&#8250;</button>
+    </div>
+
+    <!-- Static Cart Drawer -->
+    <div class="proto-cart-backdrop" id="protoCartBackdrop"></div>
+    <aside class="proto-cart-drawer" id="protoCartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="proto-cart-drawer__header">
+        <h2 class="proto-cart-drawer__title">Your Cart (<span id="protoCartCount">0</span>)</h2>
+        <button type="button" class="proto-cart-drawer__close" id="protoCartClose" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="proto-cart-drawer__body" id="protoCartBody"></div>
+      <div class="proto-cart-drawer__footer" id="protoCartFooter" style="display:none;">
+        <div class="proto-cart-subtotal">
+          <span>Subtotal</span>
+          <span id="protoCartSubtotal">$0.00</span>
+        </div>
+        <button type="button" class="proto-cart-checkout-btn" id="protoCartCheckout">Proceed to Checkout (Static Prototype)</button>
+      </div>
+    </aside>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // 1. GALLERY CAROUSEL + THUMBNAILS + LIGHTBOX
+        const gallerySection = document.getElementById('MediaGallery-template--23901756915861__main');
+        if (gallerySection) {
+          const mainWrapper = gallerySection.querySelector('[data-gallery] > ul[data-swiper-container]');
+          const mainSlides = Array.from(gallerySection.querySelectorAll('[data-gallery] > ul[data-swiper-container] > li[data-swiper-slide]'));
+          const thumbSlides = Array.from(gallerySection.querySelectorAll('[data-thumbs] li[data-swiper-slide]'));
+          const thumbsContainer = gallerySection.querySelector('[data-thumbs]');
+          const prevBtn = gallerySection.querySelector('[data-gallery] > .wt-slider__nav-prev');
+          const nextBtn = gallerySection.querySelector('[data-gallery] > .wt-slider__nav-next');
+          const paginationEl = gallerySection.querySelector('.swiper-pagination');
+          let currentIndex = 0;
+          let wasDragged = false;
+
+          function goToSlide(index) {
+            if (!mainSlides.length) return;
+            currentIndex = Math.max(0, Math.min(index, mainSlides.length - 1));
+            if (mainWrapper) {
+              mainWrapper.style.transform = 'translate3d(-' + (currentIndex * 100) + '%, 0, 0)';
+            }
+            thumbSlides.forEach((thumb, i) => {
+              thumb.classList.toggle('is-active', i === currentIndex);
+              thumb.classList.toggle('swiper-slide-thumb-active', i === currentIndex);
+            });
+            const activeThumb = thumbSlides[currentIndex];
+            if (activeThumb && thumbsContainer) {
+              const isHorizontal = thumbsContainer.scrollWidth > thumbsContainer.clientWidth + 4;
+              if (isHorizontal) {
+                const targetLeft = activeThumb.offsetLeft - (thumbsContainer.clientWidth / 2) + (activeThumb.offsetWidth / 2);
+                thumbsContainer.scrollTo({ left: targetLeft, behavior: 'smooth' });
+              } else {
+                const targetTop = activeThumb.offsetTop - (thumbsContainer.clientHeight / 2) + (activeThumb.offsetHeight / 2);
+                thumbsContainer.scrollTo({ top: targetTop, behavior: 'smooth' });
+              }
+            }
+            if (paginationEl) {
+              paginationEl.textContent = (currentIndex + 1) + ' / ' + mainSlides.length;
+            }
+            if (prevBtn) prevBtn.classList.toggle('is-disabled', currentIndex === 0);
+            if (nextBtn) nextBtn.classList.toggle('is-disabled', currentIndex === mainSlides.length - 1);
+          }
+
+          thumbSlides.forEach((thumb, idx) => {
+            thumb.addEventListener('click', () => goToSlide(idx));
+            thumb.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                goToSlide(idx);
+              }
+            });
+          });
+
+          if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+          if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+          // Touch swipe + mouse drag support on main gallery
+          let touchStartX = 0;
+          let mouseDownX = null;
+          if (mainWrapper) {
+            mainWrapper.addEventListener('touchstart', (e) => {
+              touchStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            mainWrapper.addEventListener('touchend', (e) => {
+              const diff = e.changedTouches[0].clientX - touchStartX;
+              if (Math.abs(diff) > 40) {
+                goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+              }
+            }, { passive: true });
+            mainWrapper.addEventListener('mousedown', (e) => {
+              mouseDownX = e.clientX;
+              wasDragged = false;
+            });
+            window.addEventListener('mouseup', (e) => {
+              if (mouseDownX === null) return;
+              const diff = e.clientX - mouseDownX;
+              mouseDownX = null;
+              if (Math.abs(diff) > 40) {
+                wasDragged = true;
+                goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+              }
+            });
+          }
+
+          // Lightbox
+          const lightbox = document.getElementById('protoLightbox');
+          const lightboxImg = document.getElementById('protoLightboxImg');
+          const lightboxClose = document.getElementById('protoLightboxClose');
+          const lightboxPrev = document.getElementById('protoLightboxPrev');
+          const lightboxNext = document.getElementById('protoLightboxNext');
+
+          function openLightbox(idx) {
+            currentIndex = idx;
+            const link = mainSlides[idx]?.querySelector('a[href]');
+            const img = mainSlides[idx]?.querySelector('img');
+            lightboxImg.src = link ? link.getAttribute('href') : (img ? img.src : '');
+            lightbox.classList.add('is-open');
+          }
+
+          mainSlides.forEach((slide, idx) => {
+            const link = slide.querySelector('a');
+            if (link) {
+              link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (wasDragged) {
+                  wasDragged = false;
+                  return;
+                }
+                openLightbox(idx);
+              });
+            }
+          });
+
+          if (lightboxClose) lightboxClose.addEventListener('click', () => lightbox.classList.remove('is-open'));
+          if (lightboxPrev) lightboxPrev.addEventListener('click', () => {
+            goToSlide((currentIndex - 1 + mainSlides.length) % mainSlides.length);
+            openLightbox(currentIndex);
+          });
+          if (lightboxNext) lightboxNext.addEventListener('click', () => {
+            goToSlide((currentIndex + 1) % mainSlides.length);
+            openLightbox(currentIndex);
+          });
+          if (lightbox) {
+            lightbox.addEventListener('click', (e) => {
+              if (e.target === lightbox) lightbox.classList.remove('is-open');
+            });
+          }
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox?.classList.contains('is-open')) {
+              lightbox.classList.remove('is-open');
+            }
+          });
+
+          goToSlide(0);
+        }
+
+        // 2. BUY BOX: FLAVOR + PLAN + BUY ONCE COUNTERS
+        const buyBox = document.querySelector('.nw-buy-box');
+        const variantsJsonEl = document.querySelector('script[data-nw-buy-box-variants]');
+        const variants = variantsJsonEl ? JSON.parse(variantsJsonEl.textContent) : [];
+        const flavorInputs = Array.from(document.querySelectorAll('input[name="Flavor"]'));
+        const planInputs = Array.from(document.querySelectorAll('input[name="Servings"]'));
+        const flavorLabelValue = document.querySelector('#Flavor-option-label .value');
+        const servingsLabelValue = document.querySelector('#Servings-option-label .value');
+        const buyOncePanel = document.querySelector('.nw-buy-box__buy-once-panel');
+        const hiddenVariantInput = document.querySelector('#product-form-template--23901756915861__main input[name="id"]');
+        const hiddenSellingPlanInput = document.querySelector('input[data-nw-selling-plan]');
+        const mainSubmitBtn = document.getElementById('ProductSubmitButton-template--23901756915861__main');
+        const stickySubmitBtn = document.querySelector('.wt-product__sticky-buy__button');
+        const stickyPriceEl = document.querySelector('#sticky-price-template--23901756915861__main .price__sale .wt-product__price__final');
+        const stickyCompareEl = document.querySelector('#sticky-price-template--23901756915861__main .wt-product__price__compare');
+        const stickyRegularEl = document.querySelector('#sticky-price-template--23901756915861__main .price__regular .wt-product__price__final');
+
+        let selectedFlavor = (flavorInputs.find(i => i.checked) || flavorInputs[0])?.value || 'Variety Pack';
+        let selectedPlan = (planInputs.find(i => i.checked) || planInputs[0])?.value || '2 Months';
+
+        function isBuyOnceSelected() {
+          const checkedPlan = planInputs.find(i => i.checked);
+          return Boolean(checkedPlan && checkedPlan.hasAttribute('data-nw-buy-once'));
+        }
+
+        function getBuyOnceTotal() {
+          const items = Array.from(document.querySelectorAll('.nw-buy-box__buy-once-flavor'));
+          let totalQty = 0;
+          let totalCents = 0;
+          const breakdown = [];
+          items.forEach(item => {
+            const qtyInput = item.querySelector('.js-counter-quantity');
+            const qty = Math.max(0, parseInt(qtyInput?.value || '0', 10) || 0);
+            const price = parseInt(item.getAttribute('data-price') || '4000', 10);
+            const name = item.querySelector('.nw-buy-box__buy-once-flavor-name')?.textContent.trim() || 'START';
+            const variantId = item.getAttribute('data-variant-id');
+            if (qty > 0) {
+              totalQty += qty;
+              totalCents += qty * price;
+              breakdown.push({ variantId, name, qty, price });
+            }
+          });
+          return { totalQty, totalCents, breakdown };
+        }
+
+        function formatMoney(cents) {
+          return '$' + (cents / 100).toFixed(2).replace(/\.00$/, '');
+        }
+
+        function syncBuyBoxState() {
+          if (flavorLabelValue) flavorLabelValue.textContent = selectedFlavor;
+          const buyOnce = isBuyOnceSelected();
+
+          if (buyOncePanel) {
+            buyOncePanel.hidden = !buyOnce;
+          }
+
+          if (buyOnce) {
+            if (servingsLabelValue) servingsLabelValue.textContent = '14 Servings';
+            if (hiddenSellingPlanInput) hiddenSellingPlanInput.value = '';
+            const { totalQty, totalCents } = getBuyOnceTotal();
+            const priceText = totalQty > 0 ? formatMoney(totalCents) : '$0';
+            if (stickyPriceEl) stickyPriceEl.textContent = priceText;
+            if (stickyRegularEl) stickyRegularEl.textContent = priceText;
+            if (stickyCompareEl) stickyCompareEl.textContent = '';
+            if (mainSubmitBtn) {
+              mainSubmitBtn.disabled = totalQty === 0;
+              const span = mainSubmitBtn.querySelector('span');
+              if (span) span.textContent = totalQty > 0 ? 'Add to cart — ' + priceText : 'Select quantity';
+            }
+            if (stickySubmitBtn) {
+              const span = stickySubmitBtn.querySelector('span');
+              if (span) span.textContent = totalQty > 0 ? 'Add to cart — ' + priceText : 'Choose options';
+            }
+          } else {
+            if (servingsLabelValue) servingsLabelValue.textContent = selectedPlan;
+            const variant = variants.find(v => v.option1 === selectedFlavor && v.option2 === selectedPlan);
+            if (variant) {
+              if (hiddenVariantInput) hiddenVariantInput.value = variant.id;
+              if (hiddenSellingPlanInput) hiddenSellingPlanInput.value = variant.selling_plan_id || '';
+              const priceText = variant.subscription_price_formatted || formatMoney(variant.subscription_price);
+              const compareText = variant.compare_price_formatted || '';
+              if (stickyPriceEl) stickyPriceEl.textContent = priceText;
+              if (stickyRegularEl) stickyRegularEl.textContent = priceText;
+              if (stickyCompareEl) stickyCompareEl.textContent = compareText;
+              if (mainSubmitBtn) {
+                mainSubmitBtn.disabled = false;
+                const span = mainSubmitBtn.querySelector('span');
+                if (span) span.textContent = 'Add to cart — ' + priceText;
+              }
+              if (stickySubmitBtn) {
+                const span = stickySubmitBtn.querySelector('span');
+                if (span) span.textContent = 'Add to cart — ' + priceText;
+              }
+            }
+          }
+        }
+
+        flavorInputs.forEach(input => {
+          input.addEventListener('change', () => {
+            selectedFlavor = input.value;
+            syncBuyBoxState();
+          });
+        });
+
+        planInputs.forEach(input => {
+          input.addEventListener('change', () => {
+            selectedPlan = input.value;
+            syncBuyBoxState();
+          });
+        });
+
+        // Buy Once quantity counters (prevent label click from toggling unexpectedly)
+        document.querySelectorAll('.nw-buy-box__buy-once-panel').forEach(panel => {
+          panel.addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+        });
+
+        document.querySelectorAll('.nw-buy-box__buy-once-counter').forEach(counter => {
+          const decBtn = counter.querySelector('.js-counter-decrease');
+          const incBtn = counter.querySelector('.js-counter-increase');
+          const qtyInput = counter.querySelector('.js-counter-quantity');
+
+          function setQty(next) {
+            const val = Math.max(0, Math.min(999, next));
+            if (qtyInput) qtyInput.value = String(val);
+            syncBuyBoxState();
+          }
+
+          if (decBtn) {
+            decBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setQty((parseInt(qtyInput?.value || '1', 10) || 0) - 1);
+            });
+          }
+          if (incBtn) {
+            incBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setQty((parseInt(qtyInput?.value || '1', 10) || 0) + 1);
+            });
+          }
+          if (qtyInput) {
+            qtyInput.addEventListener('change', () => {
+              setQty(parseInt(qtyInput.value || '0', 10) || 0);
+            });
+          }
+        });
+
+        syncBuyBoxState();
+
+        // 3. COLLAPSIBLE TABS (INGREDIENTS / HOW TO TAKE)
+        document.querySelectorAll('collapsible-section .wt-collapse__trigger').forEach(trigger => {
+          const section = trigger.closest('collapsible-section');
+          function toggleCollapse() {
+            const isOpen = trigger.getAttribute('data-open') === 'true';
+            const nextOpen = !isOpen;
+            trigger.setAttribute('data-open', nextOpen ? 'true' : 'false');
+            trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+            if (section) section.classList.toggle('is-open', nextOpen);
+          }
+          trigger.addEventListener('click', toggleCollapse);
+          trigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleCollapse();
+            }
+          });
+        });
+
+        // 4. STATIC CART DRAWER + ADD TO CART
+        const cart = [];
+        const cartDrawer = document.getElementById('protoCartDrawer');
+        const cartBackdrop = document.getElementById('protoCartBackdrop');
+        const cartBody = document.getElementById('protoCartBody');
+        const cartFooter = document.getElementById('protoCartFooter');
+        const cartCountEl = document.getElementById('protoCartCount');
+        const cartSubtotalEl = document.getElementById('protoCartSubtotal');
+        const cartCloseBtn = document.getElementById('protoCartClose');
+        const cartCheckoutBtn = document.getElementById('protoCartCheckout');
+        const DEFAULT_THUMB = 'https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=300';
+
+        function openCart() {
+          cartDrawer.classList.add('is-open');
+          cartBackdrop.classList.add('is-open');
+        }
+        function closeCart() {
+          cartDrawer.classList.remove('is-open');
+          cartBackdrop.classList.remove('is-open');
+        }
+
+        if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
+        if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
+        if (cartCheckoutBtn) {
+          cartCheckoutBtn.addEventListener('click', () => {
+            alert('Static Prototype: Checkout would proceed with ' + cart.reduce((s, i) => s + i.qty, 0) + ' item(s) totaling ' + cartSubtotalEl.textContent + '.');
+          });
+        }
+
+        function renderCart() {
+          const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+          const totalCents = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+          cartCountEl.textContent = String(totalCount);
+          cartSubtotalEl.textContent = '$' + (totalCents / 100).toFixed(2);
+
+          if (!cart.length) {
+            cartBody.innerHTML = '<div class="proto-cart-empty">Your cart is empty.</div>';
+            cartFooter.style.display = 'none';
+            return;
+          }
+
+          cartFooter.style.display = 'block';
+          cartBody.innerHTML = cart.map((item, idx) => (
+            '<div class="proto-cart-item" data-cart-idx="' + idx + '">' +
+              '<img class="proto-cart-item__img" src="' + DEFAULT_THUMB + '" alt="START">' +
+              '<div class="proto-cart-item__info">' +
+                '<p class="proto-cart-item__name">' + item.title + '</p>' +
+                '<p class="proto-cart-item__meta">' + item.meta + '</p>' +
+                '<div class="proto-cart-item__controls">' +
+                  '<div class="proto-cart-qty">' +
+                    '<button type="button" data-action="dec" aria-label="Decrease">&minus;</button>' +
+                    '<span>' + item.qty + '</span>' +
+                    '<button type="button" data-action="inc" aria-label="Increase">+</button>' +
+                  '</div>' +
+                  '<span class="proto-cart-item__price">$' + ((item.price * item.qty) / 100).toFixed(2) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          )).join('');
+
+          cartBody.querySelectorAll('.proto-cart-item').forEach(row => {
+            const idx = parseInt(row.getAttribute('data-cart-idx'), 10);
+            row.querySelector('[data-action="dec"]').addEventListener('click', () => {
+              cart[idx].qty -= 1;
+              if (cart[idx].qty <= 0) cart.splice(idx, 1);
+              renderCart();
+            });
+            row.querySelector('[data-action="inc"]').addEventListener('click', () => {
+              cart[idx].qty += 1;
+              renderCart();
+            });
+          });
+        }
+
+        function addCurrentSelectionToCart() {
+          if (isBuyOnceSelected()) {
+            const { totalQty, breakdown } = getBuyOnceTotal();
+            if (totalQty === 0) return;
+            breakdown.forEach(b => {
+              const key = b.variantId + '-once';
+              const existing = cart.find(c => c.key === key);
+              if (existing) {
+                existing.qty += b.qty;
+              } else {
+                cart.push({
+                  key,
+                  title: 'START',
+                  meta: b.name + ' · Buy Once (14 Servings)',
+                  price: b.price,
+                  qty: b.qty
+                });
+              }
+            });
+          } else {
+            const variant = variants.find(v => v.option1 === selectedFlavor && v.option2 === selectedPlan);
+            if (!variant) return;
+            const key = String(variant.id) + '-sub';
+            const existing = cart.find(c => c.key === key);
+            if (existing) {
+              existing.qty += 1;
+            } else {
+              cart.push({
+                key,
+                title: 'START',
+                meta: variant.flavor_name + ' · ' + variant.plan_name + ' (' + variant.servings + ') · Subscribe & Save',
+                price: variant.subscription_price,
+                qty: 1
+              });
+            }
+          }
+          renderCart();
+          openCart();
+        }
+
+        const productForm = document.getElementById('product-form-template--23901756915861__main');
+        if (productForm) {
+          productForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            addCurrentSelectionToCart();
+          });
+        }
+        if (stickySubmitBtn) {
+          stickySubmitBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            addCurrentSelectionToCart();
+          });
+        }
+
+        // Sticky buy bar scroll visibility
+        const stickyBar = document.querySelector('sticky-buy-button');
+        if (stickyBar && mainSubmitBtn) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              stickyBar.classList.toggle('show', !entry.isIntersecting);
+            });
+          }, { threshold: 0 });
+          observer.observe(mainSubmitBtn);
+        }
+      })();
+    </script>
+  </body>
+</html>
