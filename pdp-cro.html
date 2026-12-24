@@ -361,12 +361,12 @@
 
       <div data-gallery class="photoswipe">
         <div class="card__badges card__badges--product">
-          
-          
-          
-          
-
-          
+          <span class="cro-mobile-focus-badge" aria-label="For Better Focus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>For Better Focus</span>
+          </span>
         </div>
         <ul
           data-swiper-container
@@ -1223,6 +1223,110 @@
               <div id="Servings-option-label" class="wt-product__option__title  "><span class="label">Select your plan:</span>
                   <strong class="value visually-hidden">2 Months</strong></div>
             </div><div class="wt-product__option__body wt-product__option__body--nw-plans">
+                <!-- Mobile-only Rho-style sliding mode switcher (hidden on desktop) -->
+                <div class="cro-mobile-mode-switch" id="croMobileModeSwitch" role="tablist" aria-label="Purchase type">
+                  <button type="button" class="cro-mobile-mode-btn is-active" data-mode="sub" role="tab" aria-selected="true">Subscribe &amp; Save</button>
+                  <button type="button" class="cro-mobile-mode-btn" data-mode="onetime" role="tab" aria-selected="false">One-Time</button>
+                </div>
+
+                <!-- Mobile-only Rho-style Subscription Radio Cards (hidden on desktop) -->
+                <div class="cro-mobile-sub-plans" id="croMobileSubPlans" role="radiogroup" aria-label="Subscription frequency">
+                  <div class="cro-mplan" data-mplan="1 Month" role="radio" aria-checked="false" tabindex="0">
+                    <div class="cro-mplan__top">
+                      <span class="cro-mplan__radio" aria-hidden="true"></span>
+                      <div class="cro-mplan__info">
+                        <div class="cro-mplan__title">1 Month <span class="cro-mplan__srv">(28 Servings)</span></div>
+                        <div class="cro-mplan__badges">
+                          <span class="cro-mplan__save">SAVE 25%</span>
+                        </div>
+                      </div>
+                      <div class="cro-mplan__pricing">
+                        <div class="cro-mplan__now">$60</div>
+                        <div class="cro-mplan__meta"><s>$80</s> · $2.14/day</div>
+                      </div>
+                    </div>
+                    <div class="cro-mplan__details">
+                      <ul class="cro-mplan__perks">
+                        <li>$60 delivered every 30 days</li>
+                        <li>Free shipping ($8 value)</li>
+                        <li>Pause or cancel anytime</li>
+                      </ul>
+                      <div class="cro-free-gift cro-mplan__gift">
+                        <img class="cro-free-gift__img" src="./assets/free-bottle.jpg" alt="Free START STOP Shaker Bottle">
+                        <div class="cro-free-gift__body">
+                          <span class="cro-free-gift__tag">FREE BOTTLE GIFT · $28 VALUE</span>
+                          <div class="cro-free-gift__title">START STOP&reg; Shaker Bottle</div>
+                        </div>
+                        <span class="cro-free-gift__price">FREE</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cro-mplan is-active" data-mplan="2 Months" role="radio" aria-checked="true" tabindex="0">
+                    <div class="cro-mplan__top">
+                      <span class="cro-mplan__radio" aria-hidden="true"></span>
+                      <div class="cro-mplan__info">
+                        <div class="cro-mplan__title">2 Months <span class="cro-mplan__srv">(56 Servings)</span></div>
+                        <div class="cro-mplan__badges">
+                          <span class="cro-mplan__save">SAVE 40%</span>
+                          <span class="cro-mplan__tag">MOST POPULAR</span>
+                        </div>
+                      </div>
+                      <div class="cro-mplan__pricing">
+                        <div class="cro-mplan__now">$96</div>
+                        <div class="cro-mplan__meta"><s>$160</s> · $1.71/day</div>
+                      </div>
+                    </div>
+                    <div class="cro-mplan__details">
+                      <ul class="cro-mplan__perks">
+                        <li>$96 delivered every 60 days</li>
+                        <li>Free shipping ($8 value)</li>
+                        <li>Pause or cancel anytime</li>
+                      </ul>
+                      <div class="cro-free-gift cro-mplan__gift">
+                        <img class="cro-free-gift__img" src="./assets/free-bottle.jpg" alt="Free START STOP Shaker Bottle">
+                        <div class="cro-free-gift__body">
+                          <span class="cro-free-gift__tag">FREE BOTTLE GIFT · $28 VALUE</span>
+                          <div class="cro-free-gift__title">START STOP&reg; Shaker Bottle</div>
+                        </div>
+                        <span class="cro-free-gift__price">FREE</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cro-mplan" data-mplan="3 Months" role="radio" aria-checked="false" tabindex="0">
+                    <div class="cro-mplan__top">
+                      <span class="cro-mplan__radio" aria-hidden="true"></span>
+                      <div class="cro-mplan__info">
+                        <div class="cro-mplan__title">3 Months <span class="cro-mplan__srv">(84 Servings)</span></div>
+                        <div class="cro-mplan__badges">
+                          <span class="cro-mplan__save">SAVE 50%</span>
+                          <span class="cro-mplan__tag cro-mplan__tag--gold">BEST VALUE</span>
+                        </div>
+                      </div>
+                      <div class="cro-mplan__pricing">
+                        <div class="cro-mplan__now">$120</div>
+                        <div class="cro-mplan__meta"><s>$240</s> · $1.43/day</div>
+                      </div>
+                    </div>
+                    <div class="cro-mplan__details">
+                      <ul class="cro-mplan__perks">
+                        <li>$120 delivered every 90 days</li>
+                        <li>Free shipping ($8 value)</li>
+                        <li>Pause or cancel anytime</li>
+                      </ul>
+                      <div class="cro-free-gift cro-mplan__gift">
+                        <img class="cro-free-gift__img" src="./assets/free-bottle.jpg" alt="Free START STOP Shaker Bottle">
+                        <div class="cro-free-gift__body">
+                          <span class="cro-free-gift__tag">FREE BOTTLE GIFT · $28 VALUE</span>
+                          <div class="cro-free-gift__title">START STOP&reg; Shaker Bottle</div>
+                        </div>
+                        <span class="cro-free-gift__price">FREE</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <fieldset class="js product-form__input" aria-labelledby="Servings-option-label">
                   <legend class="js product-form__input-title hidden">Servings</legend>
                   <ul class="nw-buy-box__plans  ">
@@ -1260,6 +1364,11 @@
                         <div class="cro-sub-collapsible" id="croSubCollapsible">
                           <div class="cro-sub-freq-wrap" id="croSubFreqWrap">
                             <div class="cro-sub-freq-label">Choose delivery frequency</div>
+                            <select class="cro-mobile-freq-select" id="croSubFreqSelect" aria-label="Choose delivery frequency">
+                              <option value="1 Month">1 Month · 28 srv · Save 25% ($60)</option>
+                              <option value="2 Months" selected>2 Months · 56 srv · Save 40% ($96)</option>
+                              <option value="3 Months">3 Months · 84 srv · Save 50% ($120)</option>
+                            </select>
                             <div class="cro-sub-freq-pills">
                               <button type="button" class="cro-freq-pill" data-plan="1 Month">
                                 <span class="cro-freq-pill__top">1 Month</span>
@@ -2014,6 +2123,7 @@
                 <div class="card__title">
                   <a href="/products/start">START</a>
                 </div>
+                <div class="cro-sticky-summary" id="croStickySummary">Variety Pack · 2 Months · Free Bottle</div>
               
               
               <div id="sticky-price-template--23901756915861__main"><div
@@ -2265,18 +2375,7 @@
         transform: translateY(-50%) !important;
       }
       #MediaGallery-template--23901756915861__main .swiper-pagination {
-        position: absolute !important;
-        bottom: 12px !important;
-        right: 12px !important;
-        left: auto !important;
-        width: auto !important;
-        background: rgba(0, 0, 0, 0.65);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 4px 10px;
-        border-radius: 999px;
-        z-index: 6;
+        display: none !important;
       }
       /* Thumbnails */
       #MediaGallery-template--23901756915861__main [data-thumbs] {
@@ -2353,52 +2452,753 @@
         }
       }
 
-      /* Mobile & Tablet Responsive (<= 900px) */
+      /* Mobile-only elements (hidden on desktop) */
+      .cro-mobile-focus-badge,
+      .cro-sticky-summary,
+      .cro-mobile-freq-select,
+      .cro-mobile-mode-switch,
+      .cro-mobile-sub-plans {
+        display: none;
+      }
+
+      /* Mobile & Tablet Responsive (<= 900px) — Desktop stays untouched */
       @media (max-width: 900px) {
-        body {
-          padding-bottom: 84px;
+        /* 1. Single clean horizontal padding (eliminate double padding from theme) */
+        #shopify-section-template--23901756915861__main {
+          padding: 16px 0 24px !important;
+          margin: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
         }
+        .wt-product__wrapper {
+          padding: 0 !important;
+          margin: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+        body {
+          padding-bottom: 92px !important;
+        }
+
+        /* Title -> Reviews -> Description -> Gallery -> Buy Box -> Add-on -> ATC -> Trust -> Accordions */
         .wt-product.wt-product--carousel-vertical {
           display: flex !important;
           flex-direction: column !important;
-          gap: 16px !important;
+          gap: 12px !important;
+          padding: 0 16px !important;
+          margin: 0 !important;
+          box-sizing: border-box !important;
+          width: 100% !important;
+          max-width: 100% !important;
         }
-        #MediaGallery-template--23901756915861__main.wt-product__gallery--carousel-vertical {
+        .wt-product__main,
+        .wt-product__info.product__info-container {
+          display: contents !important;
+        }
+        [data-block-id="title"] {
+          order: 1 !important;
           display: flex !important;
           flex-direction: column !important;
-          gap: 10px !important;
+          gap: 6px !important;
           width: 100% !important;
+          margin: 0 !important;
           padding: 0 !important;
+        }
+        [data-block-id="title"] .wt-product__name {
+          order: 1 !important;
+          font-size: 24px !important;
+          line-height: 1.2 !important;
+          letter-spacing: 0.01em !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .cro-reviews-row {
+          order: 2 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          gap: 5px !important;
+          flex-wrap: nowrap !important;
+        }
+        .cro-avatar {
+          width: 20px !important;
+          height: 20px !important;
+        }
+        .cro-stars svg {
+          width: 14px !important;
+          height: 14px !important;
+        }
+        .cro-review-text {
+          font-size: 11px !important;
+          white-space: nowrap !important;
+        }
+        /* 3. Tight gap between reviews and 3-line description */
+        .wt-product__text-block__wrapper {
+          order: 2 !important;
+          width: 100% !important;
+          margin: -4px 0 0 !important;
+          padding: 0 !important;
+        }
+        .wt-product__text-block {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .cro-two-line-desc {
+          display: -webkit-box !important;
+          -webkit-line-clamp: 3 !important;
+          -webkit-box-orient: vertical !important;
+          overflow: hidden !important;
+          font-size: 13px !important;
+          line-height: 1.4 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        /* 2 & 4. Mobile Gallery: equal left/right alignment, zero right-edge clipping */
+        #MediaGallery-template--23901756915861__main.wt-product__gallery--carousel-vertical {
+          order: 3 !important;
+          position: static !important;
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 8px !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          box-sizing: border-box !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-gallery] {
+          background: #ffffff !important;
+          border: 1px solid rgba(0, 0, 0, 0.08) !important;
+          border-radius: 12px !important;
+          overflow: hidden !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-sizing: border-box !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-gallery] > ul[data-swiper-container] {
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-gallery] > ul[data-swiper-container] > li[data-swiper-slide] {
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 100% !important;
+          min-width: 100% !important;
+          max-width: 100% !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-prev {
+          left: 10px !important;
+        }
+        #MediaGallery-template--23901756915861__main [data-gallery] > .wt-slider__nav-next {
+          right: 10px !important;
+        }
+        #MediaGallery-template--23901756915861__main .swiper-pagination {
+          right: 12px !important;
+          bottom: 12px !important;
+        }
+        #MediaGallery-template--23901756915861__main .card__badges.card__badges--product {
+          width: auto !important;
+          height: auto !important;
+          top: auto !important;
+          bottom: 10px !important;
+          left: 10px !important;
+          right: auto !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          z-index: 6 !important;
+        }
+        .cro-mobile-focus-badge {
+          position: relative !important;
+          top: auto !important;
+          left: auto !important;
+          z-index: 6 !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 5px !important;
+          width: max-content !important;
+          white-space: nowrap !important;
+          padding: 6px 11px !important;
+          border-radius: 999px !important;
+          background: rgba(17, 17, 17, 0.86) !important;
+          color: #ffffff !important;
+          font-size: 11px !important;
+          font-weight: 700 !important;
+          line-height: 1 !important;
+          letter-spacing: 0.02em !important;
+          border: 1px solid rgba(220, 168, 85, 0.55) !important;
+          backdrop-filter: blur(4px);
+          pointer-events: none;
+        }
+        .cro-mobile-focus-badge svg {
+          width: 13px !important;
+          height: 13px !important;
+          color: #dca855 !important;
+          flex-shrink: 0;
         }
         #MediaGallery-template--23901756915861__main [data-thumbs] {
           order: 2 !important;
           width: 100% !important;
           overflow-x: auto !important;
           overflow-y: hidden !important;
-          padding: 2px 12px !important;
+          padding: 2px 0 !important;
           box-sizing: border-box !important;
           -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
+          scrollbar-width: none !important;
         }
         #MediaGallery-template--23901756915861__main [data-thumbs]::-webkit-scrollbar {
-          display: none;
+          display: none !important;
         }
         #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list {
           flex-direction: row !important;
           width: max-content !important;
+          gap: 8px !important;
         }
-        #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item {
-          width: 64px !important;
-          height: 64px !important;
+        #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item,
+        #MediaGallery-template--23901756915861__main [data-thumbs] .thumbs-list-item.is-thumb-hidden {
+          display: block !important;
+          width: 60px !important;
+          height: 60px !important;
         }
-        .wt-product__main {
-          padding-left: 16px !important;
-          padding-right: 16px !important;
-          box-sizing: border-box !important;
+
+        /* 3. Flavor Selection: Single Horizontal Row (Fruit Top, Name Below) */
+        .nw-buy-box {
+          order: 4 !important;
           width: 100% !important;
         }
+        .nw-buy-box__flavor {
+          margin-bottom: 16px !important;
+        }
+        .nw-buy-box__flavor .f-button__list {
+          display: grid !important;
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+          gap: 8px !important;
+          width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .nw-buy-box__flavor .f-button__list__item {
+          width: 100% !important;
+          margin: 0 !important;
+        }
+        .cro-flavor-pill {
+          width: 100% !important;
+          height: 100% !important;
+          flex-direction: column !important;
+          justify-content: center !important;
+          align-items: center !important;
+          text-align: center !important;
+          gap: 6px !important;
+          padding: 10px 6px !important;
+          font-size: 11.5px !important;
+          line-height: 1.15 !important;
+          box-sizing: border-box !important;
+        }
+        .cro-flavor-thumb {
+          width: 34px !important;
+          height: 34px !important;
+        }
+        .cro-flavor-thumb img {
+          width: 34px !important;
+          height: 34px !important;
+        }
+        .cro-flavor-thumb--combo {
+          width: 48px !important;
+        }
+        .cro-flavor-thumb--combo img {
+          width: 28px !important;
+          height: 28px !important;
+        }
+
+        /* 4 & 5 & 6. Rho-Style Sliding Plan Shifter (Mobile Only) */
+        .cro-mobile-mode-switch {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+          position: relative !important;
+          height: 48px !important;
+          padding: 4px !important;
+          margin: 0 0 10px !important;
+          background: #ffffff !important;
+          border: 1px solid rgba(0, 0, 0, 0.14) !important;
+          border-radius: 100px !important;
+          box-sizing: border-box !important;
+        }
+        .cro-mobile-mode-switch::before {
+          content: "" !important;
+          position: absolute !important;
+          top: 4px !important;
+          bottom: 4px !important;
+          left: 4px !important;
+          width: calc(50% - 4px) !important;
+          border-radius: 100px !important;
+          background: linear-gradient(127deg, #0b0b0b 0%, #3d3d3d 50%, #0b0b0b 100%) !important;
+          transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+          z-index: 0 !important;
+        }
+        .cro-mobile-mode-switch.is-onetime::before {
+          transform: translateX(100%) !important;
+        }
+        .cro-mobile-mode-btn {
+          position: relative !important;
+          z-index: 1 !important;
+          height: 38px !important;
+          border: 0 !important;
+          border-radius: 100px !important;
+          background: transparent !important;
+          font-family: Inter, sans-serif !important;
+          font-size: 13px !important;
+          font-weight: 600 !important;
+          letter-spacing: 0 !important;
+          text-transform: none !important;
+          color: #111111 !important;
+          cursor: pointer !important;
+          padding: 0 8px !important;
+          transition: color 0.22s ease !important;
+          white-space: nowrap !important;
+        }
+        .cro-mobile-mode-btn.is-active,
+        .cro-mobile-mode-btn.is-active:hover {
+          color: #ffffff !important;
+          background: transparent !important;
+        }
+        .cro-mobile-mode-btn:not(.is-active):hover {
+          color: #111111 !important;
+          background: transparent !important;
+        }
+
+        /* Subscription Radio Cards under Subscribe & Save mode */
+        .cro-mobile-sub-plans {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 8px !important;
+          margin-bottom: 4px !important;
+        }
+        .cro-mobile-sub-plans.is-hidden {
+          display: none !important;
+        }
+        .cro-mplan {
+          background: #ffffff !important;
+          border: 1.5px solid rgba(0, 0, 0, 0.14) !important;
+          border-radius: 10px !important;
+          padding: 11px 12px !important;
+          cursor: pointer !important;
+          transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .cro-mplan.is-active {
+          border-color: #111111 !important;
+          background: #fffdf8 !important;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+        }
+        .cro-mplan__top {
+          display: flex !important;
+          align-items: center !important;
+          gap: 10px !important;
+        }
+        .cro-mplan__radio {
+          width: 18px !important;
+          height: 18px !important;
+          border-radius: 50% !important;
+          border: 2px solid #888 !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          flex-shrink: 0 !important;
+          transition: border-color 0.2s ease !important;
+        }
+        .cro-mplan.is-active .cro-mplan__radio {
+          border-color: #111111 !important;
+        }
+        .cro-mplan.is-active .cro-mplan__radio::after {
+          content: "" !important;
+          width: 9px !important;
+          height: 9px !important;
+          border-radius: 50% !important;
+          background: #111111 !important;
+        }
+        .cro-mplan__info {
+          flex: 1 1 auto !important;
+          min-width: 0 !important;
+        }
+        .cro-mplan__title {
+          font-size: 14px !important;
+          font-weight: 700 !important;
+          color: #111111 !important;
+          line-height: 1.2 !important;
+        }
+        .cro-mplan__srv {
+          font-size: 11px !important;
+          font-weight: 400 !important;
+          color: #666666 !important;
+        }
+        .cro-mplan__badges {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          align-items: center !important;
+          gap: 5px !important;
+          margin-top: 4px !important;
+        }
+        .cro-mplan__save {
+          font-size: 9.5px !important;
+          font-weight: 700 !important;
+          padding: 2px 6px !important;
+          border-radius: 4px !important;
+          background: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%) !important;
+          color: #000000 !important;
+          letter-spacing: 0.03em !important;
+        }
+        .cro-mplan__tag {
+          font-size: 9.5px !important;
+          font-weight: 700 !important;
+          padding: 2px 6px !important;
+          border-radius: 4px !important;
+          background: linear-gradient(127deg, #0b0b0b 0%, #3d3d3d 50%, #0b0b0b 100%) !important;
+          color: #ffffff !important;
+          letter-spacing: 0.03em !important;
+        }
+        .cro-mplan__tag--gold {
+          background: rgba(220, 168, 85, 0.25) !important;
+          color: #6e4810 !important;
+        }
+        .cro-mplan__pricing {
+          text-align: right !important;
+          flex-shrink: 0 !important;
+        }
+        .cro-mplan__now {
+          font-size: 16px !important;
+          font-weight: 700 !important;
+          color: #111111 !important;
+          line-height: 1.15 !important;
+        }
+        .cro-mplan__meta {
+          font-size: 10.5px !important;
+          color: #666666 !important;
+          margin-top: 2px !important;
+          white-space: nowrap !important;
+        }
+        .cro-mplan__details {
+          display: none !important;
+          margin-top: 10px !important;
+          padding-top: 9px !important;
+          border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+        }
+        .cro-mplan.is-active .cro-mplan__details {
+          display: block !important;
+        }
+        .cro-mplan__perks {
+          list-style: none !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 3px !important;
+          font-size: 11.5px !important;
+          color: #333333 !important;
+        }
+        .cro-mplan__perks li::before {
+          content: "✓ " !important;
+          color: #9e6a1c !important;
+          font-weight: 700 !important;
+        }
+        .cro-mplan__gift {
+          margin-top: 8px !important;
+          padding: 6px 8px !important;
+        }
+        .cro-mplan__gift .cro-free-gift__img {
+          width: 36px !important;
+          height: 36px !important;
+        }
+        .cro-mplan__gift .cro-free-gift__title {
+          font-size: 11.5px !important;
+        }
+
+        /* Under Subscribe & Save: show the single unified Subscribe & Save card with dropdown; hide Buy Once */
+        .cro-mobile-sub-plans {
+          display: none !important;
+        }
+        .nw-buy-box__servings.is-mobile-onetime .nw-buy-box__plan[data-servings-value="Subscribe & Save"] {
+          display: none !important;
+        }
+        .nw-buy-box__servings:not(.is-mobile-onetime) .nw-buy-box__plan[data-servings-value="Subscribe & Save"] {
+          display: block !important;
+        }
+        .nw-buy-box__servings:not(.is-mobile-onetime) .nw-buy-box__plan--buy-once {
+          display: none !important;
+        }
+        .nw-buy-box__servings.is-mobile-onetime .nw-buy-box__plan--buy-once {
+          display: block !important;
+        }
+        /* Clean compact single cards under the toggle (no redundant radio dot or outer tab overlap) */
+        .nw-buy-box__plan[data-servings-value="Subscribe & Save"] .nw-buy-box__plan-radio,
+        .nw-buy-box__plan[data-servings-value="Subscribe & Save"] .nw-buy-box__plan-tag,
+        .nw-buy-box__plan--buy-once .nw-buy-box__plan-radio {
+          display: none !important;
+        }
         .nw-buy-box__plan-card {
-          padding: 12px !important;
+          padding: 10px 12px !important;
+        }
+        .nw-buy-box__plan-header {
+          gap: 8px !important;
+        }
+        .nw-buy-box__plan-name {
+          font-size: 14.5px !important;
+        }
+        .nw-buy-box__plan-servings {
+          font-size: 11px !important;
+        }
+        .nw-buy-box__plan-price {
+          font-size: 16px !important;
+        }
+        .cro-sub-freq-wrap {
+          margin: 8px 0 6px !important;
+          padding-top: 8px !important;
+        }
+        .cro-sub-freq-label {
+          margin-bottom: 5px !important;
+          font-size: 10.5px !important;
+        }
+        .cro-sub-freq-pills {
+          display: none !important;
+        }
+        .cro-mobile-freq-select {
+          display: block !important;
+          width: 100% !important;
+          padding: 9px 32px 9px 10px !important;
+          font-family: Inter, sans-serif !important;
+          font-size: 12.5px !important;
+          font-weight: 600 !important;
+          color: #111111 !important;
+          background-color: #ffffff !important;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+          background-repeat: no-repeat !important;
+          background-position: right 10px center !important;
+          background-size: 14px 14px !important;
+          border: 1.5px solid #111111 !important;
+          border-radius: 8px !important;
+          appearance: none !important;
+          -webkit-appearance: none !important;
+          cursor: pointer !important;
+          box-sizing: border-box !important;
+        }
+        .cro-free-gift {
+          padding: 6px 8px !important;
+          gap: 8px !important;
+          margin-top: 8px !important;
+        }
+        .cro-free-gift__img {
+          width: 36px !important;
+          height: 36px !important;
+        }
+        .cro-free-gift__title {
+          font-size: 11.5px !important;
+        }
+        .cro-free-gift__sub {
+          font-size: 10px !important;
+        }
+
+        /* 6. Extra-Compact STOP Add-On with Side-by-Side Fruit-Top Cards */
+        .cro-addon-wrap {
+          order: 5 !important;
+          width: 100% !important;
+          margin: 2px 0 6px !important;
+        }
+        .cro-addon-heading {
+          font-size: 11.5px !important;
+          margin-bottom: 6px !important;
+        }
+        .cro-addon-card {
+          padding: 8px 9px !important;
+          gap: 7px !important;
+        }
+        .cro-addon-card__img {
+          width: 36px !important;
+          height: 36px !important;
+        }
+        .cro-addon-card__title {
+          font-size: 12px !important;
+          line-height: 1.2 !important;
+        }
+        .cro-addon-card__sub {
+          font-size: 10px !important;
+          margin-top: 1px !important;
+        }
+        .cro-addon-card__price {
+          font-size: 12.5px !important;
+        }
+        .cro-addon-card__unit {
+          font-size: 9px !important;
+        }
+        .cro-addon-flavors {
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 6px !important;
+        }
+        .cro-stop-flavor-btn {
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: center !important;
+          text-align: center !important;
+          padding: 6px 6px !important;
+          font-size: 11px !important;
+          gap: 3px !important;
+          white-space: nowrap !important;
+        }
+        .cro-stop-flavor-img {
+          width: 24px !important;
+          height: 24px !important;
+        }
+        .cro-stop-flavor-name {
+          text-align: center !important;
+          font-size: 11px !important;
+          line-height: 1.1 !important;
+        }
+        .cro-stop-flavor-action {
+          font-size: 9.5px !important;
+          white-space: nowrap !important;
+          line-height: 1.05 !important;
+        }
+
+        /* 8. Inline Add to Cart */
+        [data-block-id="buy_buttons"] {
+          order: 6 !important;
+          width: 100% !important;
+          margin: 0 !important;
+        }
+
+        /* 9. Single Horizontal Row for Shipping & Money-Back Guarantee */
+        [data-block-id="bulletpoints_UCQQCR"] {
+          order: 7 !important;
+          width: 100% !important;
+          margin: 0 !important;
+        }
+        #shopify-section-template--23901756915861__main ul.wt-product__features__list.wt-product__features--custom-icon {
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          justify-content: center !important;
+          align-items: center !important;
+          gap: 10px !important;
+          padding: 2px 0 !important;
+          margin: 0 !important;
+        }
+        #shopify-section-template--23901756915861__main ul.wt-product__features__list.wt-product__features--custom-icon .wt-product__features__item {
+          font-size: 11px !important;
+          white-space: nowrap !important;
+          gap: 4px !important;
+          display: inline-flex !important;
+          align-items: center !important;
+        }
+        #shopify-section-template--23901756915861__main ul.wt-product__features__list.wt-product__features--custom-icon .wt-product__features__icon-svg {
+          width: 12px !important;
+          height: 12px !important;
+        }
+
+        /* 10. Accordions optimized for mobile */
+        [data-block-id="collapsible_tab_cAT6Ne"],
+        [data-block-id="separator_pEEMHg"],
+        [data-block-id="collapsible_tab_gtDEnM"] {
+          order: 8 !important;
+          width: 100% !important;
+          margin: 0 !important;
+        }
+        collapsible-section .wt-collapse__trigger {
+          padding: 12px 2px !important;
+        }
+        collapsible-section .wt-collapse__trigger__title {
+          font-size: 12.5px !important;
+        }
+        collapsible-section .wt-collapse__target__content {
+          font-size: 13px !important;
+          line-height: 1.5 !important;
+          padding-bottom: 12px !important;
+        }
+
+        /* 11. Enhanced Mobile Sticky Add to Cart Bar */
+        sticky-buy-button.wt-product__sticky-buy {
+          display: block !important;
+          background: rgba(249, 247, 243, 0.98) !important;
+          border-top: 1px solid rgba(0, 0, 0, 0.12) !important;
+          box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08) !important;
+          padding: 10px 14px !important;
+          backdrop-filter: blur(8px);
+          opacity: 0 !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
+          transform: translateY(100%) !important;
+          transition: transform 0.25s ease, opacity 0.2s ease, visibility 0.2s ease !important;
+        }
+        sticky-buy-button.wt-product__sticky-buy.show {
+          opacity: 1 !important;
+          visibility: visible !important;
+          pointer-events: auto !important;
+          transform: translateY(0) !important;
+        }
+        sticky-buy-button .wt-product__sticky-buy__wrapper {
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 10px !important;
+          padding: 0 !important;
+        }
+        sticky-buy-button .wt-product__sticky-buy__product {
+          display: flex !important;
+          align-items: center !important;
+          gap: 8px !important;
+          min-width: 0 !important;
+          flex: 1 1 auto !important;
+        }
+        sticky-buy-button .wt-product__sticky-buy__product > img {
+          width: 40px !important;
+          height: 40px !important;
+          border-radius: 6px !important;
+          object-fit: cover !important;
+          flex-shrink: 0 !important;
+        }
+        sticky-buy-button .wt-product__sticky-buy__product-info {
+          min-width: 0 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 1px !important;
+        }
+        sticky-buy-button .card__title {
+          display: none !important;
+        }
+        .cro-sticky-summary {
+          display: block !important;
+          font-size: 11px !important;
+          font-weight: 600 !important;
+          color: #222222 !important;
+          line-height: 1.25 !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+        }
+        sticky-buy-button .price__sale,
+        sticky-buy-button .price__regular {
+          margin: 0 !important;
+        }
+        sticky-buy-button .wt-product__price__final {
+          font-size: 14px !important;
+          font-weight: 700 !important;
+          color: #111111 !important;
+        }
+        sticky-buy-button .wt-product__price__compare {
+          font-size: 11px !important;
+          color: #777 !important;
+          margin-left: 4px !important;
+        }
+        sticky-buy-button .wt-product__sticky-buy__button {
+          flex: 0 0 auto !important;
+          width: auto !important;
+          min-width: 132px !important;
+          padding: 12px 16px !important;
+          font-size: 13px !important;
+          font-weight: 700 !important;
+          border-radius: 6px !important;
+          background: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%) !important;
+          color: #000000 !important;
+          border: none !important;
+          box-shadow: 0 4px 12px rgba(176, 122, 41, 0.25) !important;
         }
       }
 
@@ -3176,12 +3976,20 @@
         text-align: left;
       }
       .cro-stop-flavor-action {
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 700;
-        opacity: 0.8;
+        opacity: 1;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: linear-gradient(127deg, #0b0b0b 0%, #3d3d3d 50%, #0b0b0b 100%);
+        color: #ffffff;
+        line-height: 1.15;
+        white-space: nowrap;
+        letter-spacing: 0.02em;
       }
       .cro-stop-flavor-btn.is-active .cro-stop-flavor-action {
-        color: #dca855;
+        background: linear-gradient(127deg, rgba(176, 122, 41, 1), rgba(220, 168, 85, 1) 50%, rgba(176, 122, 41, 1) 100%);
+        color: #000000;
         opacity: 1;
       }
       .cro-addon-status {
@@ -3451,6 +4259,13 @@
 
         const subCollapsible = document.getElementById('croSubCollapsible');
         const subFreqPills = Array.from(document.querySelectorAll('.cro-freq-pill'));
+        const subFreqSelect = document.getElementById('croSubFreqSelect');
+        const servingsSection = document.querySelector('.nw-buy-box__servings');
+        const mobileModeSwitch = document.getElementById('croMobileModeSwitch');
+        const mobileModeBtns = Array.from(document.querySelectorAll('.cro-mobile-mode-btn'));
+        const mobileSubPlansWrap = document.getElementById('croMobileSubPlans');
+        const mobilePlanCards = Array.from(document.querySelectorAll('.cro-mplan'));
+        const buyOnceRadio = document.getElementById('nw_buy_box_6GVBef-buy-once');
         const subPlanRadio = document.getElementById('nw_buy_box_6GVBef-sub');
         const subPlanTag = document.getElementById('croSubPlanTag');
         const subServingsEl = document.getElementById('croSubServings');
@@ -3462,6 +4277,7 @@
         const stopAddonCard = document.getElementById('croStopAddonCard');
         const stopFlavorBtns = Array.from(document.querySelectorAll('.cro-stop-flavor-btn'));
         const addonStatusEl = document.getElementById('croAddonStatus');
+        const stickySummaryEl = document.getElementById('croStickySummary');
 
         function isBuyOnceSelected() {
           const checkedPlan = planInputs.find(i => i.checked);
@@ -3531,11 +4347,27 @@
           if (subCadenceEl) subCadenceEl.textContent = details.cadence;
           if (subBadgeEl) subBadgeEl.textContent = details.badge;
           subFreqPills.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-plan') === selectedPlan));
+          if (subFreqSelect && subFreqSelect.value !== selectedPlan) subFreqSelect.value = selectedPlan;
+
+          // Mobile Rho-style mode switcher & plan cards sync
+          if (mobileModeSwitch) mobileModeSwitch.classList.toggle('is-onetime', buyOnce);
+          if (servingsSection) servingsSection.classList.toggle('is-mobile-onetime', buyOnce);
+          mobileModeBtns.forEach(btn => {
+            const isActive = (btn.getAttribute('data-mode') === 'onetime') === buyOnce;
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+          if (mobileSubPlansWrap) mobileSubPlansWrap.classList.toggle('is-hidden', buyOnce);
+          mobilePlanCards.forEach(card => {
+            const isActive = card.getAttribute('data-mplan') === selectedPlan;
+            card.classList.toggle('is-active', isActive);
+            card.setAttribute('aria-checked', isActive ? 'true' : 'false');
+          });
 
           if (buyOnce) {
             if (servingsLabelValue) servingsLabelValue.textContent = '14 Servings';
             if (hiddenSellingPlanInput) hiddenSellingPlanInput.value = '';
-            const { totalQty, totalCents } = getBuyOnceTotal();
+            const { totalQty, totalCents, breakdown } = getBuyOnceTotal();
             const finalCents = totalQty > 0 ? totalCents + addonCents : 0;
             const priceText = formatMoney(finalCents);
             if (stickyPriceEl) stickyPriceEl.textContent = priceText;
@@ -3546,9 +4378,15 @@
               const span = mainSubmitBtn.querySelector('span');
               if (span) span.textContent = totalQty > 0 ? 'Add to cart — ' + priceText : 'Select quantity';
             }
+            if (stickySummaryEl) {
+              const stopPart = stopCount > 0 ? ' + STOP (' + Array.from(selectedStopFlavors).join(', ') + ')' : '';
+              const flavList = breakdown.map(b => b.qty + '× ' + b.name).join(', ');
+              stickySummaryEl.textContent = (totalQty > 0 ? flavList : 'Select flavor') + ' · One-Time' + stopPart;
+            }
             if (stickySubmitBtn) {
+              stickySubmitBtn.disabled = totalQty === 0;
               const span = stickySubmitBtn.querySelector('span');
-              if (span) span.textContent = totalQty > 0 ? 'Add to cart — ' + priceText : 'Choose options';
+              if (span) span.textContent = totalQty > 0 ? 'Add to cart' : 'Select qty';
             }
           } else {
             if (servingsLabelValue) servingsLabelValue.textContent = selectedPlan;
@@ -3567,9 +4405,14 @@
                 const span = mainSubmitBtn.querySelector('span');
                 if (span) span.textContent = 'Add to cart — ' + priceText;
               }
+              if (stickySummaryEl) {
+                const stopPart = stopCount > 0 ? ' + STOP (' + Array.from(selectedStopFlavors).join(', ') + ')' : '';
+                stickySummaryEl.textContent = selectedFlavor + ' · ' + selectedPlan + ' Sub + Free Bottle' + stopPart;
+              }
               if (stickySubmitBtn) {
+                stickySubmitBtn.disabled = false;
                 const span = stickySubmitBtn.querySelector('span');
-                if (span) span.textContent = 'Add to cart — ' + priceText;
+                if (span) span.textContent = 'Add to cart';
               }
             }
           }
@@ -3582,6 +4425,44 @@
             if (subPlanRadio) subPlanRadio.checked = true;
             selectedPlan = pill.getAttribute('data-plan');
             syncBuyBoxState();
+          });
+        });
+
+        if (subFreqSelect) {
+          subFreqSelect.addEventListener('click', (e) => e.stopPropagation());
+          subFreqSelect.addEventListener('change', (e) => {
+            e.stopPropagation();
+            if (subPlanRadio) subPlanRadio.checked = true;
+            selectedPlan = subFreqSelect.value;
+            syncBuyBoxState();
+          });
+        }
+
+        mobileModeBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const mode = btn.getAttribute('data-mode');
+            if (mode === 'onetime') {
+              if (buyOnceRadio) buyOnceRadio.checked = true;
+            } else {
+              if (subPlanRadio) subPlanRadio.checked = true;
+            }
+            syncBuyBoxState();
+          });
+        });
+
+        mobilePlanCards.forEach(card => {
+          const selectCard = () => {
+            if (subPlanRadio) subPlanRadio.checked = true;
+            selectedPlan = card.getAttribute('data-mplan');
+            syncBuyBoxState();
+          };
+          card.addEventListener('click', selectCard);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectCard();
+            }
           });
         });
 
@@ -3606,7 +4487,9 @@
 
         planInputs.forEach(input => {
           input.addEventListener('change', () => {
-            selectedPlan = input.value;
+            if (!input.hasAttribute('data-nw-buy-once') && !input.hasAttribute('data-nw-sub-unified')) {
+              selectedPlan = input.value;
+            }
             syncBuyBoxState();
           });
         });
