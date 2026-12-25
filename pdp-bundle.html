@@ -138,38 +138,111 @@
     }
 
     /* =====================================================================
-       2A. CREATIVE EDITORIAL PRODUCT GALLERY (STICKY DESKTOP)
+       2A. EDITORIAL WELLNESS PRODUCT GALLERY (LEFT VERTICAL RAIL + STAGE)
        ===================================================================== */
     .gallery-col {
       position: sticky;
-      top: 24px;
+      top: 28px;
       align-self: start;
       min-width: 0;
       max-width: 100%;
     }
 
     .cg-gallery {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px 16px;
+      align-items: start;
       min-width: 0;
       max-width: 100%;
       outline: none;
     }
 
-    .cg-stage {
+    /* Left vertical thumbnail rail on desktop */
+    .cg-dock {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      scrollbar-width: none;
+      min-width: 0;
+      max-width: 100%;
+      scroll-behavior: smooth;
+    }
+    .cg-dock::-webkit-scrollbar {
+      display: none;
+    }
+    .cg-dock__item {
+      flex: 0 0 auto;
+      width: 64px;
+      min-width: 0;
+    }
+    .cg-thumb {
+      width: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 2px;
+      display: block;
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .cg-thumb:hover {
+      opacity: 0.9;
+      border-color: rgba(0, 0, 0, 0.35);
+      color: var(--ink);
+    }
+    .cg-thumb.is-active {
+      opacity: 1;
+      border: 1.5px solid #111111;
+      background: #ffffff;
+    }
+    .cg-thumb__media {
       position: relative;
-      border-radius: 14px;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #f3f1ec;
+    }
+    .cg-thumb__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cg-thumb__media--contain img {
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px;
+    }
+    .cg-thumb__num {
+      display: none;
+    }
+
+    /* Main dominant editorial image stage */
+    .cg-stage {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      border-radius: 4px;
       overflow: hidden;
       aspect-ratio: 1 / 1;
       width: 100%;
       background: #f3f1ec;
       border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      box-shadow: none;
       touch-action: pan-y;
       user-select: none;
       cursor: grab;
-      transition: background 0.35s ease;
+      transition: background 0.3s ease;
     }
     .cg-stage:active {
       cursor: grabbing;
@@ -180,7 +253,6 @@
     .cg-stage[data-tone="compare"]{ background: #f2efe8; }
     .cg-stage[data-tone="facts"]  { background: #ffffff; }
 
-    /* Keep stage surface clean and flat (no artificial radial glow) */
     .cg-stage::before {
       display: none;
     }
@@ -204,23 +276,23 @@
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(6%, 0, 0) scale(0.95);
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(3%, 0, 0);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.32s ease;
       will-change: transform, opacity;
     }
     .cg-slide.is-prev {
-      transform: translate3d(-6%, 0, 0) scale(0.95);
+      transform: translate3d(-3%, 0, 0);
       opacity: 0;
     }
     .cg-slide.is-next {
-      transform: translate3d(6%, 0, 0) scale(0.95);
+      transform: translate3d(3%, 0, 0);
       opacity: 0;
     }
     .cg-slide.is-active {
       opacity: 1;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0);
       z-index: 2;
     }
     .cg-slide.is-dragging {
@@ -244,190 +316,407 @@
       object-fit: contain;
     }
 
-    /* Top floating HUD bar */
+    /* Quiet top-right fullscreen control (zero heavy overlay pills) */
     .cg-hud-top {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       z-index: 6;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-end;
       pointer-events: none;
     }
     .cg-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(17, 17, 17, 0.86);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 1px solid rgba(220, 168, 85, 0.45);
-      backdrop-filter: blur(8px);
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      display: none;
     }
-    .cg-pill svg {
-      width: 12px;
-      height: 12px;
-      color: #f0ca7d;
-      flex-shrink: 0;
-    }
-
     .cg-expand-btn {
       pointer-events: auto;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      background: rgba(255, 255, 255, 0.9);
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      backdrop-filter: blur(6px);
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
     .cg-expand-btn:hover {
       background: #ffffff;
+      border-color: #111111;
       color: var(--ink);
-      transform: scale(1.06);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
     .cg-expand-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
     }
 
-    /* Centered editorial control capsule directly below stage (zero overlap, clean symmetry) */
+    /* Integrated minimal editorial footer bar directly below main stage */
     .cg-controls-bar {
+      grid-column: 2;
+      grid-row: 2;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 2px 0;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0 0;
     }
     .cg-capsule {
-      position: static;
-      transform: none;
-      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+    .cg-nav-group {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(17, 17, 17, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      gap: 6px;
     }
     .cg-nav-btn {
       width: 32px;
       height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      background: transparent;
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
+      transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
     .cg-nav-btn:hover:not(.is-disabled) {
-      background: rgba(220, 168, 85, 0.92);
-      color: #000000;
-      transform: scale(1.06);
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
     }
     .cg-nav-btn.is-disabled {
-      opacity: 0.32;
+      opacity: 0.28;
       cursor: not-allowed;
       pointer-events: auto;
     }
     .cg-nav-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
     }
     .cg-counter {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       font-variant-numeric: tabular-nums;
-      color: #ffffff;
-      padding: 0 12px;
-      min-width: 68px;
-      text-align: center;
+      color: #111111;
       white-space: nowrap;
+      text-align: left;
+      padding: 0;
+      min-width: 0;
     }
     .cg-counter span {
-      opacity: 0.55;
-      font-weight: 500;
+      color: #777777;
+      font-weight: 400;
     }
 
-    /* Hairline interactive progress track along bottom edge of stage */
+    /* Hairline editorial progress track along bottom edge of stage */
     .cg-progress {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 3px;
+      height: 2px;
       z-index: 7;
-      background: rgba(0, 0, 0, 0.08);
+      background: rgba(0, 0, 0, 0.06);
     }
     .cg-progress__fill {
       height: 100%;
       width: 14.2857%;
-      background: var(--gold-grad);
-      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #111111;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Creative horizontal filmstrip dock below stage */
-    .cg-dock {
-      display: flex;
-      gap: 9px;
-      overflow-x: auto;
-      padding: 4px 2px 6px;
-      margin: 0;
-      list-style: none;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      min-width: 0;
-      max-width: 100%;
-      scroll-behavior: smooth;
-    }
-    .cg-dock::-webkit-scrollbar {
-      display: none;
-    }
-    .cg-dock__item {
-      flex: 1 0 74px;
-      min-width: 74px;
-      max-width: 104px;
-    }
-    .cg-thumb {
+    /* Full-width Editorial View Supplement Facts button matching gallery width */
+    .sf-trigger-wrap {
+      grid-column: 2;
+      grid-row: 3;
+      padding-top: 2px;
       width: 100%;
-      border: 1.5px solid rgba(0, 0, 0, 0.12);
-      border-radius: 12px;
-      background: var(--surface);
-      padding: 4px;
+    }
+    .sf-trigger-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      color: #111111;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .sf-trigger-btn__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .sf-trigger-btn__arrow {
+      width: 15px;
+      height: 15px;
+      color: #55524d;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .sf-trigger-btn:hover {
+      border-color: #111111;
+      background: #ffffff;
+      color: #111111;
+    }
+    .sf-trigger-btn:hover .sf-trigger-btn__arrow {
+      transform: translateX(3px);
+      color: #111111;
+    }
+    .sf-trigger-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Single Custom Supplement Facts Modal (Editorial Wellness) */
+    .sf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 420;
+      background: rgba(17, 16, 14, 0.52);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .sf-modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .sf-modal {
+      width: min(580px, 100%);
+      max-height: min(88vh, 840px);
+      background: #f7f4ee;
+      color: #111111;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 8px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.22);
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      align-items: stretch;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.2s ease, opacity 0.2s ease;
-      opacity: 0.72;
+      overflow: hidden;
+      transform: translateY(10px) scale(0.99);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .cg-thumb:hover {
-      opacity: 1;
-      border-color: rgba(0, 0, 0, 0.42);
-      transform: translateY(-2px);
+    .sf-modal-backdrop.is-open .sf-modal {
+      transform: translateY(0) scale(1);
+    }
+    .sf-modal__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 24px 16px;
+      flex-shrink: 0;
+    }
+    .sf-modal__kicker {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a6121;
+      margin-bottom: 4px;
+    }
+    .sf-modal__title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #111111;
+    }
+    .sf-modal__close {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #ffffff;
+      color: #111111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .sf-modal__close:hover {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+    .sf-modal__tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin: 0 24px 16px;
+      padding: 4px;
+      border-radius: 6px;
+      background: #eae6de;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      flex-shrink: 0;
+    }
+    .sf-tab {
+      border: none;
+      background: transparent;
+      color: #55524d;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sf-tab:hover:not(.is-active) {
+      color: #111111;
+    }
+    .sf-tab.is-active {
+      background: #ffffff;
+      color: #111111;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .sf-tab__sub {
+      font-weight: 500;
+      color: #716d66;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      margin-left: 4px;
+    }
+    .sf-modal__body {
+      padding: 0 24px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+    .sf-panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .sf-panel.is-active {
+      display: block;
+    }
+    .sf-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #111111;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111111;
+    }
+    .sf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #111111;
+    }
+    .sf-table thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #4a4742;
+      padding: 10px 6px 8px 0;
+      border-bottom: 2px solid #111111;
+    }
+    .sf-table thead th:nth-child(2),
+    .sf-table thead th:nth-child(3) {
+      text-align: right;
+      padding-right: 0;
+      padding-left: 10px;
+      white-space: nowrap;
+    }
+    .sf-table tbody tr:hover td {
+      background: rgba(247, 244, 238, 0.55);
+    }
+    .sf-table tbody td {
+      padding: 9px 6px 9px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      vertical-align: top;
+      transition: background 0.12s ease;
+    }
+    .sf-table tbody td:nth-child(2),
+    .sf-table tbody td:nth-child(3) {
+      text-align: right;
+      padding-right: 0;
+      padding-left: 10px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sf-table tbody td:nth-child(2) {
+      font-weight: 600;
+    }
+    .sf-blend {
+      margin-top: 0;
+      padding: 12px 13px;
+      background: #f6f4ef;
+      border-top: 2px solid #111111;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: #26231f;
+    }
+    .sf-blend strong {
+      font-weight: 700;
+      color: #111111;
+    }
+    .sf-footnote {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #5f5b54;
+    }
+    .sf-other {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #33302b;
+    }
+    .sf-other strong {
+      color: #111111;
+      font-weight: 700;
+    }
       color: var(--ink);
     }
     .cg-thumb.is-active {
@@ -665,7 +954,8 @@
     }
 
     /* =====================================================================
-       2B. RIGHT COLUMN: HEADER, REVIEWS, DESCRIPTION
+    /* =====================================================================
+       2B. RIGHT COLUMN: EDITORIAL HERO HEADER, REVIEWS, DESCRIPTION
        ===================================================================== */
     .info-col {
       display: flex;
@@ -674,25 +964,29 @@
       min-width: 0;
     }
 
+    .pdp-header--desktop {
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
     .pdp-reviews-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
     .pdp-avatars {
       display: inline-flex;
       align-items: center;
     }
     .pdp-avatar {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
-      margin-left: -7px;
+      border: 1.5px solid #f9f7f3;
+      margin-left: -6px;
       background: #e5e0d8;
     }
     .pdp-avatar:first-child {
@@ -705,17 +999,17 @@
       line-height: 0;
     }
     .pdp-stars svg {
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
       display: block;
     }
     .pdp-review-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #444444;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #55524d;
       line-height: 1.2;
       text-decoration: none;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
       transition: color 0.15s ease;
     }
     .pdp-review-label strong {
@@ -726,30 +1020,234 @@
       color: var(--ink);
       text-decoration: underline;
     }
-
-    .pdp-title {
-      margin: 0 0 8px;
+    .pdp-review-sep {
+      color: #a09a90;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .pdp-review-summary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(176, 122, 41, 0.55);
+      cursor: pointer;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    .pdp-review-summary-btn:hover {
+      color: #8a6121;
+      text-decoration-color: #8a6121;
+    }
+    .pdp-review-summary-btn svg {
+      width: 13px;
+      height: 13px;
+      color: #b07a29;
+      flex-shrink: 0;
+    }
+    .rv-modal-score {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 6px;
+      flex-wrap: wrap;
+    }
+    .rv-modal-big {
       font-size: 32px;
       font-weight: 700;
-      line-height: 1.14;
       letter-spacing: -0.03em;
+      line-height: 1;
+      color: #111111;
+    }
+    .rv-modal-big span {
+      font-size: 14px;
+      font-weight: 500;
+      color: #716d66;
+    }
+    .rv-modal-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+    .rv-modal-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #3d3a35;
+    }
+    .rv-modal-note {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #3d3a35;
+    }
+    /* Right-side slide-over Reviews Summary drawer (modeled on Onnit Yotpo drawer) */
+    .rv-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 430;
+      background: rgba(17, 16, 14, 0.36);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .rv-drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .rv-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      z-index: 440;
+      background: #ffffff;
+      color: #111111;
+      border-left: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rv-drawer.is-open {
+      transform: translateX(0);
+    }
+    .rv-drawer__head {
+      padding: 20px 22px 16px;
+      background: #f7f4ee;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .rv-drawer__title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .rv-drawer__sub {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #55524d;
+    }
+    .rv-drawer__body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .rv-drawer__section-label {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b6760;
+    }
+    .rv-drawer__slot {
+      padding: 13px 14px;
+      background: #faf8f4;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #3d3a35;
+    }
+    .rv-drawer__foot {
+      padding: 14px 22px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(0, 0, 0, 0.09);
+      background: #ffffff;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .rv-drawer__all-link {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .rv-drawer__all-link:hover {
+      color: #8a6121;
+    }
+
+    .pdp-title {
+      margin: 0 0 10px;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       color: var(--ink);
     }
 
     .pdp-desc {
       margin: 0;
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: #333333;
-      max-width: 540px;
+      font-size: 15px;
+      line-height: 1.58;
+      color: #3d3a35;
+      max-width: 500px;
+    }
+
+    /* Two restrained editorial benefit badges */
+    .hero-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-benefit {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      background: transparent;
+      color: #33302b;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.3;
     }
 
     /* =====================================================================
-       3 & 4. REFINED INDEPENDENT FLAVOR SELECTORS (START & STOP)
+       3 & 4. EDITORIAL INDEPENDENT FLAVOR SELECTORS (START & STOP)
        ===================================================================== */
     @keyframes flavorCheckPop {
-      0% { transform: scale(0.45); opacity: 0; }
-      65% { transform: scale(1.12); opacity: 1; }
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     @keyframes flavorCheckDraw {
@@ -757,21 +1255,21 @@
       to { stroke-dashoffset: 0; }
     }
     @keyframes flavorLabelSwap {
-      0% { opacity: 0.35; transform: translateY(2px); }
+      0% { opacity: 0.4; transform: translateY(2px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
     .selector-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .selector-label {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--ink);
       line-height: 1.3;
     }
@@ -780,116 +1278,129 @@
       align-items: center;
       gap: 7px;
       font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #55524d;
     }
     .selector-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
     }
     .selector-dot--start {
-      background: var(--gold-grad);
-      box-shadow: 0 0 0 3px rgba(176, 122, 41, 0.18);
+      background: #b07a29;
     }
     .selector-dot--stop {
-      background: var(--dark-grad);
-      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+      background: #111111;
     }
     .selector-label__value {
       font-weight: 700;
       color: var(--ink);
       display: inline-block;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 13px;
+      margin-left: 2px;
     }
     .selector-label__value.is-updated {
-      animation: flavorLabelSwap 0.22s ease;
+      animation: flavorLabelSwap 0.2s ease;
     }
     .selector-label__meta {
-      font-size: 12px;
-      font-weight: 500;
-      color: #666666;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #6b6760;
     }
 
     .flavor-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
+      gap: 8px;
     }
 
+    /* Editorial flavor cards — original 3-col layout with crisp circular fruit badges */
     .flavor-card {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px 8px 9px;
-      min-height: 48px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 0, 0, 0.13);
+      gap: 9px;
+      padding: 8px 10px 8px 8px;
+      min-height: 52px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
       background: #ffffff;
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 500;
       line-height: 1.2;
       text-align: left;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
     }
     .flavor-card:active {
-      transform: scale(0.985);
+      transform: scale(0.99);
     }
     .flavor-card:hover {
-      background: #ffffff;
-      color: var(--ink);
-      border-color: rgba(0, 0, 0, 0.38);
-      transform: none;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border-color: rgba(0, 0, 0, 0.42);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
     }
-    .flavor-card[data-product="start"]:hover,
-    .flavor-card[data-product="stop"]:hover {
-      border-color: rgba(0, 0, 0, 0.38);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    .flavor-card[data-product="start"].is-selected {
+      border: 1.5px solid #b07a29;
+      background: #fffdfa;
+      color: #111111;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(176, 122, 41, 0.14);
     }
-
-    /* Clean selected state: crisp #111 border on pure white (fruit provides natural color) */
-    .flavor-card[data-product="start"].is-selected,
     .flavor-card[data-product="stop"].is-selected {
-      border: 1.5px solid #111111;
+      border: 1.5px solid #141414;
       background: #ffffff;
       color: #111111;
       font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
 
+    /* Crisp circular fruit badge with subtle ring */
     .flavor-thumb {
       position: relative;
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 2px;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #ffffff;
+      border: 1.5px solid #d9d6cf;
+      transition: border-color 0.18s ease, transform 0.18s ease;
     }
-    .flavor-card.is-selected .flavor-thumb {
-      transform: scale(1.06);
+    .flavor-card[data-product="start"].is-selected .flavor-thumb {
+      border-color: #b07a29;
+      transform: scale(1.04);
+    }
+    .flavor-card[data-product="stop"].is-selected .flavor-thumb {
+      border-color: #141414;
+      transform: scale(1.04);
     }
     .flavor-thumb img {
-      width: 28px;
-      height: 28px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
       background: #ffffff;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
     }
     .flavor-thumb--combo {
-      width: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      padding: 0;
     }
     .flavor-thumb--combo img {
-      position: absolute;
-      width: 21px;
-      height: 21px;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      object-fit: cover;
     }
-    .flavor-thumb--combo img:first-child { left: 0; z-index: 2; }
-    .flavor-thumb--combo img:last-child { right: 0; z-index: 1; }
 
     .flavor-name {
       display: block;
@@ -900,7 +1411,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Small animated checkmark badge */
+    /* Small circular checkmark */
     .flavor-check {
       width: 16px;
       height: 16px;
@@ -910,409 +1421,505 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transform: scale(0.45);
+      transform: scale(0.5);
       pointer-events: none;
+      background: #141414;
       color: #ffffff;
       transition: opacity 0.16s ease, transform 0.18s ease;
     }
-    .flavor-card[data-product="start"] .flavor-check,
-    .flavor-card[data-product="stop"] .flavor-check {
-      background: #111111;
-      color: #ffffff;
+    .flavor-card[data-product="start"] .flavor-check {
+      background: #b07a29;
     }
     .flavor-check svg {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       stroke-dasharray: 16;
       stroke-dashoffset: 16;
     }
     .flavor-card.is-selected .flavor-check {
       opacity: 1;
       transform: scale(1);
-      animation: flavorCheckPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: flavorCheckPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .flavor-card.is-selected .flavor-check svg {
-      animation: flavorCheckDraw 0.28s 0.06s ease forwards;
+      animation: flavorCheckDraw 0.24s 0.05s ease forwards;
     }
 
     /* =====================================================================
-       5. PURCHASE OPTIONS — UNIFIED SLIDING TOGGLE (DESKTOP + MOBILE)
+       5. EDITORIAL PURCHASE BOX (ACTIVE SELECTION + IM8-STYLE GIFT STRIP)
        ===================================================================== */
-    @keyframes planCardReveal {
-      from { opacity: 0.35; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .plan-section {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       padding-top: 2px;
     }
-
-    .plan-toggle-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .plan-toggle-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-    .plan-toggle-hint {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #6b4710;
-      background: rgba(220, 168, 85, 0.22);
-      border: 1px solid rgba(176, 122, 41, 0.3);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Clean neutral segmented control (subtle stone track + crisp white thumb) */
-    .plan-toggle {
-      display: grid;
+    .ed-plan-box {
       position: relative;
-      background: #eceae5;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 10px;
-      padding: 3px;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
+      border: 1.5px solid #111111;
+      border-top: 3px solid #b07a29;
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 16px 18px 14px;
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ed-plan-box.is-onetime {
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-top: 3px solid #151515;
+      background: #faf8f4;
       box-shadow: none;
     }
-    .plan-toggle__thumb {
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc(50% - 3px);
-      border-radius: 8px;
-      background: #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 1;
-    }
-    .plan-toggle[data-active="onetime"] .plan-toggle__thumb {
-      transform: translateX(100%);
-    }
-    .plan-toggle__btn {
-      position: relative;
-      z-index: 2;
-      border: none;
-      background: transparent;
-      color: #555555;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 9px 12px;
-      border-radius: 8px;
-      transition: color 0.18s ease;
-      white-space: nowrap;
-    }
-    .plan-toggle__btn:hover:not(.is-active) {
-      color: #111111;
-    }
-    .plan-toggle__btn.is-active {
-      color: #111111;
-      font-weight: 700;
-    }
-
-    .plan-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .plan-card {
-      position: relative;
-      border: 1px solid rgba(0, 0, 0, 0.13);
-      border-radius: 12px;
-      background: #ffffff;
-      padding: 15px 18px;
-      cursor: default;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
-      animation: planCardReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .plan-card:not(.is-selected) {
-      display: none;
-    }
-    .plan-card__tab {
-      display: none;
-    }
-
-    .plan-card__row {
+    .ed-plan-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
     }
-    .plan-card__left {
+    .ed-plan-head-left {
       display: flex;
       align-items: flex-start;
-      gap: 0;
+      gap: 11px;
       min-width: 0;
     }
-    .plan-radio {
-      display: none;
-    }
-      margin-top: 2px;
-      background: #ffffff;
-      transition: border-color 0.16s ease;
-    }
-    .plan-radio::after {
-      content: '';
-      width: 10px;
-      height: 10px;
+    /* Unmistakable active radio indicator */
+    .ed-plan-radio {
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
-      background: var(--ink);
-      transform: scale(0);
-      transition: transform 0.16s ease;
+      border: 1.5px solid #111111;
+      background: #111111;
+      box-shadow: inset 0 0 0 3.5px #ffffff;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
     }
-    .plan-card.is-selected .plan-radio {
-      border-color: var(--ink);
+    .ed-plan-box.is-onetime .ed-plan-radio {
+      background: transparent;
+      box-shadow: none;
+      border-color: rgba(0, 0, 0, 0.45);
     }
-    .plan-card.is-selected .plan-radio::after {
-      transform: scale(1);
-    }
-
-    .plan-title-row {
+    .ed-plan-title-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .plan-title {
+    .ed-plan-title {
       font-size: 15.5px;
       font-weight: 700;
-      color: var(--ink);
+      letter-spacing: -0.01em;
+      color: #111111;
       line-height: 1.25;
     }
-    .plan-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      border-radius: 5px;
+    .ed-plan-save {
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      line-height: 1.2;
-    }
-    .plan-badge--gold {
+      color: #111111;
       background: var(--gold-grad);
-      color: #000000;
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
     }
-    .plan-badge--dark {
-      background: var(--dark-grad);
+    .ed-plan-box.is-onetime .ed-plan-save {
+      background: #151515;
       color: #ffffff;
     }
-
-    .plan-sub {
+    .ed-plan-sub {
       margin: 4px 0 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
+      font-size: 12px;
+      color: #55524d;
       line-height: 1.4;
     }
-
-    .plan-price-col {
+    .ed-plan-price-col {
       text-align: right;
       flex-shrink: 0;
     }
-    .plan-price {
-      font-size: 20px;
+    .ed-plan-price {
+      font-size: 21px;
       font-weight: 700;
-      color: var(--ink);
-      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #111111;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
-    .plan-compare {
+    .ed-plan-compare {
       font-size: 12.5px;
-      color: var(--ink-subtle);
+      color: #77736c;
       text-decoration: line-through;
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .plan-perks {
-      margin: 11px 0 0;
+    /* IM8-inspired visual Free Gifts strip inside Subscription Box */
+    .ed-gifts {
+      margin: 13px 0 0;
       padding: 11px 0 0;
       border-top: 1px solid rgba(0, 0, 0, 0.08);
-      list-style: none;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 12px;
+      gap: 9px;
     }
-    .plan-perks li {
+    .ed-gift-item {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #222222;
-      font-weight: 500;
-      line-height: 1.3;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 3px;
+      background: #f8f5ef;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      min-width: 0;
     }
-    .plan-perks svg {
-      width: 14px;
-      height: 14px;
-      color: var(--gold-solid);
-      flex-shrink: 0;
-    }
-
-    .plan-note {
-      font-size: 11.5px;
-      color: var(--ink-subtle);
-      margin: 2px 0 0;
-      line-height: 1.4;
-    }
-
-    /* =====================================================================
-       6. TWO COMPACT ACHIEVEMENT-STYLE REWARD CARDS
-       ===================================================================== */
-    @keyframes rewardUnlockPop {
-      0% { transform: scale(0.96); opacity: 0.7; }
-      55% { transform: scale(1.02); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    @keyframes rewardCheckDraw {
-      0% { transform: scale(0.4); opacity: 0; }
-      70% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .rewards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .reward-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
+    .ed-gift-media {
+      width: 38px;
+      height: 38px;
+      border-radius: 3px;
       background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      box-shadow: none;
-      transition: border-color 0.2s ease;
-    }
-    .reward-card.is-pulsing {
-      animation: rewardUnlockPop 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-    .reward-card__icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
-      background: #f5f3ef;
-      border: none;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #111111;
       flex-shrink: 0;
+      color: #111111;
     }
-    .reward-card__icon svg {
-      width: 17px;
-      height: 17px;
+    .ed-gift-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .reward-card__body {
+    .ed-gift-media svg {
+      width: 19px;
+      height: 19px;
+    }
+    .ed-gift-info {
       min-width: 0;
       flex: 1;
     }
-    .reward-card__title {
-      font-size: 11px;
+    .ed-gift-name {
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.03em;
       color: #111111;
       line-height: 1.25;
-      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .reward-card__status {
-      display: inline-flex;
+    .ed-gift-val {
+      display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       margin-top: 2px;
-      font-size: 11px;
-      font-weight: 500;
-      color: #555555;
+      font-size: 10.5px;
       line-height: 1.2;
     }
-    .reward-card__status svg {
-      width: 12px;
-      height: 12px;
-      animation: rewardCheckDraw 0.4s ease forwards;
+    .ed-gift-free {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #8a6121;
+    }
+    .ed-gift-strike {
+      color: #77736c;
+      text-decoration: line-through;
+    }
+
+    .ed-plan-benefits {
+      margin: 11px 0 0;
+      padding: 10px 0 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 14px;
+    }
+    .ed-plan-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #2c2925;
+      line-height: 1.35;
+    }
+    .ed-plan-benefits svg {
+      width: 13px;
+      height: 13px;
+      color: #8a6121;
+      flex-shrink: 0;
+    }
+    .ed-plan-guarantee {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+      font-size: 12px;
+      font-weight: 500;
+      color: #3d3a35;
+    }
+    .ed-plan-guarantee svg {
+      width: 15px;
+      height: 15px;
+      color: #111111;
+      flex-shrink: 0;
+    }
+    .ed-plan-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    .ed-plan-link {
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #3d3a35;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .ed-plan-link:hover {
+      color: #111111;
+    }
+    .ed-plan-link strong {
+      font-weight: 700;
+      color: #111111;
+    }
+    .ed-plan-link s {
+      color: #77736c;
+      font-weight: 400;
+      margin-left: 2px;
+    }
+    .ed-plan-disclaimer {
+      font-size: 11px;
+      color: #716d66;
+    }
+
+    /* Hidden compatibility wrappers kept so existing pulseRewards/cart refs never break */
+    .rewards-grid { display: none; }
+
+    /* =====================================================================
+       6. DELIVERY INFORMATION BAR
+       ===================================================================== */
+    .delivery-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.09);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+      font-size: 12.5px;
+      color: #33302b;
+      line-height: 1.35;
+    }
+    .delivery-bar__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .delivery-bar svg {
+      width: 15px;
+      height: 15px;
+      color: #111111;
+      flex-shrink: 0;
+    }
+    .delivery-bar__origin {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #55524d;
+      white-space: nowrap;
     }
 
     /* =====================================================================
-       7. ADD TO CART + TRUST INFO
+       7. EDITORIAL ADD TO CART BUTTON
        ===================================================================== */
     .atc-block {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 8px;
     }
     .atc-btn {
       width: 100%;
-      min-height: 54px;
-      border: none;
-      border-radius: 999px;
-      background: var(--gold-grad);
-      color: #000000;
-      font-size: 15px;
+      min-height: 52px;
+      border: 1.5px solid #141414;
+      border-radius: 3px;
+      background: #141414;
+      color: #ffffff;
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      box-shadow: var(--shadow-btn);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.18s ease;
+      gap: 9px;
+      box-shadow: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
     .atc-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 9px 24px rgba(176, 122, 41, 0.34);
-      filter: brightness(1.04);
-      color: #000000;
+      background: #24211c;
+      border-color: #b07a29;
+      color: #ffffff;
+      transform: none;
+      box-shadow: none;
     }
     .atc-btn:active {
-      transform: translateY(0);
+      transform: scale(0.995);
     }
     .atc-btn__dot {
       opacity: 0.45;
     }
     .atc-btn__compare {
-      font-weight: 500;
+      font-weight: 400;
       text-decoration: line-through;
-      opacity: 0.65;
-      font-size: 13.5px;
+      opacity: 0.58;
+      font-size: 12.5px;
+      letter-spacing: 0;
     }
-
     .trust-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
       font-size: 11.5px;
-      font-weight: 500;
-      color: #333333;
-      padding: 2px 0;
+      font-weight: 400;
+      color: #55524d;
+      padding: 2px 0 0;
     }
     .trust-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
     }
     .trust-item svg {
-      width: 15px;
-      height: 15px;
-      color: var(--ink);
+      width: 13px;
+      height: 13px;
+      color: #33302b;
       flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       7B. EDITORIAL QUALITY STANDARDS STRIP (PROMINENT, SINGLE ROW)
+       ===================================================================== */
+    .quality-strip {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .quality-strip__title {
+      margin: 0;
+      padding: 8px 12px;
+      background: #141414;
+      color: #f4efe6;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .quality-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .quality-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      gap: 8px;
+      padding: 14px 6px 13px;
+      min-width: 0;
+      position: relative;
+      transition: background-color 0.16s ease;
+    }
+    .quality-item + .quality-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 1px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .quality-item:hover {
+      background: #faf8f4;
+    }
+    .quality-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #f5f2eb;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #141414;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .quality-item:hover .quality-icon {
+      border-color: #b07a29;
+      color: #8a6121;
+    }
+    .quality-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .quality-icon--gmp {
+      position: relative;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-align: center;
+      color: #141414;
+      border: 1.5px solid #141414;
+      background: #f5f2eb;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .quality-icon--gmp span {
+      font-size: 5.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #55524d;
+    }
+    .quality-label {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      color: #1a1816;
+    }
+    @media (max-width: 480px) {
+      .quality-strip__title { font-size: 9px; letter-spacing: 0.08em; padding: 7px 8px; }
+      .quality-item { padding: 11px 3px 10px; gap: 6px; }
+      .quality-item + .quality-item::before { top: 10px; bottom: 10px; }
+      .quality-icon { width: 34px; height: 34px; }
+      .quality-icon svg { width: 16px; height: 16px; }
+      .quality-icon--gmp { font-size: 7.5px; }
+      .quality-icon--gmp span { font-size: 4.5px; }
+      .quality-label { font-size: 9.5px; line-height: 1.2; }
     }
 
     /* =====================================================================
@@ -1406,39 +2013,234 @@
       font-weight: 500;
     }
 
+    /* Editorial Compact Video Review Reels (Between Trust Badges & Specs) */
+    .ed-vr-section {
+      padding: 16px 0 4px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .ed-vr-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .ed-vr-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #141414;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ed-vr-title::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #b07a29;
+    }
+    .ed-vr-nav { display: inline-flex; gap: 6px; }
+    .ed-vr-nav-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      border-radius: 3px;
+      background: #faf8f4;
+      color: #141414;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .ed-vr-nav-btn:hover { background: #141414; color: #fff; border-color: #141414; }
+    .ed-vr-track {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .ed-vr-track::-webkit-scrollbar { display: none; }
+    .ed-vr-card {
+      position: relative;
+      flex: 0 0 128px;
+      aspect-ratio: 9 / 13;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #141414;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      scroll-snap-align: start;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .ed-vr-card:hover { transform: translateY(-2px); border-color: #b07a29; }
+    .ed-vr-card video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ed-vr-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,20,20,0.06) 0%, rgba(20,20,20,0) 45%, rgba(20,20,20,0.78) 100%);
+      pointer-events: none;
+    }
+    .ed-vr-play {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 2;
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      background: rgba(250, 248, 244, 0.92);
+      color: #141414;
+      display: grid;
+      place-items: center;
+    }
+    .ed-vr-cap {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 2;
+      color: #faf8f4;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .ed-vr-cap small {
+      display: block;
+      font-size: 9px;
+      font-weight: 500;
+      color: #e4c47d;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+    .ed-vr-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(16, 15, 13, 0.84);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .ed-vr-backdrop.is-open { display: flex; }
+    .ed-vr-modal {
+      position: relative;
+      width: min(350px, 92vw);
+      aspect-ratio: 9 / 16;
+      max-height: 86vh;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(250, 248, 244, 0.2);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+    }
+    .ed-vr-modal video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+    .ed-vr-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 32px;
+      height: 32px;
+      border-radius: 3px;
+      background: rgba(20, 20, 20, 0.78);
+      color: #faf8f4;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 19px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .ed-vr-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ed-vr-tag {
+      color: #faf8f4;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+    .ed-vr-ctrls { display: inline-flex; gap: 6px; }
+    .ed-vr-ctrl {
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      background: rgba(20, 20, 20, 0.78);
+      color: #faf8f4;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
     /* =====================================================================
-       9. EXPANDABLE PRODUCT INFORMATION ACCORDIONS
+       9. EDITORIAL PRODUCT SPECIFICATIONS ACCORDION (3 ITEMS)
        ===================================================================== */
+    .spec-heading {
+      margin: 6px 0 0;
+      padding: 0 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b6760;
+    }
     .accordions {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
     }
     .acc-item {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
     }
     .acc-trigger {
       width: 100%;
       border: none;
       background: transparent;
-      color: var(--ink);
+      color: #111111;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 15px 4px;
+      padding: 16px 2px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       text-align: left;
-      transition: background 0.16s ease;
+      transition: color 0.15s ease;
     }
     .acc-trigger:hover {
-      background: rgba(0, 0, 0, 0.025);
-      color: var(--ink);
+      background: transparent;
+      color: #8a6121;
     }
     .acc-icon {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       position: relative;
       flex-shrink: 0;
     }
@@ -1446,21 +2248,20 @@
     .acc-icon::after {
       content: '';
       position: absolute;
-      background: var(--ink);
-      border-radius: 2px;
+      background: currentColor;
       transition: transform 0.22s ease, opacity 0.22s ease;
     }
     .acc-icon::before {
-      width: 14px;
-      height: 2px;
-      top: 7px;
+      width: 12px;
+      height: 1.5px;
+      top: 6px;
       left: 1px;
     }
     .acc-icon::after {
-      width: 2px;
-      height: 14px;
+      width: 1.5px;
+      height: 12px;
       top: 1px;
-      left: 7px;
+      left: 6px;
     }
     .acc-item.is-open .acc-icon::after {
       transform: rotate(90deg);
@@ -1469,13 +2270,477 @@
     .acc-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.26s ease;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .acc-item.is-open .acc-panel {
       grid-template-rows: 1fr;
     }
     .acc-panel__inner {
       overflow: hidden;
+    }
+    .acc-content {
+      padding: 0 2px 18px;
+      font-size: 13px;
+      color: #33302b;
+      line-height: 1.5;
+    }
+
+    /* Editorial underline tabs inside Ingredients */
+    .acc-tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      margin-bottom: 14px;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+    }
+    .acc-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: #6b6760;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 0 9px;
+      border-radius: 0;
+      box-shadow: none;
+      transition: color 0.15s ease;
+    }
+    .acc-tab:hover { color: #111111; }
+    .acc-tab.is-active {
+      background: transparent;
+      color: #111111;
+      box-shadow: none;
+    }
+    .acc-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: #111111;
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+    }
+    .acc-tab[data-tab="start"].is-active::after { background: #b07a29; transform: scaleX(1); }
+    .acc-tab[data-tab="stop"].is-active::after { background: #111111; transform: scaleX(1); }
+
+    .acc-tab-pane { display: none; }
+    .acc-tab-pane.is-active { display: block; }
+
+    /* Editorial Ingredient Name + Small Circular Thumbnail Grid */
+    .ed-ing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .ed-ing-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      min-width: 0;
+    }
+    .ed-ing-card__img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0d0d0d;
+      flex-shrink: 0;
+      display: block;
+      image-rendering: -webkit-optimize-contrast;
+    }
+    .ed-ing-card__body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .ed-ing-card__name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ed-ing-card__dose {
+      font-size: 11px;
+      color: #6b6760;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    /* Mobile-only "Show more ingredients" toggle (first 3 visible on mobile) */
+    .ed-ing-more-btn {
+      display: none;
+    }
+    @media (max-width: 520px) {
+      .ed-ing-grid { grid-template-columns: 1fr; }
+      .ed-ing-grid:not(.is-expanded) > li:nth-child(n+4) {
+        display: none;
+      }
+      .ed-ing-more-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        margin-top: 10px;
+        padding: 9px 12px;
+        border: 1px solid rgba(0, 0, 0, 0.14);
+        border-radius: 3px;
+        background: #ffffff;
+        color: #111111;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .ed-ing-more-btn:hover {
+        border-color: #111111;
+      }
+      .ed-ing-more-btn svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.2s ease;
+      }
+      .ed-ing-more-btn[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    /* Editorial How to Use — real pour photos + crisp HTML typography */
+    .how-ed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .how-ed-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-top: 2px solid #b07a29;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .how-ed-card--stop {
+      border-top-color: #151515;
+    }
+    .how-ed-head {
+      padding: 13px 14px 8px;
+      text-align: center;
+    }
+    .how-ed-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8a6121;
+      line-height: 1.2;
+    }
+    .how-ed-card--stop .how-ed-kicker {
+      color: #151515;
+    }
+    .how-ed-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: #6b6760;
+      line-height: 1.3;
+    }
+    .how-ed-img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 150px;
+      margin: 0 auto;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+      padding: 4px 10px 2px;
+    }
+    .how-ed-specs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      padding: 10px 10px 9px;
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .how-ed-dot {
+      color: #b0ada6;
+      font-weight: 400;
+    }
+    .how-ed-note {
+      margin: 0;
+      padding: 8px 12px 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #55524d;
+      text-align: center;
+    }
+    @media (max-width: 560px) {
+      .how-ed-grid { grid-template-columns: 1fr; }
+    }
+    .how-spec {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(0, 0, 0, 0.09);
+    }
+    .how-spec__row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+      align-items: start;
+    }
+    .how-spec__time {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .how-spec__badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a6121;
+      line-height: 1.2;
+    }
+    .how-spec__badge--pm {
+      color: #151515;
+    }
+    .how-spec__meta {
+      font-size: 11px;
+      color: #6b6760;
+      line-height: 1.3;
+    }
+    .how-spec__body {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #2c2925;
+      margin: 0;
+    }
+    .how-spec__body strong {
+      color: #111111;
+      font-weight: 600;
+    }
+    .how-spec__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .how-spec__chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #3d3a35;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .ed-ing-visual {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+    }
+    .ed-ing-thumbs {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .ed-ing-thumbs img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      background: #f5f2eb;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    .ed-ing-thumbs img + img {
+      margin-left: -10px;
+    }
+    .ed-ing-visual__meta {
+      min-width: 0;
+    }
+    .ed-ing-visual__title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.25;
+    }
+    .ed-ing-visual__sub {
+      font-size: 11.5px;
+      color: #6b6760;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .ed-ing-rows {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .ed-ing-rows li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+      font-size: 12.5px;
+    }
+    .ed-ing-rows li:last-child {
+      border-bottom: none;
+    }
+    .ed-ing-name {
+      font-weight: 600;
+      color: #111111;
+    }
+    .ed-ing-dose {
+      font-variant-numeric: tabular-nums;
+      color: #55524d;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ed-ing-blend {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      background: #f5f2eb;
+      border-left: 2px solid #b07a29;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #2c2925;
+    }
+    .ed-ing-blend--stop {
+      border-left-color: #151515;
+    }
+
+    /* How to Use visual routine */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .how-card {
+      padding: 14px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-top: 2px solid #b07a29;
+    }
+    .how-card--stop {
+      border-top-color: #151515;
+    }
+    .how-card__head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .how-card__icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f5f2eb;
+      color: #111111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .how-card__icon svg { width: 15px; height: 15px; }
+    .how-card__label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .how-card__sub {
+      font-size: 11px;
+      color: #6b6760;
+    }
+    .how-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #33302b;
+      line-height: 1.5;
+    }
+
+    /* What to Expect visual timeline */
+    .expect-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 12px;
+      background: #f7f4ee;
+    }
+    .expect-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .expect-step {
+      padding: 10px 10px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 4px;
+    }
+    .expect-day {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a6121;
+      margin-bottom: 4px;
+    }
+    .expect-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+    .expect-line {
+      margin: 4px 0 0;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #3d3a35;
+    }
+    @media (max-width: 640px) {
+      .expect-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; }
     }
     .acc-content {
       padding: 0 4px 16px;
@@ -1901,56 +3166,91 @@
         line-height: 1.45;
       }
 
-      /* Disable sticky gallery on mobile; refine creative gallery HUD & dock */
+      /* Disable sticky gallery on mobile; horizontal thumbnail strip below main stage */
       .gallery-col {
         position: static;
       }
       .cg-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
         gap: 10px;
       }
       .cg-stage {
-        border-radius: 16px;
+        grid-column: 1;
+        grid-row: 1;
+        border-radius: 4px;
       }
       .cg-hud-top {
         top: 10px;
-        left: 10px;
         right: 10px;
-      }
-      .cg-pill {
-        font-size: 10px;
-        padding: 5px 10px;
       }
       .cg-expand-btn {
         width: 32px;
         height: 32px;
       }
-      .cg-capsule {
-        bottom: 11px;
-        padding: 4px;
+      .cg-controls-bar {
+        grid-column: 1;
+        grid-row: 2;
       }
       .cg-nav-btn {
-        width: 28px;
-        height: 28px;
+        width: 30px;
+        height: 30px;
       }
       .cg-counter {
         font-size: 11px;
-        padding: 0 9px;
-        min-width: 58px;
       }
       .cg-dock {
+        grid-column: 1;
+        grid-row: 3;
+        flex-direction: row;
+        overflow-x: auto;
         gap: 7px;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .sf-trigger-wrap {
+        grid-column: 1;
+        grid-row: 4;
+        justify-content: center;
+        padding-top: 4px;
+      }
+      .sf-trigger-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .sf-modal-backdrop {
+        padding: 12px;
+        align-items: flex-end;
+      }
+      .sf-modal {
+        max-height: 86vh;
+      }
+      .sf-modal__head {
+        padding: 15px 16px 12px;
+      }
+      .sf-modal__tabs {
+        padding: 0 16px;
+      }
+      .sf-modal__body {
+        padding: 16px 16px 20px;
+      }
+      .sf-table {
+        font-size: 12.5px;
       }
       .cg-dock__item {
-        flex: 0 0 64px;
-        min-width: 64px;
+        flex: 0 0 58px;
+        width: 58px;
+        min-width: 58px;
       }
       .cg-thumb {
-        border-radius: 10px;
-        padding: 3px;
-        gap: 4px;
+        border-radius: 4px;
+        padding: 2px;
       }
-      .cg-thumb__label {
-        font-size: 9.5px;
+      .pdp-title {
+        font-size: 27px;
+      }
+      .hero-benefits {
+        margin-top: 10px;
       }
       .cg-lb-stage {
         padding: 8px 12px;
@@ -2006,6 +3306,17 @@
       .flavor-thumb--combo img {
         width: 24px;
         height: 24px;
+      }
+
+      .ed-plan-box {
+        padding: 14px 14px 12px;
+      }
+      .ed-plan-benefits {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .delivery-bar {
+        font-size: 12px;
       }
 
       /* Mobile plan sliding toggle + single visible card */
@@ -2124,47 +3435,70 @@
             <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
             <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
           </span>
-          <a href="#reviews" class="pdp-review-label"><strong>4.9</strong> · 1,200+ Verified Reviews</a>
+          <a href="#reviews" class="pdp-review-label"><strong>4.9</strong> · 1,200+ Reviews</a>
+          <span class="pdp-review-sep" aria-hidden="true">·</span>
+          <button type="button" class="pdp-review-summary-btn" data-open-reviews-modal aria-haspopup="dialog" aria-controls="reviewsModal">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.8L20 10l-6.1 2.2L12 18l-1.9-5.8L4 10l6.1-2.2L12 2zm7 12l.95 2.55L22.5 17.5l-2.55.95L19 21l-.95-2.55L15.5 17.5l2.55-.95L19 14z"/></svg>
+            Summary
+          </button>
         </div>
         <p class="pdp-desc">One complete daily routine: <strong>START</strong> for daytime focus and energy, <strong>STOP</strong> for calm, melatonin-free nighttime sleep—plus a free metal bottle.</p>
+        <div class="hero-benefits" aria-label="Key product benefits">
+          <span class="hero-benefit">Zero Sugar</span>
+          <span class="hero-benefit">Melatonin-Free</span>
+        </div>
       </header>
 
-      <!-- 2A. LEFT COLUMN: CREATIVE EDITORIAL PRODUCT GALLERY -->
+      <!-- 2A. LEFT COLUMN: EDITORIAL WELLNESS GALLERY (VERTICAL LEFT RAIL) -->
       <section class="gallery-col" aria-label="Product gallery">
         <div class="cg-gallery" id="cgGallery" tabindex="0" aria-roledescription="carousel" aria-label="START + STOP Bundle Image Gallery">
+          <!-- Left Vertical Thumbnail Rail (desktop) / Bottom Horizontal Strip (mobile) -->
+          <ul class="cg-dock" id="cgDock" role="tablist" aria-label="Select gallery image">
+            <li class="cg-dock__item"><button type="button" class="cg-thumb is-active" role="tab" aria-selected="true" aria-label="Slide 1: Bundle Hero" data-slide="0"><span class="cg-thumb__media"><img src="./assets/bundle-hero.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">01</span></span></button></li>
+            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 2: START Product" data-slide="1"><span class="cg-thumb__media"><img src="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=240" width="120" height="120" alt=""><span class="cg-thumb__num">02</span></span></button></li>
+            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 3: STOP Product" data-slide="2"><span class="cg-thumb__media"><img src="https://cdn.shopify.com/s/files/1/0699/5184/8597/files/96.png?v=1783537566&width=240" width="120" height="120" alt=""><span class="cg-thumb__num">03</span></span></button></li>
+            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 4: Sachet Breakdown" data-slide="3"><span class="cg-thumb__media"><img src="./assets/bundle-comp-1-sachets.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">04</span></span></button></li>
+            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 5: What to Expect" data-slide="4"><span class="cg-thumb__media"><img src="./assets/bundle-comp-2-curves.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">05</span></span></button></li>
+            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 6: 26 Active Ingredients" data-slide="5"><span class="cg-thumb__media"><img src="./assets/bundle-comp-4-ingredients.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">06</span></span></button></li>
+            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 7: Comparison" data-slide="6"><span class="cg-thumb__media"><img src="./assets/bundle-comp-3-compare.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">07</span></span></button></li>
+            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 8: What to Expect Over 30 Days" data-slide="7"><span class="cg-thumb__media"><img src="./assets/bundle-comp-5-timeline.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">08</span></span></button></li>
+          </ul>
+
           <div class="cg-stage" id="cgStage" data-tone="bundle">
             <div class="cg-viewport" id="cgViewport">
               <div class="cg-slide is-active" data-index="0" data-tone="bundle" data-badge="Day + Night Bundle" data-caption="START + STOP 30-Day Bundle">
                 <img src="./assets/bundle-hero.jpg" width="1024" height="1024" alt="START + STOP 30-Day Bundle with 2 START boxes, 2 STOP boxes, and free metal bottle">
               </div>
-              <div class="cg-slide is-next" data-index="1" data-tone="duo" data-badge="26 Actives" data-caption="Inside Each Bundle — Sachet Breakdown">
+              <div class="cg-slide is-next" data-index="1" data-tone="bundle" data-badge="START" data-caption="START — Daytime Focus &amp; Energy">
+                <img src="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=1200" width="1200" height="1200" alt="START Mental Performance Drink box and Dragon Fruit sachet pour" loading="lazy">
+              </div>
+              <div class="cg-slide is-next" data-index="2" data-tone="compare" data-badge="STOP" data-caption="STOP — Nighttime Calm &amp; Sleep">
+                <img src="https://cdn.shopify.com/s/files/1/0699/5184/8597/files/96.png?v=1783537566&width=1200" width="1200" height="1200" alt="STOP Sleep Performance Drink matte black box and sachet pour" loading="lazy">
+              </div>
+              <div class="cg-slide is-next" data-index="3" data-tone="duo" data-badge="26 Actives" data-caption="Inside Each Bundle — Sachet Breakdown">
                 <img src="./assets/bundle-comp-1-sachets.jpg" width="1024" height="1024" alt="START and STOP sachets breakdown: 26 active ingredients effectively dosed" loading="lazy">
               </div>
-              <div class="cg-slide is-next" data-index="2" data-tone="curves" data-badge="30m / 45m Onset" data-caption="Focus in 30 min. Sleep in 45 min.">
+              <div class="cg-slide is-next" data-index="4" data-tone="curves" data-badge="30m / 45m Onset" data-caption="Focus in 30 min. Sleep in 45 min.">
                 <img src="./assets/bundle-comp-2-curves.jpg" width="1024" height="1024" alt="START daytime focus curve and STOP nighttime sleep curve" loading="lazy">
               </div>
-              <div class="cg-slide is-next" data-index="3" data-tone="compare" data-badge="Comparison" data-caption="START vs Alternatives &amp; STOP vs Alternatives">
-                <img src="./assets/bundle-comp-3-compare.jpg" width="1500" height="1500" alt="START vs coffee/energy drinks and STOP vs melatonin/sleeping pills comparison" loading="lazy">
-              </div>
-              <div class="cg-slide is-next" data-index="4" data-tone="duo" data-badge="Full Formula" data-caption="START + STOP: 26 Active Ingredients">
+              <div class="cg-slide is-next" data-index="5" data-tone="duo" data-badge="Full Formula" data-caption="START + STOP: 26 Active Ingredients">
                 <img src="./assets/bundle-comp-4-ingredients.jpg" width="1024" height="1024" alt="START 15 active ingredients and STOP 11 active ingredients visual showcase" loading="lazy">
               </div>
-              <div class="cg-slide cg-slide--contain is-next" data-index="5" data-tone="facts" data-badge="START Facts" data-caption="START Supplement Facts">
-                <img src="https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=1200" width="1200" height="1200" alt="START Supplement Facts panel" loading="lazy">
+              <div class="cg-slide is-next" data-index="6" data-tone="compare" data-badge="Comparison" data-caption="START vs Alternatives &amp; STOP vs Alternatives">
+                <img src="./assets/bundle-comp-3-compare.jpg" width="1024" height="1024" alt="START vs coffee/energy drinks and STOP vs melatonin/sleeping pills comparison" loading="lazy">
               </div>
-              <div class="cg-slide cg-slide--contain is-next" data-index="6" data-tone="facts" data-badge="STOP Facts" data-caption="STOP Supplement Facts">
-                <img src="https://cdn.shopify.com/s/files/1/0699/5184/8597/files/Artboard_5_1-4.png?v=1786555107&width=1200" width="1200" height="1200" alt="STOP Supplement Facts panel" loading="lazy">
+              <div class="cg-slide is-next" data-index="7" data-tone="duo" data-badge="30-Day Routine" data-caption="What to Expect Over 30 Days">
+                <img src="./assets/bundle-comp-5-timeline.jpg" width="1024" height="1024" alt="What to expect over 30 days with START and STOP: Day 1, Day 14, and Day 30 progression" loading="lazy">
               </div>
             </div>
 
-            <!-- Top floating editorial HUD -->
+            <!-- Quiet top-right fullscreen control -->
             <div class="cg-hud-top">
-              <span class="cg-pill" id="cgBadge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span class="cg-pill" id="cgBadge" aria-hidden="true">
                 <span id="cgBadgeText">Day + Night Bundle</span>
               </span>
               <button type="button" class="cg-expand-btn" id="cgExpandBtn" aria-label="Open fullscreen image viewer" title="Fullscreen (F)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
               </button>
             </div>
 
@@ -2173,29 +3507,39 @@
             </div>
           </div>
 
-          <!-- Centered control capsule below stage (zero image overlap, no shifting text label) -->
+          <!-- Integrated editorial counter & arrow controls beneath main image -->
           <div class="cg-controls-bar">
             <div class="cg-capsule" role="group" aria-label="Gallery navigation controls">
-              <button type="button" class="cg-nav-btn is-disabled" id="cgPrev" aria-label="Previous image" aria-disabled="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-              </button>
-              <div class="cg-counter" id="cgCounter" aria-live="polite">01 <span>/ 07</span></div>
-              <button type="button" class="cg-nav-btn" id="cgNext" aria-label="Next image" aria-disabled="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
+              <div class="cg-counter" id="cgCounter" aria-live="polite">01 <span>/ 08</span></div>
+              <div class="cg-nav-group">
+                <button type="button" class="cg-nav-btn is-disabled" id="cgPrev" aria-label="Previous image" aria-disabled="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="cg-nav-btn" id="cgNext" aria-label="Next image" aria-disabled="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Creative Filmstrip Dock (clean numbered thumbnails, no text labels) -->
-          <ul class="cg-dock" id="cgDock" role="tablist" aria-label="Select gallery image">
-            <li class="cg-dock__item"><button type="button" class="cg-thumb is-active" role="tab" aria-selected="true" aria-label="Slide 1" data-slide="0"><span class="cg-thumb__media"><img src="./assets/bundle-hero.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">01</span></span></button></li>
-            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 2" data-slide="1"><span class="cg-thumb__media"><img src="./assets/bundle-comp-1-sachets.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">02</span></span></button></li>
-            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 3" data-slide="2"><span class="cg-thumb__media"><img src="./assets/bundle-comp-2-curves.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">03</span></span></button></li>
-            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 4" data-slide="3"><span class="cg-thumb__media"><img src="./assets/bundle-comp-3-compare.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">04</span></span></button></li>
-            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 5" data-slide="4"><span class="cg-thumb__media"><img src="./assets/bundle-comp-4-ingredients.jpg" width="120" height="120" alt=""><span class="cg-thumb__num">05</span></span></button></li>
-            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 6" data-slide="5"><span class="cg-thumb__media cg-thumb__media--contain"><img src="https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=240" width="120" height="120" alt=""><span class="cg-thumb__num">06</span></span></button></li>
-            <li class="cg-dock__item"><button type="button" class="cg-thumb" role="tab" aria-selected="false" aria-label="Slide 7" data-slide="6"><span class="cg-thumb__media cg-thumb__media--contain"><img src="https://cdn.shopify.com/s/files/1/0699/5184/8597/files/Artboard_5_1-4.png?v=1786555107&width=240" width="120" height="120" alt=""><span class="cg-thumb__num">07</span></span></button></li>
-          </ul>
+          <!-- View Supplement Facts Button (full width directly below the gallery) -->
+          <div class="sf-trigger-wrap">
+            <button type="button" class="sf-trigger-btn" id="openSfModalBtn" aria-haspopup="dialog" aria-controls="sfModal">
+              <span class="sf-trigger-btn__left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                  <line x1="8" y1="8" x2="16" y2="8"></line>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                  <line x1="8" y1="16" x2="13" y2="16"></line>
+                </svg>
+                View Supplement Facts
+              </span>
+              <svg class="sf-trigger-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -2203,7 +3547,7 @@
       <div class="cg-lightbox" id="cgLightbox" role="dialog" aria-modal="true" aria-label="Fullscreen product gallery" aria-hidden="true">
         <div class="cg-lb-top">
           <div class="cg-lb-meta">
-            <span class="cg-lb-counter" id="cgLbCounter">01 / 07</span>
+            <span class="cg-lb-counter" id="cgLbCounter">01 / 08</span>
             <span class="cg-lb-title" id="cgLbTitle">START + STOP 30-Day Bundle</span>
           </div>
           <div class="cg-lb-actions">
@@ -2247,10 +3591,19 @@
               <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
               <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
             </span>
-            <a href="#reviews" class="pdp-review-label"><strong>4.9</strong> · 1,200+ Verified Reviews</a>
+            <a href="#reviews" class="pdp-review-label"><strong>4.9</strong> · 1,200+ Reviews</a>
+            <span class="pdp-review-sep" aria-hidden="true">·</span>
+            <button type="button" class="pdp-review-summary-btn" data-open-reviews-modal aria-haspopup="dialog" aria-controls="reviewsModal">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.8L20 10l-6.1 2.2L12 18l-1.9-5.8L4 10l6.1-2.2L12 2zm7 12l.95 2.55L22.5 17.5l-2.55.95L19 21l-.95-2.55L15.5 17.5l2.55-.95L19 14z"/></svg>
+              Summary
+            </button>
           </div>
           <h1 class="pdp-title">START + STOP: 30-Day Bundle</h1>
           <p class="pdp-desc">One complete daily routine: <strong>START</strong> for daytime focus and energy, <strong>STOP</strong> for calm, melatonin-free nighttime sleep—plus a free metal bottle.</p>
+          <div class="hero-benefits" aria-label="Key product benefits">
+            <span class="hero-benefit">Zero Sugar</span>
+            <span class="hero-benefit">Melatonin-Free</span>
+          </div>
         </header>
 
         <!-- 3. INDEPENDENT START FLAVOR SELECTOR -->
@@ -2265,22 +3618,22 @@
           <div class="flavor-grid" role="radiogroup" aria-label="START flavor selection">
             <button type="button" class="flavor-card is-selected" role="radio" aria-checked="true" data-product="start" data-flavor="Variety Pack">
               <span class="flavor-thumb flavor-thumb--combo" aria-hidden="true">
-                <img src="./assets/fruit-dragonfruit.jpg" width="21" height="21" alt="">
-                <img src="./assets/fruit-mango.jpg" width="21" height="21" alt="">
+                <img src="./assets/fruit-dragonfruit.jpg" width="17" height="34" alt="">
+                <img src="./assets/fruit-mango.jpg" width="17" height="34" alt="">
               </span>
               <span class="flavor-name">Variety Pack</span>
               <span class="flavor-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
             </button>
             <button type="button" class="flavor-card" role="radio" aria-checked="false" data-product="start" data-flavor="Dragon Fruit">
               <span class="flavor-thumb" aria-hidden="true">
-                <img src="./assets/fruit-dragonfruit.jpg" width="28" height="28" alt="">
+                <img src="./assets/fruit-dragonfruit.jpg" width="30" height="30" alt="">
               </span>
               <span class="flavor-name">Dragon Fruit</span>
               <span class="flavor-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
             </button>
             <button type="button" class="flavor-card" role="radio" aria-checked="false" data-product="start" data-flavor="Mango">
               <span class="flavor-thumb" aria-hidden="true">
-                <img src="./assets/fruit-mango.jpg" width="28" height="28" alt="">
+                <img src="./assets/fruit-mango.jpg" width="30" height="30" alt="">
               </span>
               <span class="flavor-name">Mango</span>
               <span class="flavor-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
@@ -2300,22 +3653,22 @@
           <div class="flavor-grid" role="radiogroup" aria-label="STOP flavor selection">
             <button type="button" class="flavor-card is-selected" role="radio" aria-checked="true" data-product="stop" data-flavor="Variety Pack">
               <span class="flavor-thumb flavor-thumb--combo" aria-hidden="true">
-                <img src="./assets/fruit-tart-cherry.jpg" width="21" height="21" alt="">
-                <img src="./assets/fruit-lavender.jpg" width="21" height="21" alt="">
+                <img src="./assets/fruit-tart-cherry.jpg" width="17" height="34" alt="">
+                <img src="./assets/fruit-lavender.jpg" width="17" height="34" alt="">
               </span>
               <span class="flavor-name">Variety Pack</span>
               <span class="flavor-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
             </button>
             <button type="button" class="flavor-card" role="radio" aria-checked="false" data-product="stop" data-flavor="Tart Cherry">
               <span class="flavor-thumb" aria-hidden="true">
-                <img src="./assets/fruit-tart-cherry.jpg" width="28" height="28" alt="">
+                <img src="./assets/fruit-tart-cherry.jpg" width="30" height="30" alt="">
               </span>
               <span class="flavor-name">Tart Cherry</span>
               <span class="flavor-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
             </button>
             <button type="button" class="flavor-card" role="radio" aria-checked="false" data-product="stop" data-flavor="Lavender">
               <span class="flavor-thumb" aria-hidden="true">
-                <img src="./assets/fruit-lavender.jpg" width="28" height="28" alt="">
+                <img src="./assets/fruit-lavender.jpg" width="30" height="30" alt="">
               </span>
               <span class="flavor-name">Lavender</span>
               <span class="flavor-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
@@ -2323,327 +3676,382 @@
           </div>
         </div>
 
-        <!-- 5. SUBSCRIBE / BUY ONCE PURCHASE OPTIONS (SLIDING TOGGLE) -->
-        <div class="plan-section" role="radiogroup" aria-label="Purchase option">
-          <div class="plan-toggle-head">
-            <span class="plan-toggle-label">Choose Plan</span>
-          </div>
-          <!-- Unified Sliding Pill Toggle (Desktop + Mobile) -->
-          <div class="plan-toggle" id="planToggle" data-active="subscribe">
-            <div class="plan-toggle__thumb" aria-hidden="true"></div>
-            <button type="button" class="plan-toggle__btn is-active" data-plan="subscribe">Subscribe · $120</button>
-            <button type="button" class="plan-toggle__btn" data-plan="onetime">Buy Once · $136</button>
-          </div>
-
-          <div class="plan-cards">
-            <!-- Subscribe Option -->
-            <div class="plan-card is-selected" id="planSubscribe" role="radio" aria-checked="true" tabindex="0" data-plan="subscribe">
-              <span class="plan-card__tab">Best Value · Save 25%</span>
-              <div class="plan-card__row">
-                <div class="plan-card__left">
-                  <span class="plan-radio" aria-hidden="true"></span>
-                  <div>
-                    <div class="plan-title-row">
-                      <span class="plan-title">Subscribe — 30-Day Bundle</span>
-                      <span class="plan-badge plan-badge--gold">25% OFF</span>
-                    </div>
-                    <p class="plan-sub">START (28 servings) + STOP (28 servings) · Delivered every 30 days</p>
+        <!-- 5. EDITORIAL SUBSCRIBE & SAVE BOX + IM8-STYLE GIFT STRIP + ONE-TIME LINK -->
+        <div class="plan-section" aria-label="Purchase option">
+          <div class="ed-plan-box" id="edPlanBox">
+            <div class="ed-plan-top">
+              <div class="ed-plan-head-left">
+                <span class="ed-plan-radio" aria-hidden="true"></span>
+                <div>
+                  <div class="ed-plan-title-row">
+                    <span class="ed-plan-title" id="edPlanTitle">Subscribe &amp; Save</span>
+                    <span class="ed-plan-save" id="edPlanSave">Save $40 · 25% Off</span>
                   </div>
-                </div>
-                <div class="plan-price-col">
-                  <div class="plan-price">$120</div>
-                  <div class="plan-compare">$160</div>
+                  <p class="ed-plan-sub" id="edPlanSub">START (28 servings) + STOP (28 servings) · Every 30 days</p>
                 </div>
               </div>
-              <ul class="plan-perks">
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  Save $40 every bundle
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  Free shipping included
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  Free Metal Bottle ($8 value)
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  Pause, skip, or cancel anytime
-                </li>
-              </ul>
+              <div class="ed-plan-price-col">
+                <div class="ed-plan-price" id="edPlanPrice">$120</div>
+                <div class="ed-plan-compare">$160</div>
+              </div>
             </div>
 
-            <!-- Buy Once Option -->
-            <div class="plan-card" id="planOnetime" role="radio" aria-checked="false" tabindex="0" data-plan="onetime">
-              <div class="plan-card__row">
-                <div class="plan-card__left">
-                  <span class="plan-radio" aria-hidden="true"></span>
-                  <div>
-                    <div class="plan-title-row">
-                      <span class="plan-title">Buy Once</span>
-                      <span class="plan-badge plan-badge--dark">15% OFF</span>
-                    </div>
-                    <p class="plan-sub">One-time purchase · START (28 servings) + STOP (28 servings)</p>
+            <!-- IM8-inspired visual Free Gifts included -->
+            <div class="ed-gifts" aria-label="Included free gifts">
+              <div class="ed-gift-item">
+                <span class="ed-gift-media">
+                  <img src="./assets/free-bottle.jpg" width="38" height="38" alt="Free START STOP Metal Bottle">
+                </span>
+                <div class="ed-gift-info">
+                  <div class="ed-gift-name">Metal Bottle</div>
+                  <div class="ed-gift-val">
+                    <span class="ed-gift-free">FREE</span>
+                    <span class="ed-gift-strike">$8 value</span>
                   </div>
                 </div>
-                <div class="plan-price-col">
-                  <div class="plan-price">$136</div>
-                  <div class="plan-compare">$160</div>
+              </div>
+              <div class="ed-gift-item">
+                <span class="ed-gift-media" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
+                </span>
+                <div class="ed-gift-info">
+                  <div class="ed-gift-name">Free Delivery</div>
+                  <div class="ed-gift-val">
+                    <span class="ed-gift-free">FREE</span>
+                    <span class="ed-gift-strike">$4.99</span>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <ul class="ed-plan-benefits" id="edPlanBenefits">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Save $40 every bundle
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Pause, skip, or cancel anytime
+              </li>
+            </ul>
+
+            <div class="ed-plan-guarantee">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <span>100% Money-Back Guarantee</span>
+            </div>
           </div>
 
-          <p class="plan-note">Discounts do not stack. Only the applicable discount for your selected option is applied.</p>
+          <div class="ed-plan-switch">
+            <button type="button" class="ed-plan-link" id="togglePlanLink" data-target="onetime">
+              Or buy once — <strong>$136</strong> <s>$160</s>
+            </button>
+            <span class="ed-plan-disclaimer">Discounts do not stack.</span>
+          </div>
         </div>
 
-        <!-- 6. TWO COMPACT ACHIEVEMENT-STYLE REWARD CARDS -->
-        <div class="rewards-grid" aria-label="Unlocked bundle rewards">
-          <div class="reward-card" id="rewardShipping">
-            <div class="reward-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="3" width="15" height="13"></rect>
-                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                <circle cx="18.5" cy="18.5" r="2.5"></circle>
-              </svg>
-            </div>
-            <div class="reward-card__body">
-              <div class="reward-card__title">FREE Shipping</div>
-              <div class="reward-card__status">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Unlocked (Orders &gt; $100)
-              </div>
-            </div>
-          </div>
-
-          <div class="reward-card" id="rewardBottle">
-            <div class="reward-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 12 20 22 4 22 4 12"></polyline>
-                <rect x="2" y="7" width="20" height="5"></rect>
-                <line x1="12" y1="22" x2="12" y2="7"></line>
-                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
-                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
-              </svg>
-            </div>
-            <div class="reward-card__body">
-              <div class="reward-card__title">FREE Metal Bottle ($8 Value)</div>
-              <div class="reward-card__status">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Unlocked automatically
-              </div>
-            </div>
-          </div>
+        <!-- 6. DELIVERY INFORMATION BAR -->
+        <div class="delivery-bar" aria-label="Estimated delivery">
+          <span class="delivery-bar__left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span id="estDeliveryText">Est. delivery: 4–6 business days</span>
+          </span>
+          <span class="delivery-bar__origin">Ships from the US</span>
         </div>
 
         <!-- 7. ADD TO CART + TRUST INFO -->
         <div class="atc-block" id="mainAtcWrap">
           <button type="button" class="atc-btn" id="addToCartBtn">
-            <span>Add Bundle to Cart</span>
-            <span class="atc-btn__dot" aria-hidden="true">·</span>
+            <span>Add to Cart</span>
+            <span class="atc-btn__dot" aria-hidden="true">—</span>
             <span id="atcPrice">$120</span>
             <span class="atc-btn__compare" id="atcCompare">$160</span>
           </button>
 
           <div class="trust-row">
             <span class="trust-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="1" y="3" width="15" height="13"></rect>
                 <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
                 <circle cx="5.5" cy="18.5" r="2.5"></circle>
                 <circle cx="18.5" cy="18.5" r="2.5"></circle>
               </svg>
-              FREE Shipping ($4.99 under $100)
+              FREE shipping
             </span>
             <span class="trust-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 <polyline points="9 12 11 14 15 10"></polyline>
               </svg>
-              100% Money-Back Guarantee
+              100% money-back guarantee
             </span>
-            <span class="trust-item trust-item--hide-sm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 12l2 2 4-4"></path>
-                <circle cx="12" cy="12" r="9"></circle>
-              </svg>
-              Vegan · Non-GMO
-            </span>
+          </div>
+
+          <!-- Single-row Quality Trust Badges (from official START/STOP labels) -->
+          <div class="quality-strip" aria-label="Quality and formulation standards">
+            <p class="quality-strip__title">Zero Artificial Flavors, Colors Or Sweeteners</p>
+            <div class="quality-grid">
+              <div class="quality-item">
+                <span class="quality-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 2v7.31L4.89 18.2A2 2 0 0 0 6.62 21h10.76a2 2 0 0 0 1.73-2.8L14 9.31V2"></path>
+                    <line x1="8.5" y1="2" x2="15.5" y2="2"></line>
+                    <line x1="7" y1="15" x2="17" y2="15"></line>
+                  </svg>
+                </span>
+                <span class="quality-label">Third party<br>tested</span>
+              </div>
+              <div class="quality-item">
+                <span class="quality-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="2"></circle>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(0 12 12)"></ellipse>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
+                  </svg>
+                </span>
+                <span class="quality-label">Expertly<br>formulated</span>
+              </div>
+              <div class="quality-item">
+                <span class="quality-icon quality-icon--gmp" aria-hidden="true">GMP<span>CERTIFIED</span></span>
+                <span class="quality-label">GMP<br>Certified</span>
+              </div>
+              <div class="quality-item">
+                <span class="quality-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                  </svg>
+                </span>
+                <span class="quality-label">Vegan,<br>non-GMO</span>
+              </div>
+              <div class="quality-item">
+                <span class="quality-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                  </svg>
+                </span>
+                <span class="quality-label">Made in<br>the USA</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 8. COMPACT WHAT'S INCLUDED -->
-        <section class="included-box" aria-label="What is included in this bundle">
-          <h2 class="included-box__title">What's Included</h2>
-          <ul class="included-list">
-            <li class="included-item">
-              <div class="included-item__left">
-                <img class="included-item__img" src="https://drinkstartstop.com/cdn/shop/files/95_back_in_stock.png?v=1790052538&width=200" alt="START">
-                <div>
-                  <div class="included-item__name">START — 28 servings</div>
-                  <div class="included-item__meta" id="includedStartMeta">14 sticks × 2 boxes · Variety Pack</div>
-                </div>
-              </div>
-              <span class="included-item__tag included-item__tag--neutral">Included</span>
-            </li>
-            <li class="included-item">
-              <div class="included-item__left">
-                <img class="included-item__img" src="https://cdn.shopify.com/s/files/1/0699/5184/8597/files/96.png?v=1783537566&width=200" alt="STOP">
-                <div>
-                  <div class="included-item__name">STOP — 28 servings</div>
-                  <div class="included-item__meta" id="includedStopMeta">14 sticks × 2 boxes · Variety Pack</div>
-                </div>
-              </div>
-              <span class="included-item__tag included-item__tag--neutral">Included</span>
-            </li>
-            <li class="included-item">
-              <div class="included-item__left">
-                <img class="included-item__img" src="./assets/free-bottle.jpg" alt="FREE Metal Bottle">
-                <div>
-                  <div class="included-item__name">FREE Metal Bottle — $8 value</div>
-                  <div class="included-item__meta">Matte pearl-white START ○ STOP® bottle</div>
-                </div>
-              </div>
-              <span class="included-item__tag">FREE</span>
-            </li>
-          </ul>
+        <!-- COMPACT EDITORIAL VIDEO REVIEWS SLIDER -->
+        <section class="ed-vr-section" aria-label="Customer video reviews">
+          <div class="ed-vr-head">
+            <span class="ed-vr-title">Heard It First. Felt It Daily.</span>
+            <div class="ed-vr-nav">
+              <button type="button" class="ed-vr-nav-btn" id="edVrPrev" aria-label="Previous videos">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="ed-vr-nav-btn" id="edVrNext" aria-label="Next videos">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="ed-vr-track" id="edVrTrack">
+            <button type="button" class="ed-vr-card" data-video="https://drinkstartstop.com/cdn/shop/videos/c/vp/111f2acb2c6b4b37a8b9360a12db8dc3/111f2acb2c6b4b37a8b9360a12db8dc3.HD-1080p-7.2Mbps-84413899.mp4?v=0" data-tag="Morning Focus · Verified">
+              <video autoplay muted loop playsinline preload="metadata" poster="https://drinkstartstop.com/cdn/shop/files/preview_images/111f2acb2c6b4b37a8b9360a12db8dc3.thumbnail.0000000000_600x.jpg?v=1779143407">
+                <source src="https://drinkstartstop.com/cdn/shop/videos/c/vp/111f2acb2c6b4b37a8b9360a12db8dc3/111f2acb2c6b4b37a8b9360a12db8dc3.HD-1080p-7.2Mbps-84413899.mp4?v=0" type="video/mp4">
+              </video>
+              <span class="ed-vr-play" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+              <span class="ed-vr-cap">Morning Focus<small>Verified</small></span>
+            </button>
+            <button type="button" class="ed-vr-card" data-video="https://drinkstartstop.com/cdn/shop/videos/c/vp/2f424c71c7e9405ab87435f1fa6f1131/2f424c71c7e9405ab87435f1fa6f1131.HD-1080p-7.2Mbps-88854208.mp4?v=0" data-tag="Daily Routine · Verified">
+              <video autoplay muted loop playsinline preload="metadata" poster="https://drinkstartstop.com/cdn/shop/files/preview_images/2f424c71c7e9405ab87435f1fa6f1131.thumbnail.0000000000_600x.jpg?v=1783975386">
+                <source src="https://drinkstartstop.com/cdn/shop/videos/c/vp/2f424c71c7e9405ab87435f1fa6f1131/2f424c71c7e9405ab87435f1fa6f1131.HD-1080p-7.2Mbps-88854208.mp4?v=0" type="video/mp4">
+              </video>
+              <span class="ed-vr-play" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+              <span class="ed-vr-cap">Daily Routine<small>Verified</small></span>
+            </button>
+            <button type="button" class="ed-vr-card" data-video="https://drinkstartstop.com/cdn/shop/videos/c/vp/8a25a98a50a24a5698dd8e6aa0ef457f/8a25a98a50a24a5698dd8e6aa0ef457f.HD-1080p-7.2Mbps-88854009.mp4?v=0" data-tag="Steady Energy · Verified">
+              <video autoplay muted loop playsinline preload="metadata" poster="https://drinkstartstop.com/cdn/shop/files/preview_images/8a25a98a50a24a5698dd8e6aa0ef457f.thumbnail.0000000000_600x.jpg?v=1783975273">
+                <source src="https://drinkstartstop.com/cdn/shop/videos/c/vp/8a25a98a50a24a5698dd8e6aa0ef457f/8a25a98a50a24a5698dd8e6aa0ef457f.HD-1080p-7.2Mbps-88854009.mp4?v=0" type="video/mp4">
+              </video>
+              <span class="ed-vr-play" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+              <span class="ed-vr-cap">Steady Energy<small>Verified</small></span>
+            </button>
+            <button type="button" class="ed-vr-card" data-video="https://drinkstartstop.com/cdn/shop/videos/c/vp/672cd21c129742c7bf18034fdc94d915/672cd21c129742c7bf18034fdc94d915.HD-1080p-7.2Mbps-84413884.mp4?v=0" data-tag="Evening Calm · Verified">
+              <video autoplay muted loop playsinline preload="metadata" poster="https://drinkstartstop.com/cdn/shop/files/preview_images/672cd21c129742c7bf18034fdc94d915.thumbnail.0000000000_600x.jpg?v=1779143482">
+                <source src="https://drinkstartstop.com/cdn/shop/videos/c/vp/672cd21c129742c7bf18034fdc94d915/672cd21c129742c7bf18034fdc94d915.HD-1080p-7.2Mbps-84413884.mp4?v=0" type="video/mp4">
+              </video>
+              <span class="ed-vr-play" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+              <span class="ed-vr-cap">Evening Calm<small>Verified</small></span>
+            </button>
+          </div>
         </section>
 
-        <!-- 9. EXPANDABLE PRODUCT INFORMATION ACCORDIONS -->
-        <section class="accordions" aria-label="Product information">
-          <!-- Ingredients -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="acc-ingredients">
-              <span>Ingredients</span>
-              <span class="acc-icon" aria-hidden="true"></span>
-            </button>
-            <div class="acc-panel" id="acc-ingredients">
-              <div class="acc-panel__inner">
-                <div class="acc-content">
-                  <div class="acc-tabs" role="tablist" aria-label="Ingredients product switcher">
-                    <button type="button" class="acc-tab is-active" data-tab-group="ing" data-tab="start" role="tab" aria-selected="true">START</button>
-                    <button type="button" class="acc-tab" data-tab-group="ing" data-tab="stop" role="tab" aria-selected="false">STOP</button>
-                  </div>
-                  <div class="acc-tab-pane is-active" data-tab-group="ing" data-pane="start">
-                    <ul class="ing-list">
-                      <li><strong>Niacin</strong> — 20 mg</li>
-                      <li><strong>Vitamin B6</strong> — 5 mg</li>
-                      <li><strong>Vitamin B12 (as Methylcobalamin)</strong> — 250 mcg</li>
-                      <li><strong>Pantothenic Acid</strong> — 25 mg</li>
-                      <li><strong>Magnesium</strong> — 50 mg</li>
-                      <li><strong>Sodium</strong> — 200 mg</li>
-                      <li><strong>Potassium</strong> — 180 mg</li>
-                      <li><strong>Creatine Monohydrate</strong> — 5 g</li>
-                      <li><strong>START Blend</strong> — 2.05 g (N-Acetyl L-Tyrosine, Alpha GPC, Caffeine from Green Tea, Rhodiola Rosea, L-Phenylalanine, L-Theanine, Huperzine A)</li>
-                    </ul>
-                  </div>
-                  <div class="acc-tab-pane" data-tab-group="ing" data-pane="stop">
-                    <ul class="ing-list">
-                      <li><strong>Magnesium</strong> — 200 mg</li>
-                      <li><strong>Tart Cherry Fruit (CherryPure)</strong> — 480 mg</li>
-                      <li><strong>L-Theanine</strong> — 300 mg</li>
-                      <li><strong>STOP Blend</strong> — 5.3 g (Glycine, L-Tryptophan, Chamomile, Valerian, Passionflower, Lemon Balm, GABA)</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- 9. EDITORIAL PRODUCT SPECIFICATIONS ACCORDION (3 ITEMS) -->
+        <section aria-label="Product specifications">
+          <h2 class="spec-heading">Product Specifications</h2>
+          <div class="accordions">
 
-          <!-- Supplement Facts -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="acc-supp">
-              <span>Supplement Facts</span>
-              <span class="acc-icon" aria-hidden="true"></span>
-            </button>
-            <div class="acc-panel" id="acc-supp">
-              <div class="acc-panel__inner">
-                <div class="acc-content">
-                  <div class="acc-tabs" role="tablist" aria-label="Supplement facts product switcher">
-                    <button type="button" class="acc-tab is-active" data-tab-group="supp" data-tab="start" role="tab" aria-selected="true">START</button>
-                    <button type="button" class="acc-tab" data-tab-group="supp" data-tab="stop" role="tab" aria-selected="false">STOP</button>
-                  </div>
-                  <div class="acc-tab-pane is-active" data-tab-group="supp" data-pane="start">
-                    <img class="supp-img" src="https://drinkstartstop.com/cdn/shop/files/Artboard_5_1-3.png?v=1786378202&width=900" alt="START Supplement Facts" loading="lazy">
-                  </div>
-                  <div class="acc-tab-pane" data-tab-group="supp" data-pane="stop">
-                    <img class="supp-img" src="https://cdn.shopify.com/s/files/1/0699/5184/8597/files/Artboard_5_1-4.png?v=1786555107&width=900" alt="STOP Supplement Facts" loading="lazy">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- How to Use -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="acc-how">
-              <span>How to Use</span>
-              <span class="acc-icon" aria-hidden="true"></span>
-            </button>
-            <div class="acc-panel" id="acc-how">
-              <div class="acc-panel__inner">
-                <div class="acc-content">
-                  <div class="how-grid">
-                    <div class="how-card">
-                      <div class="how-card__label">START · Daytime</div>
-                      <p>Adults should mix up to one sachet with 10–20 oz of water and enjoy. Everyone responds differently—if you are sensitive to stimulants, consider starting with 1/2 a sachet. Do not consume more than one sachet per day.</p>
+            <!-- 1. Ingredients (OPEN BY DEFAULT) -->
+            <div class="acc-item is-open">
+              <button type="button" class="acc-trigger" aria-expanded="true" aria-controls="acc-ingredients">
+                <span>Ingredients</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel" id="acc-ingredients">
+                <div class="acc-panel__inner">
+                  <div class="acc-content">
+                    <div class="acc-tabs" role="tablist" aria-label="Ingredients product switcher">
+                      <button type="button" class="acc-tab is-active" data-tab-group="ing" data-tab="start" role="tab" aria-selected="true">START</button>
+                      <button type="button" class="acc-tab" data-tab-group="ing" data-tab="stop" role="tab" aria-selected="false">STOP</button>
                     </div>
-                    <div class="how-card">
-                      <div class="how-card__label">STOP · Nighttime</div>
-                      <p>Mix 1 sachet with 8–12 oz of water and drink 45 minutes before bedtime.</p>
+
+                    <!-- START Ingredients -->
+                    <div class="acc-tab-pane is-active" data-tab-group="ing" data-pane="start">
+                      <ul class="ed-ing-grid">
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-creatine.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Creatine Monohydrate</span><span class="ed-ing-card__dose">5 g</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-caffeine.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Green Tea Caffeine</span><span class="ed-ing-card__dose">In Start Focus Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-theanine.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">L-Theanine</span><span class="ed-ing-card__dose">In Start Focus Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-tyrosine.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">N-Acetyl L-Tyrosine</span><span class="ed-ing-card__dose">In Start Focus Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-alphagpc.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Alpha GPC</span><span class="ed-ing-card__dose">In Start Focus Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-rhodiola.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Rhodiola Rosea</span><span class="ed-ing-card__dose">In Start Focus Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-huperzine.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Huperzine A</span><span class="ed-ing-card__dose">In Start Focus Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-sodium.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Sodium (Citrate)</span><span class="ed-ing-card__dose">200 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-potassium.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Potassium (Citrate)</span><span class="ed-ing-card__dose">180 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-magnesium.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Magnesium (Citrate)</span><span class="ed-ing-card__dose">50 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-b3.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Vitamin B3 (Niacin)</span><span class="ed-ing-card__dose">20 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-b5.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Vitamin B5</span><span class="ed-ing-card__dose">25 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-b6.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Vitamin B6</span><span class="ed-ing-card__dose">5 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-start-b12.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Vitamin B12</span><span class="ed-ing-card__dose">250 mcg</span></div></li>
+                      </ul>
+                      <button type="button" class="ed-ing-more-btn" aria-expanded="false" data-more-label="Show 11 more ingredients" data-less-label="Show less">
+                        <span>Show 11 more ingredients</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </button>
+                      <p class="ed-ing-blend"><strong>Start Focus Blend (2.05 g):</strong> Also includes L-Phenylalanine. Full label available via <strong>View Supplement Facts</strong>.</p>
+                    </div>
+
+                    <!-- STOP Ingredients -->
+                    <div class="acc-tab-pane" data-tab-group="ing" data-pane="stop">
+                      <ul class="ed-ing-grid">
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-cherry.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Tart Cherry (CherryPURE®)</span><span class="ed-ing-card__dose">480 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-theanine.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">L-Theanine</span><span class="ed-ing-card__dose">300 mg</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-magnesium.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Magnesium</span><span class="ed-ing-card__dose">200 mg (Bisglycinate, Taurate)</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-glycine.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Glycine</span><span class="ed-ing-card__dose">In Stop Sleep Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-tryptophan.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">L-Tryptophan</span><span class="ed-ing-card__dose">In Stop Sleep Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-chamomile.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Chamomile Leaf Extract</span><span class="ed-ing-card__dose">In Stop Sleep Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-valerian.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Valerian Root Extract</span><span class="ed-ing-card__dose">In Stop Sleep Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-passionflower.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Passionflower Extract</span><span class="ed-ing-card__dose">In Stop Sleep Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-lemonbalm.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">Lemon Balm Leaf Extract</span><span class="ed-ing-card__dose">In Stop Sleep Blend</span></div></li>
+                        <li class="ed-ing-card"><img class="ed-ing-card__img" src="./assets/ing-stop-gaba.jpg" width="34" height="34" alt=""><div class="ed-ing-card__body"><span class="ed-ing-card__name">GABA</span><span class="ed-ing-card__dose">In Stop Sleep Blend</span></div></li>
+                      </ul>
+                      <button type="button" class="ed-ing-more-btn" aria-expanded="false" data-more-label="Show 7 more ingredients" data-less-label="Show less">
+                        <span>Show 7 more ingredients</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </button>
+                      <p class="ed-ing-blend ed-ing-blend--stop"><strong>Stop Sleep Blend (5.3 g):</strong> Melatonin-free, non-habit-forming nighttime formula. Full label available via <strong>View Supplement Facts</strong>.</p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+
+            <!-- 2. How to Use -->
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="acc-how">
+                <span>How to Use</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel" id="acc-how">
+                <div class="acc-panel__inner">
+                  <div class="acc-content">
+                    <div class="how-ed-grid">
+                      <div class="how-ed-card">
+                        <div class="how-ed-head">
+                          <div class="how-ed-kicker">AM · START</div>
+                          <div class="how-ed-sub">Daytime Focus</div>
+                        </div>
+                        <img class="how-ed-img" src="./assets/how-start-clean.png" alt="START sachet pouring into a glass of water" loading="lazy">
+                        <div class="how-ed-specs">
+                          <span>1 sachet</span>
+                          <span class="how-ed-dot" aria-hidden="true">·</span>
+                          <span>10–20 oz water</span>
+                          <span class="how-ed-dot" aria-hidden="true">·</span>
+                          <span>Max 1 / day</span>
+                        </div>
+                        <p class="how-ed-note">Start with 1/2 sachet if sensitive to stimulants.</p>
+                      </div>
+
+                      <div class="how-ed-card how-ed-card--stop">
+                        <div class="how-ed-head">
+                          <div class="how-ed-kicker">PM · STOP</div>
+                          <div class="how-ed-sub">Evening Calm</div>
+                        </div>
+                        <img class="how-ed-img" src="./assets/how-stop-clean.png" alt="STOP sachet pouring into a glass of water" loading="lazy">
+                        <div class="how-ed-specs">
+                          <span>1 sachet</span>
+                          <span class="how-ed-dot" aria-hidden="true">·</span>
+                          <span>8–12 oz water</span>
+                          <span class="how-ed-dot" aria-hidden="true">·</span>
+                          <span>45 min pre-bed</span>
+                        </div>
+                        <p class="how-ed-note">Drink 45 minutes before bedtime.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. What to Expect -->
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="acc-expect">
+                <span>What to Expect</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel" id="acc-expect">
+                <div class="acc-panel__inner">
+                  <div class="acc-content">
+                    <img class="expect-img" src="./assets/bundle-comp-2-curves.jpg" width="1024" height="1024" alt="START focus curve (30 minutes) and STOP sleep curve (45 minutes)" loading="lazy">
+                    <div class="expect-grid">
+                      <div class="expect-step">
+                        <div class="expect-day">Day 1</div>
+                        <div class="expect-title">Feel the Shift</div>
+                        <p class="expect-line"><strong>START:</strong> Felt in ~30 min with jitter-free energy.</p>
+                        <p class="expect-line"><strong>STOP:</strong> Felt in ~45 min, zero melatonin.</p>
+                      </div>
+                      <div class="expect-step">
+                        <div class="expect-day">Day 14</div>
+                        <div class="expect-title">Build the Rhythm</div>
+                        <p class="expect-line"><strong>START:</strong> Steadier daytime focus, no crash.</p>
+                        <p class="expect-line"><strong>STOP:</strong> Consistent wind-down &amp; clearer mornings.</p>
+                      </div>
+                      <div class="expect-step">
+                        <div class="expect-day">Day 30</div>
+                        <div class="expect-title">Daily Balance</div>
+                        <p class="expect-line"><strong>START:</strong> Daily 5 g creatine &amp; hydration support.</p>
+                        <p class="expect-line"><strong>STOP:</strong> Non-habit-forming nightly routine.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </section>
 
       </div>
     </div>
   </main>
-
-  <!-- 10. COMPACT CUSTOMER REVIEWS SECTION -->
-  <section class="reviews-section" id="reviews" aria-label="Customer reviews">
-    <div class="reviews-card">
-      <div class="reviews-card__top">
-        <div class="reviews-summary">
-          <span class="pdp-avatars" aria-hidden="true">
-            <img class="pdp-avatar" src="./assets/avatar-1.jpg" alt="">
-            <img class="pdp-avatar" src="./assets/avatar-2.jpg" alt="">
-            <img class="pdp-avatar" src="./assets/avatar-3.jpg" alt="">
-          </span>
-          <span class="pdp-stars" aria-label="4.9 out of 5 stars">
-            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
-            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
-            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
-            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
-            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
-          </span>
-          <span class="reviews-summary__text"><strong>4.9</strong> · 1,200+ Verified Reviews</span>
-        </div>
-        <button type="button" class="reviews-toggle-btn" id="reviewsToggleBtn" aria-expanded="false">View All Reviews</button>
-      </div>
-      <p class="reviews-note">Verified customer reviews connect live from the storefront reviews widget in production. Placeholder testimonials have been intentionally omitted in this prototype.</p>
-      <div class="reviews-breakdown" id="reviewsBreakdown">
-        <div class="reviews-stat">
-          <div class="reviews-stat__val">4.9 / 5.0</div>
-          <div class="reviews-stat__label">Average Rating</div>
-        </div>
-        <div class="reviews-stat">
-          <div class="reviews-stat__val">1,200+</div>
-          <div class="reviews-stat__label">Verified Reviews</div>
-        </div>
-        <div class="reviews-stat">
-          <div class="reviews-stat__val">START + STOP</div>
-          <div class="reviews-stat__label">Combined 30-Day Routine</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- MOBILE STICKY ADD TO CART BAR -->
   <div class="sticky-atc" id="stickyAtc" aria-hidden="true">
@@ -2689,6 +4097,158 @@
       <button type="button" class="atc-btn" style="min-height:48px;font-size:13.5px" id="cartCheckoutBtn">Continue to Checkout (Demo)</button>
     </div>
   </aside>
+
+  <!-- CUSTOM SUPPLEMENT FACTS MODAL (START & STOP TABS) -->
+  <div class="sf-modal-backdrop" id="sfModalBackdrop" aria-hidden="true">
+    <div class="sf-modal" id="sfModal" role="dialog" aria-modal="true" aria-labelledby="sfModalTitle">
+      <div class="sf-modal__head">
+        <div>
+          <span class="sf-modal__kicker">Nutrition &amp; Formula</span>
+          <h2 class="sf-modal__title" id="sfModalTitle">Supplement Facts</h2>
+        </div>
+        <button type="button" class="sf-modal__close" id="sfModalClose" aria-label="Close Supplement Facts modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="sf-modal__tabs" role="tablist" aria-label="Product Supplement Facts">
+        <button type="button" class="sf-tab is-active" role="tab" aria-selected="true" aria-controls="sfPanelStart" id="sfTabStart" data-sf-tab="start">START <span class="sf-tab__sub">· 11.3 g</span></button>
+        <button type="button" class="sf-tab" role="tab" aria-selected="false" aria-controls="sfPanelStop" id="sfTabStop" data-sf-tab="stop">STOP <span class="sf-tab__sub">· 10.3 g</span></button>
+      </div>
+
+      <div class="sf-modal__body">
+        <!-- START Panel (verbatim from Artboard_5_1-3.png) -->
+        <div class="sf-panel is-active" id="sfPanelStart" role="tabpanel" aria-labelledby="sfTabStart">
+          <div class="sf-meta">
+            <span>Serving Size 1 Sachet (11.3 g)</span>
+            <span>Servings Per Container 14</span>
+          </div>
+          <table class="sf-table">
+            <thead>
+              <tr>
+                <th scope="col">Amount Per Serving</th>
+                <th scope="col">Amount</th>
+                <th scope="col">% Daily Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Calories</td><td>5</td><td></td></tr>
+              <tr><td>Total Carbohydrate</td><td>1g</td><td>1%*</td></tr>
+              <tr><td>Niacin (as Niacinamide)</td><td>20 mg</td><td>125%</td></tr>
+              <tr><td>Vitamin B6 (as Pyridoxine HCL)</td><td>5 mg</td><td>294%</td></tr>
+              <tr><td>Vitamin B12 (as Methylcobalamin)</td><td>250 mcg</td><td>10,417%</td></tr>
+              <tr><td>Pantothenic Acid (as Calcium Pantothenate)</td><td>25 mg</td><td>500%</td></tr>
+              <tr><td>Magnesium (as Magnesium Citrate)</td><td>50 mg</td><td>12%</td></tr>
+              <tr><td>Sodium (as Sodium Citrate)</td><td>200 mg</td><td>9%</td></tr>
+              <tr><td>Potassium (as Potassium Citrate)</td><td>180 mg</td><td>4%</td></tr>
+              <tr><td>Creatine Monohydrate</td><td>5g</td><td>†</td></tr>
+            </tbody>
+          </table>
+          <div class="sf-blend">
+            <strong>Start Focus Blend - 2.05 g†</strong> (N-Acetyl L-Tyrosine, L-Alpha-Glycerylphosphorylcholine (Alpha GPC), Caffeine from Green Tea (leaf), Rhodiola Rosea (root), L-Phenylalanine, L-Theanine, Huperzine A.)
+          </div>
+          <p class="sf-footnote">**Percent Daily Values are based on a 2,000 calorie diet. †Daily Value not established.</p>
+          <p class="sf-other"><strong>Other Ingredients:</strong> Citric Acid, Natural Flavors, Stevia Leaf Extract (Reb M, Reb A), Vegetable Juice (Color).</p>
+        </div>
+
+        <!-- STOP Panel (verbatim from Artboard_5_1-4.png) -->
+        <div class="sf-panel" id="sfPanelStop" role="tabpanel" aria-labelledby="sfTabStop">
+          <div class="sf-meta">
+            <span>Serving Size 1 Sachet (10.3 g)</span>
+            <span>Servings Per Container 14</span>
+          </div>
+          <table class="sf-table">
+            <thead>
+              <tr>
+                <th scope="col">Amount Per Serving</th>
+                <th scope="col">Amount</th>
+                <th scope="col">% Daily Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Calories</td><td>10</td><td></td></tr>
+              <tr><td>Total Carbohydrate</td><td>2 g</td><td>&lt;1%*</td></tr>
+              <tr><td>Magnesium (as Magnesium Bisglycinate, Magnesium Taurate)</td><td>200 mg</td><td>48%</td></tr>
+              <tr><td>Tart Cherry Fruit (CherryPURE®)</td><td>480 mg</td><td>†</td></tr>
+              <tr><td>L-Theanine</td><td>300 mg</td><td>†</td></tr>
+            </tbody>
+          </table>
+          <div class="sf-blend">
+            <strong>Stop Sleep Blend - 5.3 g†</strong> (Glycine, L-Tryptophan, Chamomile Leaf Extract (Anthemis nobilis), Valerian Root Extract (Valeriana officinalis L.), Passionflower Flower Extract (Passiflora coerulea), Lemon Balm Leaf Extract (Melissa officinalis), Gamma-aminobutyric acid (GABA))
+          </div>
+          <p class="sf-footnote">**Percent Daily Values are based on a 2,000 calorie diet. †Daily Value not established.</p>
+          <p class="sf-other"><strong>Other Ingredients:</strong> Citric Acid, Natural Flavors, Malic Acid, Stevia Leaf Extract (Reb M, Reb A), Vegetable Juice (Color).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONNIT-INSPIRED RIGHT-SIDE REVIEWS SUMMARY SLIDE-OVER DRAWER -->
+  <div class="rv-drawer-backdrop" id="reviewsModalBackdrop" aria-hidden="true"></div>
+  <aside class="rv-drawer" id="reviewsModal" role="dialog" aria-modal="true" aria-labelledby="reviewsModalTitle" aria-hidden="true">
+    <div class="rv-drawer__head">
+      <div>
+        <h2 class="rv-drawer__title" id="reviewsModalTitle">Customers Say</h2>
+        <p class="rv-drawer__sub">Summary based on 1,200+ verified customer reviews.</p>
+      </div>
+      <button type="button" class="sf-modal__close" id="reviewsModalClose" aria-label="Close summary drawer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="rv-drawer__body">
+      <div class="rv-modal-score">
+        <div class="rv-modal-big">4.9 <span>/ 5.0</span></div>
+        <div class="rv-modal-meta">
+          <span class="pdp-stars" aria-label="4.9 out of 5 stars">
+            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
+            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
+            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
+            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
+            <svg viewBox="0 0 20 20" fill="url(#bundleStarGold)"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z"/></svg>
+          </span>
+          <span class="rv-modal-count">1,200+ Verified Reviews</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="rv-drawer__section-label">Review Summary Topics</h3>
+        <div class="rv-drawer__slot">
+          Live AI-grouped review topics and mention percentages (e.g., focus, sleep, taste, daily convenience) populate here directly from your reviews app (Yotpo / Judge.me / Okendo) in production. Placeholder percentages are omitted in this prototype.
+        </div>
+      </div>
+
+      <div>
+        <h3 class="rv-drawer__section-label">Reviews Highlights</h3>
+        <div class="rv-drawer__slot">
+          Verified customer quote snippets connect here automatically from your live storefront reviews feed. Placeholder testimonials are omitted in this prototype.
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-drawer__foot">
+      <a href="#reviews" class="rv-drawer__all-link" id="rvReadAllLink">Read all reviews</a>
+    </div>
+  </aside>
+
+  <!-- EDITORIAL VIDEO REVIEW MODAL -->
+  <div class="ed-vr-backdrop" id="edVrBackdrop" aria-hidden="true">
+    <div class="ed-vr-modal" role="dialog" aria-modal="true" aria-label="Customer video review">
+      <button type="button" class="ed-vr-close" id="edVrClose" aria-label="Close video">×</button>
+      <video id="edVrModalVideo" playsinline loop autoplay muted></video>
+      <div class="ed-vr-bar">
+        <span class="ed-vr-tag" id="edVrModalTag">Verified Review</span>
+        <div class="ed-vr-ctrls">
+          <button type="button" class="ed-vr-ctrl" id="edVrPlayToggle" aria-label="Pause video">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button type="button" class="ed-vr-ctrl" id="edVrMuteToggle" aria-label="Unmute video">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -3056,73 +4616,68 @@
             startFlavorValue.classList.remove('is-updated');
             void startFlavorValue.offsetWidth;
             startFlavorValue.classList.add('is-updated');
-            includedStartMeta.textContent = '14 sticks × 2 boxes · ' + flavor;
+            if (includedStartMeta) includedStartMeta.textContent = '14 sticks × 2 boxes · ' + flavor;
           } else {
             state.stopFlavor = flavor;
             stopFlavorValue.textContent = flavor;
             stopFlavorValue.classList.remove('is-updated');
             void stopFlavorValue.offsetWidth;
             stopFlavorValue.classList.add('is-updated');
-            includedStopMeta.textContent = '14 sticks × 2 boxes · ' + flavor;
+            if (includedStopMeta) includedStopMeta.textContent = '14 sticks × 2 boxes · ' + flavor;
           }
           syncUI();
         });
       });
 
       /* =================================================================
-         PURCHASE PLAN SELECTION (SUBSCRIBE $120 vs BUY ONCE $136)
+         PURCHASE PLAN SELECTION (SUBSCRIBE $120 vs ONE-TIME $136 LINK)
          ================================================================= */
-      var planCards = Array.prototype.slice.call(document.querySelectorAll('.plan-card'));
-      var planToggle = document.getElementById('planToggle');
-      var planToggleBtns = Array.prototype.slice.call(document.querySelectorAll('.plan-toggle__btn'));
-      var rewardShipping = document.getElementById('rewardShipping');
-      var rewardBottle = document.getElementById('rewardBottle');
-
-      function pulseRewards() {
-        [rewardShipping, rewardBottle].forEach(function (el) {
-          el.classList.remove('is-pulsing');
-          void el.offsetWidth;
-          el.classList.add('is-pulsing');
-        });
-      }
+      var edPlanBox = document.getElementById('edPlanBox');
+      var edPlanTitle = document.getElementById('edPlanTitle');
+      var edPlanSave = document.getElementById('edPlanSave');
+      var edPlanSub = document.getElementById('edPlanSub');
+      var edPlanPrice = document.getElementById('edPlanPrice');
+      var edPlanBenefits = document.getElementById('edPlanBenefits');
+      var togglePlanLink = document.getElementById('togglePlanLink');
 
       function selectPlan(planKey) {
         if (!PLANS[planKey]) return;
-        var changed = state.plan !== planKey;
         state.plan = planKey;
+        var isSub = planKey === 'subscribe';
 
-        planCards.forEach(function (card) {
-          var active = card.getAttribute('data-plan') === planKey;
-          card.classList.toggle('is-selected', active);
-          card.setAttribute('aria-checked', String(active));
-        });
-
-        planToggle.setAttribute('data-active', planKey);
-        planToggleBtns.forEach(function (btn) {
-          btn.classList.toggle('is-active', btn.getAttribute('data-plan') === planKey);
-        });
-
-        if (changed) pulseRewards();
+        if (edPlanBox) edPlanBox.classList.toggle('is-onetime', !isSub);
+        if (edPlanTitle) edPlanTitle.textContent = isSub ? 'Subscribe & Save' : 'One-Time Purchase';
+        if (edPlanSave) edPlanSave.textContent = isSub ? 'Save $40 · 25% Off' : 'Save $24 · 15% Off';
+        if (edPlanSub) {
+          edPlanSub.textContent = isSub
+            ? 'START (28 servings) + STOP (28 servings) · Delivered every 30 days'
+            : 'START (28 servings) + STOP (28 servings) · Single delivery';
+        }
+        if (edPlanPrice) edPlanPrice.textContent = isSub ? '$120' : '$136';
+        if (edPlanBenefits) {
+          edPlanBenefits.innerHTML = isSub
+            ? '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Save $40 every bundle</li>' +
+              '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Pause, skip, or cancel anytime</li>'
+            : '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Single delivery — no commitment</li>' +
+              '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>15% automatic discount (&gt; $100)</li>';
+        }
+        if (togglePlanLink) {
+          if (isSub) {
+            togglePlanLink.setAttribute('data-target', 'onetime');
+            togglePlanLink.innerHTML = 'Or buy once — <strong>$136</strong> <s>$160</s>';
+          } else {
+            togglePlanLink.setAttribute('data-target', 'subscribe');
+            togglePlanLink.innerHTML = 'Switch to Subscribe &amp; Save — <strong>$120</strong> <s>$160</s> (Save $40)';
+          }
+        }
         syncUI();
       }
 
-      planCards.forEach(function (card) {
-        card.addEventListener('click', function () {
-          selectPlan(card.getAttribute('data-plan'));
+      if (togglePlanLink) {
+        togglePlanLink.addEventListener('click', function () {
+          selectPlan(togglePlanLink.getAttribute('data-target'));
         });
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            selectPlan(card.getAttribute('data-plan'));
-          }
-        });
-      });
-
-      planToggleBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          selectPlan(btn.getAttribute('data-plan'));
-        });
-      });
+      }
 
       /* =================================================================
          SYNC PRICES, ATC & STICKY BAR
@@ -3172,15 +4727,17 @@
       });
 
       /* =================================================================
-         REVIEWS BREAKDOWN TOGGLE
+         REVIEWS BREAKDOWN TOGGLE (section removed)
          ================================================================= */
       var reviewsToggleBtn = document.getElementById('reviewsToggleBtn');
       var reviewsBreakdown = document.getElementById('reviewsBreakdown');
-      reviewsToggleBtn.addEventListener('click', function () {
-        var isOpen = reviewsBreakdown.classList.toggle('is-open');
-        reviewsToggleBtn.setAttribute('aria-expanded', String(isOpen));
-        reviewsToggleBtn.textContent = isOpen ? 'Hide Summary' : 'View All Reviews';
-      });
+      if (reviewsToggleBtn && reviewsBreakdown) {
+        reviewsToggleBtn.addEventListener('click', function () {
+          var isOpen = reviewsBreakdown.classList.toggle('is-open');
+          reviewsToggleBtn.setAttribute('aria-expanded', String(isOpen));
+          reviewsToggleBtn.textContent = isOpen ? 'Hide Summary' : 'View All Reviews';
+        });
+      }
 
       /* =================================================================
          MOBILE STICKY ADD TO CART (visible whenever main ATC is off-screen)
@@ -3265,6 +4822,187 @@
           cartCheckoutBtn.textContent = 'Continue to Checkout (Demo)';
         }, 2000);
       });
+
+      /* =================================================================
+         SUPPLEMENT FACTS MODAL (SINGLE MODAL WITH START / STOP TABS)
+         ================================================================= */
+      var openSfModalBtn = document.getElementById('openSfModalBtn');
+      var sfModalBackdrop = document.getElementById('sfModalBackdrop');
+      var sfModalClose = document.getElementById('sfModalClose');
+      var sfTabs = Array.prototype.slice.call(document.querySelectorAll('.sf-tab'));
+      var sfPanels = {
+        start: document.getElementById('sfPanelStart'),
+        stop: document.getElementById('sfPanelStop')
+      };
+
+      function setSfTab(key) {
+        sfTabs.forEach(function (t) {
+          var active = t.getAttribute('data-sf-tab') === key;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        Object.keys(sfPanels).forEach(function (k) {
+          sfPanels[k].classList.toggle('is-active', k === key);
+        });
+      }
+
+      function openSfModal() {
+        setSfTab('start');
+        sfModalBackdrop.classList.add('is-open');
+        sfModalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        sfModalClose.focus();
+      }
+
+      function closeSfModal() {
+        sfModalBackdrop.classList.remove('is-open');
+        sfModalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        openSfModalBtn.focus();
+      }
+
+      if (openSfModalBtn && sfModalBackdrop) {
+        openSfModalBtn.addEventListener('click', openSfModal);
+        sfModalClose.addEventListener('click', closeSfModal);
+        sfModalBackdrop.addEventListener('click', function (e) {
+          if (e.target === sfModalBackdrop) closeSfModal();
+        });
+        sfTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            setSfTab(tab.getAttribute('data-sf-tab'));
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && sfModalBackdrop.classList.contains('is-open')) {
+            e.preventDefault();
+            closeSfModal();
+          }
+        });
+      }
+
+      /* =================================================================
+         REVIEWS SUMMARY RIGHT-SIDE DRAWER (DESKTOP + MOBILE)
+         ================================================================= */
+      var reviewsModalBackdrop = document.getElementById('reviewsModalBackdrop');
+      var reviewsDrawer = document.getElementById('reviewsModal');
+      var reviewsModalClose = document.getElementById('reviewsModalClose');
+      var rvReadAllLink = document.getElementById('rvReadAllLink');
+      var reviewsModalTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-open-reviews-modal]'));
+      var lastRvTrigger = null;
+
+      function openReviewsModal(triggerEl) {
+        lastRvTrigger = triggerEl || null;
+        reviewsModalBackdrop.classList.add('is-open');
+        reviewsDrawer.classList.add('is-open');
+        reviewsModalBackdrop.setAttribute('aria-hidden', 'false');
+        reviewsDrawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        reviewsModalClose.focus();
+      }
+
+      function closeReviewsModal() {
+        reviewsModalBackdrop.classList.remove('is-open');
+        reviewsDrawer.classList.remove('is-open');
+        reviewsModalBackdrop.setAttribute('aria-hidden', 'true');
+        reviewsDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastRvTrigger) lastRvTrigger.focus();
+      }
+
+      if (reviewsModalBackdrop && reviewsDrawer && reviewsModalTriggers.length) {
+        reviewsModalTriggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openReviewsModal(btn);
+          });
+        });
+        reviewsModalClose.addEventListener('click', closeReviewsModal);
+        reviewsModalBackdrop.addEventListener('click', closeReviewsModal);
+        if (rvReadAllLink) {
+          rvReadAllLink.addEventListener('click', closeReviewsModal);
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && reviewsDrawer.classList.contains('is-open')) {
+            e.preventDefault();
+            closeReviewsModal();
+          }
+        });
+      }
+
+      /* Mobile "Show more ingredients" expand/collapse inside Ingredients tabs */
+      Array.prototype.slice.call(document.querySelectorAll('.ed-ing-more-btn')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pane = btn.closest('.acc-tab-pane');
+          var grid = pane ? pane.querySelector('.ed-ing-grid') : null;
+          if (!grid) return;
+          var expanded = grid.classList.toggle('is-expanded');
+          btn.setAttribute('aria-expanded', String(expanded));
+          var span = btn.querySelector('span');
+          if (span) {
+            span.textContent = expanded ? btn.getAttribute('data-less-label') : btn.getAttribute('data-more-label');
+          }
+        });
+      });
+
+      /* Editorial Video Review Reels + Autoplay Modal */
+      var edVrTrack = document.getElementById('edVrTrack');
+      var edVrBackdrop = document.getElementById('edVrBackdrop');
+      var edVrVideo = document.getElementById('edVrModalVideo');
+      var edVrTag = document.getElementById('edVrModalTag');
+      var edVrPlayBtn = document.getElementById('edVrPlayToggle');
+      var edVrMuteBtn = document.getElementById('edVrMuteToggle');
+      var ED_PLAY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      var ED_PAUSE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      var ED_MUTED = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+      var ED_UNMUTED = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>';
+
+      if (edVrTrack && edVrBackdrop && edVrVideo) {
+        document.getElementById('edVrPrev').addEventListener('click', function () { edVrTrack.scrollBy({ left: -260, behavior: 'smooth' }); });
+        document.getElementById('edVrNext').addEventListener('click', function () { edVrTrack.scrollBy({ left: 260, behavior: 'smooth' }); });
+        function syncEdVr() {
+          edVrPlayBtn.innerHTML = edVrVideo.paused ? ED_PLAY : ED_PAUSE;
+          edVrPlayBtn.setAttribute('aria-label', edVrVideo.paused ? 'Play video' : 'Pause video');
+          edVrMuteBtn.innerHTML = edVrVideo.muted ? ED_MUTED : ED_UNMUTED;
+          edVrMuteBtn.setAttribute('aria-label', edVrVideo.muted ? 'Unmute video' : 'Mute video');
+        }
+        function openEdVr(src, tag) {
+          edVrVideo.src = src;
+          edVrVideo.muted = false;
+          edVrTag.textContent = tag || 'Verified Review';
+          edVrBackdrop.classList.add('is-open');
+          edVrBackdrop.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          edVrVideo.play().catch(function () {
+            edVrVideo.muted = true;
+            edVrVideo.play().catch(function () {});
+            syncEdVr();
+          });
+          syncEdVr();
+        }
+        function closeEdVr() {
+          edVrVideo.pause();
+          edVrVideo.removeAttribute('src');
+          edVrVideo.load();
+          edVrBackdrop.classList.remove('is-open');
+          edVrBackdrop.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+        Array.prototype.slice.call(document.querySelectorAll('.ed-vr-card')).forEach(function (card) {
+          card.addEventListener('click', function () { openEdVr(card.getAttribute('data-video'), card.getAttribute('data-tag')); });
+        });
+        function toggleEdPlay() {
+          if (edVrVideo.paused) edVrVideo.play().catch(function () {});
+          else edVrVideo.pause();
+          syncEdVr();
+        }
+        edVrPlayBtn.addEventListener('click', toggleEdPlay);
+        edVrVideo.addEventListener('click', toggleEdPlay);
+        edVrMuteBtn.addEventListener('click', function () { edVrVideo.muted = !edVrVideo.muted; syncEdVr(); });
+        document.getElementById('edVrClose').addEventListener('click', closeEdVr);
+        edVrBackdrop.addEventListener('click', function (e) { if (e.target === edVrBackdrop) closeEdVr(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && edVrBackdrop.classList.contains('is-open')) closeEdVr();
+        });
+      }
 
       syncUI();
       goToSlide(0);
